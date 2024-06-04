@@ -17,8 +17,8 @@ stages:
        - task: DownloadPipelineArtifact@2
          inputs:
            buildType: 'specific'
-           project: 'c008e980-fc3c-4faf-a08e-89cbfd5a4b0a'
-           definition: '408'
+           project: 'a830b9b7-7b2c-4fe1-84d0-ed5bdf45b353'
+           definition: '11'
            buildVersionToDownload: 'latest'
            allowPartiallySucceededBuilds: true
            allowFailedBuilds: true

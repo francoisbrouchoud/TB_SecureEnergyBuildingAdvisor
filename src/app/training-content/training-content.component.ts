@@ -66,5 +66,31 @@ export class TrainingContentComponent implements OnInit {
     }
   }
 
+  nextPage() {
+    if (this.pageIndex < this.pages.length - 1) {
+      this.pageIndex++;
+    }
+  }
+
+  prevPage() {
+    if (this.pageIndex > 0) {
+      this.pageIndex--;
+    }
+  }
+
+  completeTraining() {
+    this.router.navigate(['/']);
+  }
+
+  handleButtonClick() {
+    if (this.pageIndex === this.pages.length - 1) {
+      this.completeTraining();
+    } else {
+      this.nextPage();
+    }
+  }
+
+  
+
  
 }

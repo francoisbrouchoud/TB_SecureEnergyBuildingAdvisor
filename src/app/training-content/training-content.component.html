@@ -9,6 +9,16 @@
     <h2>{{ pages[pageIndex].title }}</h2>
     <div [innerHTML]="pages[pageIndex].text" class="htmltext"></div>
     <img [src]="pages[pageIndex].image" alt="Training Image" class="training-image">
-  
+  </div>
+
+  <div class="navigation-buttons">
+    <button mat-button color="primary" (click)="prevPage()" [disabled]="pageIndex === 0">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <button mat-button color="primary"
+            (click)="handleButtonClick()"
+            [disabled]="pageIndex > pages.length - 1">
+      <mat-icon>{{ pageIndex === pages.length - 1 ? 'check' : 'arrow_forward' }}</mat-icon>
+    </button>
   </div>
   

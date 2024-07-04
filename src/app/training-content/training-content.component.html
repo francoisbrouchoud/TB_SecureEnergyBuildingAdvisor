@@ -11,6 +11,8 @@
     <img [src]="pages[pageIndex].image" alt="Training Image" class="training-image">
   </div>
 
+  <mat-progress-bar mode="determinate" [value]="getProgress()"></mat-progress-bar>
+
   <div class="navigation-buttons">
     <button mat-button color="primary" (click)="prevPage()" [disabled]="pageIndex === 0">
       <mat-icon>arrow_back</mat-icon>

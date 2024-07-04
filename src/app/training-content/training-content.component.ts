@@ -90,7 +90,8 @@ export class TrainingContentComponent implements OnInit {
     }
   }
 
-  
-
+  getProgress() {
+    return ((this.pageIndex + 1) / this.pages.length) * 100;
+  }
  
 }

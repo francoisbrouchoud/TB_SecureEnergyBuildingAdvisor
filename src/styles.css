@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+.tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+  
+  .tile {
+    width: 30%;
+    margin: 10px;
+    text-align: center;
+  }
+  
+  .tile img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .tile p {
+    font-size: 1.2em;
+  }
+  
+  html, body { height: 100%; }
+  body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+  
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

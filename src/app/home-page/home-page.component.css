@@ -1,0 +1,22 @@
+.container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin: 20px;
+  }
+  
+  .card {
+    width: 40%;
+    max-width: 500px;
+    margin: 20px;
+  }
+  
+  @media (min-width: 1280px) {
+    .container {
+      justify-content: center;
+    }
+    .card {
+      margin: 20px 40px;
+    }
+  }
+  

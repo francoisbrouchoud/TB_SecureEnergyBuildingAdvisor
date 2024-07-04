@@ -8,7 +8,7 @@ import { BuildingDataComponent } from './building-data/building-data.component';
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
   { path: 'training-theme', component: TrainingThemeComponent },
- { path: 'building-data', component: BuildingDataComponent },
+  { path: 'building-data', component: BuildingDataComponent },
   { path: 'training-theme/:topic', component: TrainingTopicComponent },
   { path: 'training-theme/:topic/:content', component: TrainingContentComponent }
 ];

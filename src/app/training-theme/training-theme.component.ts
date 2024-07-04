@@ -1,12 +1,15 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-training-theme',
   standalone: true,
-  imports: [],
+  imports: [RouterModule, MatCardModule, MatButtonModule, MatToolbarModule, MatIconModule],
   templateUrl: './training-theme.component.html',
-  styleUrl: './training-theme.component.css'
+  styleUrls: ['./training-theme.component.css']
 })
-export class TrainingThemeComponent {
-
-}
+export class TrainingThemeComponent {}

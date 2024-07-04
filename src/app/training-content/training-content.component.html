@@ -1,1 +1,14 @@
-<p>training-content works!</p>
+<mat-toolbar color="primary">
+    <button mat-icon-button routerLink="/">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Conseil énergétique des bâtiments</span>
+  </mat-toolbar>
+  
+  <div class="container">
+    <h2>{{ pages[pageIndex].title }}</h2>
+    <div [innerHTML]="pages[pageIndex].text" class="htmltext"></div>
+    <img [src]="pages[pageIndex].image" alt="Training Image" class="training-image">
+  
+  </div>
+  

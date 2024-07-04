@@ -1,0 +1,26 @@
+.container {
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .training-image {
+    width: 20%;
+    margin: 20px 0;
+  }
+  
+  .navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  mat-progress-bar {
+    margin: 20px 0;
+  }
+
+  .htmltext {
+    text-align: left;
+    margin: 20px 0;
+    margin-left: 20%;
+    max-width: 60%;
+  }

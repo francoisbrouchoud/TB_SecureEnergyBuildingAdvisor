@@ -24,7 +24,7 @@ export class TrainingTopicComponent implements OnInit {
     chauffage: [
       { name: 'Bois', description: 'formation sur le bois', route: 'bois' },
       { name: 'Mazout', description: 'formation sur le mazout', route: 'mazout' },
-      { name: 'Thermique', description: 'formation sur le thermique', route: 'thermique' }
+      { name: 'Solaire thermique', description: 'formation sur le solaire thermique', route: 'solairethermique' }
     ],
     'economie-d-energie': [
       { name: 'Éclairage LED', description: 'formation sur l\'éclairege led', route: 'led' },

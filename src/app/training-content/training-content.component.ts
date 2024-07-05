@@ -58,7 +58,7 @@ export class TrainingContentComponent implements OnInit {
 
   ngOnInit(): void {
     const topic = this.route.snapshot.paramMap.get('topic') as TrainingTopic;
-    const content = this.route.snapshot.paramMap.get('content') || '';
+    const content = this.route.snapshot.paramMap.get('content') ?? '';
     if (topic && trainingData[topic] && trainingData[topic][content]) {
       this.topic = topic;
       this.content = content;

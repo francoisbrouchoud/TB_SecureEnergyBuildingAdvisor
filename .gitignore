@@ -40,3 +40,172 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+
+## ASP.NET ignore
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (Mono auto generated)
+mono_crash.*
+
+# User-specific files (Visual Studio Code)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.vscode/*.{cache,output,sketch}
+.vscode/*.code-workspace
+
+# User-specific files (Visual Studio)
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (JetBrains Rider)
+.idea/
+*.sln.iml
+
+# Mono auto generated files
+mono_crash.*
+
+# Auto generated VS 2019/22 folder
+.vs
+.vscode/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/Properties/launchSettings.json
+# Dotnet CLI
+.dotnet/
+aspnet_client/
+aspnet_client/
+
+# Windows image file caches
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+
+# Folder config file
+Desktop.ini
+$RECYCLE.BIN/
+
+# Recycle Bin used on file shares
+*.~lock.*
+~$*
+
+# R Project files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Windows shortcut files
+*.lnk
+
+# Files built by Visual Studio
+bin/
+obj/
+out/
+App_Data/
+App_Data/*
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# ASP.NET
+wwwroot/
+
+# Azure Web App
+.scm/
+.scmignore
+
+# Uncomment if using .NET Core or .NET Framework
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+# Uncomment if using NuGet packages
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/packages
+.nuget/repository
+# NuGet v3's project.json files produces more ignorable files
+*.nuget\packages
+# Uncomment if using MSBuild
+# MSBuild Binary Log
+*.binlog
+# Uncomment if using T4
+# T4
+*.Generated.cs
+*.Generated.txt
+*.t4
+*.t4.log
+*.tt
+
+# Uncomment if using Azure Function Apps
+# Azure Function App artifacts
+bin/
+obj/
+# Local Function Tools Settings Folder
+.local/
+# Publish folder
+.publish/
+
+# Uncomment if using Local History for JetBrains IDE
+# Local History for JetBrains IDE
+.idea/.idea.*
+.idea/.idea_workspace.xml
+.idea/workspace.xml
+.idea/tasks.xml
+
+# StyleCop
+StyleCopReport.xml
+
+# Files built by Visual Studio
+bin/
+obj/
+out/
+App_Data/
+App_Data/*
+
+# Uncomment if using RCS & Bin Directory
+# RCS & Bin Directory
+RCS/
+Bin/
+
+# Uncomment if using cloud tools for Visual Studio
+# Cloud tools for Visual Studio
+.vspscc
+.vssscc
+.svn
+
+# Packaging
+*.vsix
+*.nupkg
+*.snupkg
+
+# Windows image file caches
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+
+# Folder config file
+Desktop.ini
+$RECYCLE.BIN/
+
+# Recycle Bin used on file shares
+*.~lock.*
+~$*

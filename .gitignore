@@ -209,3 +209,6 @@ $RECYCLE.BIN/
 # Recycle Bin used on file shares
 *.~lock.*
 ~$*
+
+api/appsettings.json
+api/..csproj

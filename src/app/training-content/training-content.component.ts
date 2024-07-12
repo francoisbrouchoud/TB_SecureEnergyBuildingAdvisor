@@ -6,6 +6,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { CommonModule } from '@angular/common';
 import { TrainingData, TrainingPage, TrainingTopic } from '../models/training-data.model';
 import { MatIconModule } from '@angular/material/icon';
+import { TrainingService } from '../services/training.services';
 
 const trainingData: TrainingData = {
   electricite: {
@@ -16,7 +17,7 @@ const trainingData: TrainingData = {
     ],
     kwh: [
       { title: 'Comprendre les Kilowattheures (kWh)', text: '<p>Un kilowattheure (kWh) est une unité de mesure de l\'énergie. Il représente la quantité d\'énergie utilisée pour faire fonctionner un appareil d\'une puissance de 1 kilowatt pendant une heure.</p><p>Par exemple, si vous utilisez une ampoule de 100 watts pendant 10 heures, vous consommez 1 kWh d\'énergie (100 watts x 10 heures = 1000 wattheures = 1 kWh).</p>', image: 'https://placehold.co/600x400' },
-      { title: 'Calcul de la Consommation Énergétique', text: '<p>Pour calculer la consommation énergétique de vos appareils, multipliez leur puissance (en kilowatts) par le temps d\'utilisation (en heures). Par exemple, un appareil de 2 kW utilisé pendant 3 heures consommera 6 kWh (2 kW x 3 heures = 6 kWh).</p><p>Suivre votre consommation en kWh peut vous aider à identifier les appareils énergivores et à réduire votre consommation globale.</p>', image: 'https://placehold.co/600x400' }
+      { title: 'Calcul de la Consommation Énergétique', text: '<p>Pour calculer la consommation énergétique de vos appareils, multipliez leur puissance (en kilowatts) par le temps      this.pages = JSON.parse(data.pagesContent);ple, un appareil de 2 kW utilisé pendant 3 heures consommera 6 kWh (2 kW x 3 heures = 6 kWh).</p><p>Suivre votre consommation en kWh peut vous aider à identifier les appareils énergivores et à réduire votre consommation globale.</p>', image: 'https://placehold.co/600x400' }
     ]
   },
   chauffage: {
@@ -54,16 +55,31 @@ export class TrainingContentComponent implements OnInit {
   pageIndex: number = 0;
   pages: TrainingPage[] = [];
 
-  constructor(private route: ActivatedRoute, private router: Router) { }
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private trainingService: TrainingService
+  ) { }
 
   ngOnInit(): void {
     const topic = this.route.snapshot.paramMap.get('topic') as TrainingTopic;
     const content = this.route.snapshot.paramMap.get('content') ?? '';
+
+
     if (topic && trainingData[topic] && trainingData[topic][content]) {
       this.topic = topic;
       this.content = content;
-      this.pages = trainingData[topic][content];
+      console.warn(content);
+      //this.pages = trainingData[topic][content];
+      this.trainingService.getTrainingContent(content).subscribe(data => {
+        console.warn(data) 
+        console.warn(data.title)
+        console.warn(data.description)
+        console.warn(data.pagesContent)
+        this.pages = JSON.parse(data.pagesContent);
+      });
     }
+    
   }
 
   nextPage() {

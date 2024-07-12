@@ -1,0 +1,18 @@
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace EnergyAdvisor.Models
+{
+    public class TrainingContent
+    {
+        [Key]
+        public int TrainingContentId { get; set; }
+        public string Title { get; set; }
+
+        public string Theme {get; set;}
+        public string Description { get; set; }
+        public string PagesContent { get; set; }
+        public ICollection<TrainingProgress>? TrainingProgresses { get; set; }
+    }
+}

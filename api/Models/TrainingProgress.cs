@@ -8,7 +8,7 @@ namespace EnergyAdvisor.Models
         public int TrainingProgressId { get; set; }
         public int Page { get; set; }
         public int Progression { get; set; }
-        public User User { get; set; }
-        public TrainingContent TrainingContent { get; set; }
+        public int UserId { get; set; }
+        public int TrainingContentId { get; set; }
     }
 }

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EnergyAdvisor.Data;
 using EnergyAdvisor.Models;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
@@ -32,6 +33,21 @@ namespace EnergyAdvisor.Controllers
             {
                 return NotFound();
             }
+            return trainingProgress;
+        }
+
+        [HttpGet("user/{userId}/content/{contentId}")]
+        public async Task<ActionResult<TrainingProgress>> GetUserTrainingProgress(int userId, int contentId)
+        {
+            var trainingProgress = await _context.TrainingProgresses
+                .Where(tp => tp.UserId == userId && tp.TrainingContentId == contentId)
+                .FirstOrDefaultAsync();
+
+            if (trainingProgress == null)
+            {
+                return NotFound();
+            }
+
             return trainingProgress;
         }
 

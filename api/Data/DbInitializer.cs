@@ -159,8 +159,8 @@ public static class DbInitializer
 
         var trainingProgresses = new TrainingProgress[]
         {
-            new TrainingProgress { Page = 1, Progression = 50, User = users[0], TrainingContent = trainingContents[0] },
-            new TrainingProgress { Page = 2, Progression = 30, User = users[1], TrainingContent = trainingContents[1] }
+            new TrainingProgress { Page = 1, Progression = 50, UserId = 1, TrainingContentId = 1 },
+            new TrainingProgress { Page = 2, Progression = 30, UserId = 2, TrainingContentId = 2 }
         };
 
         context.TrainingProgresses.AddRange(trainingProgresses);

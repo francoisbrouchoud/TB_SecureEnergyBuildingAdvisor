@@ -36,18 +36,18 @@ namespace EnergyAdvisor.Controllers
         }
 
         [HttpGet("bytitle/{title}")]
-    public async Task<ActionResult<TrainingContent>> GetTrainingContentByTitle(string title)
-    {
-        var trainingContent = await _context.TrainingContents
-            .FirstOrDefaultAsync(tc => tc.Title.ToLower() == title.ToLower());
-        
-        if (trainingContent == null)
+        public async Task<ActionResult<TrainingContent>> GetTrainingContentByTitle(string title)
         {
-            return NotFound();
-        }
+            var trainingContent = await _context.TrainingContents
+                .FirstOrDefaultAsync(tc => tc.Title.ToLower() == title.ToLower());
+            
+            if (trainingContent == null)
+            {
+                return NotFound();
+            }
 
-        return trainingContent;
-    }
+            return trainingContent;
+        }
 
 
         [HttpPut("{id}")]

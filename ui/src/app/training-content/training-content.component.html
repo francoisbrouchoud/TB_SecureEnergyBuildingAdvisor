@@ -7,7 +7,6 @@
 
 <div class="container" *ngIf="pages && pages.length > 0">
   <div [innerHTML]="pages[pageIndex]['content']" class="htmltext"></div>
-  <p>{{pages}}</p>
 </div>
 
 <mat-progress-bar *ngIf="pages && pages.length > 0" mode="determinate" [value]="getProgress()"></mat-progress-bar>
@@ -18,7 +17,7 @@
   </button>
   <button mat-button color="primary"
           (click)="handleButtonClick()"
-          [disabled]="pageIndex >= pages.length - 1">
+          [disabled]="pageIndex > pages.length - 1">
     <mat-icon>{{ pageIndex === pages.length - 1 ? 'check' : 'arrow_forward' }}</mat-icon>
   </button>
 </div>

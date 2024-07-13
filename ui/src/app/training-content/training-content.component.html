@@ -5,21 +5,20 @@
   <span>Conseil énergétique des bâtiments</span>
 </mat-toolbar>
 
-<div class="container">
-  <h2>{{ pages[pageIndex].title }}</h2>
-  <div [innerHTML]="pages[pageIndex].text" class="htmltext"></div>
-  <img [src]="pages[pageIndex].image" alt="Training Image" class="training-image">
+<div class="container" *ngIf="pages && pages.length > 0">
+  <div [innerHTML]="pages[pageIndex]['content']" class="htmltext"></div>
+  <p>{{pages}}</p>
 </div>
 
-<mat-progress-bar mode="determinate" [value]="getProgress()"></mat-progress-bar>
+<mat-progress-bar *ngIf="pages && pages.length > 0" mode="determinate" [value]="getProgress()"></mat-progress-bar>
 
-  <div class="navigation-buttons">
+<div class="navigation-buttons" *ngIf="pages && pages.length > 0">
   <button mat-button color="primary" (click)="prevPage()" [disabled]="pageIndex === 0">
     <mat-icon>arrow_back</mat-icon>
   </button>
   <button mat-button color="primary"
           (click)="handleButtonClick()"
-            [disabled]="pageIndex > pages.length - 1">
+          [disabled]="pageIndex >= pages.length - 1">
     <mat-icon>{{ pageIndex === pages.length - 1 ? 'check' : 'arrow_forward' }}</mat-icon>
   </button>
 </div>

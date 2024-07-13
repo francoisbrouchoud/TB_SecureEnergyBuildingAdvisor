@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { TrainingContent } from '../models/training-conent.model';
+import { TrainingContent } from '../models/training-content.model';
+import { User } from '../models/user.model';
+import { TrainingProgress } from '../models/training-progess.model';
 
 @Injectable({
   providedIn: 'root'
@@ -16,9 +18,30 @@ export class TrainingService {
   }
 
   getTrainingContent(content: string): Observable<TrainingContent> {
-    console.warn(content);
-    console.log(`${this.apiUrl}/TrainingContents/bytitle/${content}`);
     return this.http.get<TrainingContent>(`${this.apiUrl}/TrainingContents/bytitle/${content}`);
   }
-}
 
+  getUsers(): Observable<User[]> {
+    return this.http.get<User[]>(`${this.apiUrl}/Users`);
+  }
+
+  getUser(id: number): Observable<User> {
+    return this.http.get<User>(`${this.apiUrl}/Users/${id}`);
+  }
+
+  createUser(user: User): Observable<User> {
+    return this.http.post<User>(`${this.apiUrl}/Users`, user);
+  }
+
+  getUserTrainingProgress(userId: number, contentId: number): Observable<TrainingProgress> {
+    return this.http.get<TrainingProgress>(`${this.apiUrl}/TrainingProgresses/user/${userId}/content/${contentId}`);
+  }
+
+  createTrainingProgress(progress: TrainingProgress): Observable<TrainingProgress> {
+    return this.http.post<TrainingProgress>(`${this.apiUrl}/TrainingProgresses`, progress);
+  }
+
+  updateTrainingProgress(progress: TrainingProgress): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/TrainingProgresses/${progress.trainingProgressId}`, progress);
+  }
+}

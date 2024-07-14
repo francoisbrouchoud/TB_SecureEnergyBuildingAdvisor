@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, throwError } from 'rxjs';
 import { TrainingContent } from '../models/training-content.model';
 import { User } from '../models/user.model';
 import { TrainingProgress } from '../models/training-progess.model';
@@ -38,7 +38,15 @@ export class TrainingService {
   }
 
   createTrainingProgress(progress: TrainingProgress): Observable<TrainingProgress> {
-    return this.http.post<TrainingProgress>(`${this.apiUrl}/TrainingProgresses`, progress);
+    return this.http.post<TrainingProgress>(`${this.apiUrl}/TrainingProgresses`, progress).pipe(
+      map(response => {
+        return response;
+      }),
+      catchError(error => {
+        console.error('Erreur à la création du trainingprogress:', error);
+        return throwError(error);
+      })
+    );
   }
 
   updateTrainingProgress(progress: TrainingProgress): Observable<void> {

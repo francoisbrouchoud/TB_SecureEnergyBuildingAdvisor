@@ -3,6 +3,7 @@ export interface TrainingContent {
   title: string;
   description: string;
   pagesContent: string;
+  imagePath: string;
 }
 
 export interface TrainingPage {

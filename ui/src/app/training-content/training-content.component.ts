@@ -18,8 +18,8 @@ import { TrainingProgress } from '../models/training-progess.model';
   styleUrls: ['./training-content.component.css']
 })
 export class TrainingContentComponent implements OnInit {
-  content: string = '';
-  pageIndex: number = 0;
+  contentId: number = 0;
+  pageIndex: number = 1;
   pages: TrainingPage[] = [];
   user: User | undefined;
   trainingProgress: TrainingProgress | undefined;
@@ -33,20 +33,22 @@ export class TrainingContentComponent implements OnInit {
 
   ngOnInit(): void {
     // fixed for dev
-    const userId = 1; 
-
+    const userId = 5; 
+    this.contentId = parseInt(this.route.snapshot.paramMap.get('id') ?? '0', 10);
+    this.pageIndex = parseInt(this.route.snapshot.paramMap.get('page') ?? '1', 10);
+   
     this.trainingService.getUser(userId).subscribe(user => {
       console.warn('User loaded:', user);
       this.user = user;
       this.initializeContentAndProgress();
     });
 
-    this.content = this.route.snapshot.paramMap.get('content') ?? '';
+    
   }
 
   initializeContentAndProgress() {
-    if (this.user && this.content) {
-      this.trainingService.getTrainingContent(this.content).subscribe(data => {
+    if (this.user && this.contentId) {
+      this.trainingService.getTrainingContentById(this.contentId).subscribe(data => {
         this.trainingContent = data;
         try {
           this.pages = JSON.parse(data.pagesContent).pages;
@@ -55,7 +57,7 @@ export class TrainingContentComponent implements OnInit {
         }
 
         console.warn('Training content:', this.trainingContent.trainingContentId, 'user:', this.user?.userId);
-
+/*
         this.trainingService.getUserTrainingProgress(this.user!.userId, this.trainingContent.trainingContentId).subscribe({
           next: (progress) => {
             console.warn("ma progression" + progress.page);
@@ -66,8 +68,9 @@ export class TrainingContentComponent implements OnInit {
               console.error("Progression introuvable");
             }
           }
-        });
+        }); */
       });
+     
     }
   }
 

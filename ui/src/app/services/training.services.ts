@@ -21,6 +21,14 @@ export class TrainingService {
     return this.http.get<TrainingContent>(`${this.apiUrl}/TrainingContents/bytitle/${content}`);
   }
 
+  getTrainingContentById(id: number): Observable<TrainingContent> {
+    return this.http.get<TrainingContent>(`${this.apiUrl}/TrainingContents/${id}`);
+  }
+
+  getTrainingContentsByTheme(theme: string): Observable<TrainingContent[]> {
+    return this.http.get<TrainingContent[]>(`${this.apiUrl}/TrainingContents/theme/${theme}`);
+  }
+
   getUsers(): Observable<User[]> {
     return this.http.get<User[]>(`${this.apiUrl}/Users`);
   }

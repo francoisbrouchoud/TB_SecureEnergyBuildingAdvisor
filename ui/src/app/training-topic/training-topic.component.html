@@ -1,24 +1,24 @@
 <mat-toolbar color="primary">
-    <button mat-icon-button routerLink="/training-theme">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <span>Conseil énergétique des bâtiments</span>
-  </mat-toolbar>
-  <div class="container">
-    <h3>{{ topic | titlecase }}</h3>
-    <div class="tiles">
-      <mat-card class="card" *ngFor="let topicItem of topics[topic]">
-        <mat-card-header>
-          <mat-card-title>{{ topicItem.name }}</mat-card-title>
-        </mat-card-header>
-        <img mat-card-image src="assets/{{ topicItem.route }}-icon.png" alt="{{ topicItem.name }}">
-        <mat-card-content>
-          <p>{{ topicItem.description}}</p>
-        </mat-card-content>
-        <mat-card-actions>
-          <button mat-raised-button color="primary" [routerLink]="[topicItem.route]">Démarrer la formation</button>
-        </mat-card-actions>
-      </mat-card>
-    </div>
+  <button mat-icon-button routerLink="/training-theme">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <span>Conseil énergétique des bâtiments</span>
+</mat-toolbar>
+<div class="container">
+  <h3>{{ topic | titlecase }}</h3>
+  <div class="tiles">
+    <mat-card class="card" *ngFor="let topicItem of topics">
+      <mat-card-header>
+        <mat-card-title>{{ topicItem.title }}</mat-card-title>
+      </mat-card-header>
+      <img mat-card-image src="assets/{{ topicItem.imagePath}}" alt="{{ topicItem.imagePath}}">
+      <mat-card-content>
+        <p>{{ topicItem.description }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, '0']">Démarrer la formation</button>
+        <button mat-raised-button color="secondary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, getProgressPage(topicItem)]" *ngIf="getProgressPage(topicItem)">Reprendre la formation</button>
+      </mat-card-actions>
+    </mat-card>
   </div>
-  
+</div>

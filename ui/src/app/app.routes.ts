@@ -10,5 +10,5 @@ export const routes: Routes = [
   { path: 'training-theme', component: TrainingThemeComponent },
   { path: 'building-data', component: BuildingDataComponent },
   { path: 'training-theme/:topic', component: TrainingTopicComponent },
-  { path: 'training-theme/:topic/:content', component: TrainingContentComponent }
+  { path: 'training-theme/:topic/:id/:page', component: TrainingContentComponent }
 ];

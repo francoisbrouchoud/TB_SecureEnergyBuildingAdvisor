@@ -41,13 +41,14 @@ namespace EnergyAdvisor.Controllers
         {
             var trainingProgress = await _context.TrainingProgresses
                 .Where(tp => tp.UserId == userId && tp.TrainingContentId == contentId)
+                .OrderByDescending(tp => tp.TrainingProgressId) 
                 .FirstOrDefaultAsync();
-
+        
             if (trainingProgress == null)
             {
                 return NotFound();
             }
-
+        
             return trainingProgress;
         }
 

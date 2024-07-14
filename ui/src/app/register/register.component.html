@@ -1,0 +1,34 @@
+<mat-toolbar color="primary">
+    <button mat-icon-button routerLink="/">
+      
+    </button>
+    <span>Conseil énergétique des bâtiments</span>
+  </mat-toolbar>
+  
+  <div class="container">
+    <h2>S'enregistrer</h2>
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <mat-form-field appearance="fill">
+        <mat-label>Prénom</mat-label>
+        <input matInput formControlName="firstName">
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Nom</mat-label>
+        <input matInput formControlName="lastName">
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email">
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput formControlName="password" type="password">
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Confirmez le mot de passe</mat-label>
+        <input matInput formControlName="confirmPassword" type="password">
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid">S'enregistrer</button>
+    </form>
+  </div>
+  

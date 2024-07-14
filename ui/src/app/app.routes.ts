@@ -4,11 +4,15 @@ import { TrainingThemeComponent } from './training-theme/training-theme.componen
 import { TrainingTopicComponent } from './training-topic/training-topic.component';
 import { TrainingContentComponent } from './training-content/training-content.component';
 import { BuildingDataComponent } from './building-data/building-data.component';
+import { RegisterComponent } from './register/register.component.';
+import { LoginComponent } from './login/login.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
   { path: 'training-theme', component: TrainingThemeComponent },
   { path: 'building-data', component: BuildingDataComponent },
   { path: 'training-theme/:topic', component: TrainingTopicComponent },
-  { path: 'training-theme/:topic/:id/:page', component: TrainingContentComponent }
+  { path: 'training-theme/:topic/:id/:page', component: TrainingContentComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent }
 ];

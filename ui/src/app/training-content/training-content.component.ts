@@ -32,7 +32,6 @@ export class TrainingContentComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    // fixed for dev
     const userId = 5; 
     this.contentId = parseInt(this.route.snapshot.paramMap.get('id') ?? '0', 10);
     this.pageIndex = parseInt(this.route.snapshot.paramMap.get('page') ?? '1', 10);
@@ -42,8 +41,6 @@ export class TrainingContentComponent implements OnInit {
       this.user = user;
       this.initializeContentAndProgress();
     });
-
-    
   }
 
   initializeContentAndProgress() {
@@ -70,9 +67,7 @@ export class TrainingContentComponent implements OnInit {
             }
           }); 
         }
-        
       });
-     
     }
   }
 
@@ -85,12 +80,10 @@ export class TrainingContentComponent implements OnInit {
       trainingContentId: this.trainingContent!.trainingContentId
     };
     
-    // Appel au service pour sauvegarder la nouvelle progression
     this.trainingService.createTrainingProgress(this.trainingProgress).subscribe({
       next: (response) => {
         this.trainingProgress!.trainingProgressId = response.trainingProgressId;
-        console.warn(response.trainingProgressId)
-        console.warn(this.trainingProgress?.trainingProgressId);
+        console.warn(response.trainingProgressId);
       },
       error: (err) => {
         console.error("Erreur à la création de la progression : ", err);
@@ -101,7 +94,7 @@ export class TrainingContentComponent implements OnInit {
   nextPage() {
     if (this.pageIndex < this.pages.length - 1) {
       this.pageIndex++;
-      this.updateProgress()
+      this.updateProgress();
     }
   }
 
@@ -132,7 +125,7 @@ export class TrainingContentComponent implements OnInit {
     if (this.trainingProgress) {
       const progress: TrainingProgress = {
         trainingProgressId: this.trainingProgress.trainingProgressId,
-        progression: 0, //TODO: update progression
+        progression: 0, 
         page: this.pageIndex,
         userId: this.trainingProgress.userId,
         trainingContentId: this.trainingProgress.trainingContentId
@@ -144,9 +137,7 @@ export class TrainingContentComponent implements OnInit {
         console.error("Err:", error);
       });
       
-    }
-    else {
-      console.warn("initialisation de la progression");
+    } else {
       this.initializeProgress();
     }
   }

@@ -11,13 +11,13 @@
       <mat-card-header>
         <mat-card-title>{{ topicItem.title }}</mat-card-title>
       </mat-card-header>
-      <img mat-card-image src="assets/{{ topicItem.imagePath}}" alt="{{ topicItem.imagePath}}">
+      <img mat-card-image src="assets/{{ topicItem.imagePath }}" alt="{{ topicItem.imagePath }}">
       <mat-card-content>
         <p>{{ topicItem.description }}</p>
       </mat-card-content>
       <mat-card-actions>
         <button mat-raised-button color="primary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, '0']">Démarrer la formation</button>
-        <button mat-raised-button color="secondary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, getProgressPage(topicItem)]" *ngIf="getProgressPage(topicItem)">Reprendre la formation</button>
+        <button mat-raised-button color="accent" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, getProgressPage(topicItem)]" *ngIf="getProgressPage(topicItem)">Reprendre la formation</button>
       </mat-card-actions>
     </mat-card>
   </div>

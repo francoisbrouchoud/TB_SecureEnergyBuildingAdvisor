@@ -63,6 +63,21 @@ namespace EnergyAdvisor.Controllers
             return trainingContent.TrainingContentId;
         }
 
+        [HttpGet("theme/{theme}")]
+        public async Task<ActionResult<IEnumerable<TrainingContent>>> GetTrainingContentsByTheme(string theme)
+        {
+            var trainingContents = await _context.TrainingContents
+                .Where(tc => tc.Theme.ToLower() == theme.ToLower())
+                .ToListAsync();
+
+            if (trainingContents == null || trainingContents.Count == 0)
+            {
+                return NotFound();
+            }
+
+            return trainingContents;
+        }
+
 
         [HttpPut("{id}")]
         public async Task<IActionResult> PutTrainingContent(int id, TrainingContent trainingContent)

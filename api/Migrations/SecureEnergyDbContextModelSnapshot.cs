@@ -33,6 +33,10 @@ namespace SecureEnergy.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PagesContent")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -114,21 +118,17 @@ namespace SecureEnergy.Migrations
 
             modelBuilder.Entity("EnergyAdvisor.Models.TrainingProgress", b =>
                 {
-                    b.HasOne("EnergyAdvisor.Models.TrainingContent", "TrainingContent")
+                    b.HasOne("EnergyAdvisor.Models.TrainingContent", null)
                         .WithMany("TrainingProgresses")
                         .HasForeignKey("TrainingContentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EnergyAdvisor.Models.User", "User")
+                    b.HasOne("EnergyAdvisor.Models.User", null)
                         .WithMany("TrainingProgresses")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("TrainingContent");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("EnergyAdvisor.Models.TrainingContent", b =>

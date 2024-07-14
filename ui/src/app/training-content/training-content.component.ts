@@ -57,18 +57,20 @@ export class TrainingContentComponent implements OnInit {
         }
 
         console.warn('Training content:', this.trainingContent.trainingContentId, 'user:', this.user?.userId);
-/*
-        this.trainingService.getUserTrainingProgress(this.user!.userId, this.trainingContent.trainingContentId).subscribe({
-          next: (progress) => {
-            console.warn("ma progression" + progress.page);
-            if (progress) {
-              this.trainingProgress = progress;
-              this.pageIndex = progress.page;
-            } else {
-              console.error("Progression introuvable");
+        if(this.pageIndex !== 0){
+          this.trainingService.getUserTrainingProgress(this.user!.userId, this.trainingContent.trainingContentId).subscribe({
+            next: (progress) => {
+              console.warn("ma progression" + progress.page);
+              if (progress) {
+                this.trainingProgress = progress;
+                this.pageIndex = progress.page;
+              } else {
+                console.error("Progression introuvable");
+              }
             }
-          }
-        }); */
+          }); 
+        }
+        
       });
      
     }

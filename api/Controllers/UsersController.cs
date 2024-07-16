@@ -34,11 +34,7 @@ namespace EnergyAdvisor.Controllers
             _configuration = configuration;
         }
 
-        [HttpGet]
-        public string Hi()
-        {
-            return "Hi";
-        }
+    
 
         [HttpPost("register")]
         public async Task<ActionResult<string>> Register(RegisterDto registerDto)
@@ -171,6 +167,29 @@ namespace EnergyAdvisor.Controllers
                 AccessFailedCount = user.AccessFailedCount
             });
         }
+
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<UserDetailDto>>> GetUsers()
+        {
+            var users = await _userManager.Users
+                .Select(u => new UserDetailDto
+                {
+                    Id = u.Id,
+                    Email = u.Email,
+                    FullName = u.FullName
+                })
+                .ToListAsync();
+
+            foreach (var user in users)
+            {
+                var roles = await _userManager.GetRolesAsync(await _userManager.FindByIdAsync(user.Id));
+                user.Roles = roles.ToArray();
+            }
+
+            return Ok(users);
+        }
+
 
 
 

@@ -10,16 +10,17 @@ public static class DbInitializer
     public static void Initialize(SecureEnergyDbContext context)
     {
         context.Database.Migrate();
-
+/*
         if (context.TrainingContents.Any())
         {
             return;
         }
-
+*/
         var users = new User[]
+
         {
-            new User { Firstname = "John", Lastname = "Doe", Email = "john.doe@example.com", Type = "Admin", Password = "password" },
-            new User { Firstname = "Jane", Lastname = "Doe", Email = "jane.doe@example.com", Type = "User", Password = "password" }
+            //new User { Firstname = "John", Lastname = "Doe", Email = "john.doe@example.com", Type = "Admin", Password = "password" },
+           //new User { Firstname = "Jane", Lastname = "Doe", Email = "jane.doe@example.com", Type = "User", Password = "password" }
         };
 
         context.Users.AddRange(users);
@@ -177,7 +178,7 @@ public static class DbInitializer
             }
         };
 
-        context.TrainingContents.AddRange(trainingContents);
+       // context.TrainingContents.AddRange(trainingContents);
         context.SaveChanges();
 
         var trainingProgresses = new TrainingProgress[]
@@ -186,7 +187,7 @@ public static class DbInitializer
             new TrainingProgress { Page = 2, Progression = 30, UserId = 2, TrainingContentId = 2 }
         };
 
-        context.TrainingProgresses.AddRange(trainingProgresses);
+      //  context.TrainingProgresses.AddRange(trainingProgresses);
         context.SaveChanges();
     }
 }

@@ -5,7 +5,7 @@ using EnergyAdvisor.Models;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Collections.Generic;
-
+/*
 namespace EnergyAdvisor.Controllers
 {
     [Route("api/[controller]")]
@@ -108,4 +108,6 @@ namespace EnergyAdvisor.Controllers
             return _context.TrainingProgresses.Any(e => e.TrainingProgressId == id);
         }
     }
+   
 }
+ */

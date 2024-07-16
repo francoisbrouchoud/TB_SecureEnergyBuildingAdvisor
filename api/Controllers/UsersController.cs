@@ -12,6 +12,7 @@ using System.Text;
 using System.Security.Claims;
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EnergyAdvisor.Controllers
 {
@@ -145,6 +146,32 @@ namespace EnergyAdvisor.Controllers
 
         }
 
+        [Authorize]
+        [HttpGet("detail")]
+        public async Task<ActionResult<UserDetailDto>> GetUserDetail()
+        {
+            var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var user = await _userManager.FindByIdAsync(currentUserId!);
+
+            if(user is null){
+                return NotFound(
+                    new AuthResponseDto{
+                        IsSuccess = false,
+                        Message = "Utilisateur inexistant"
+                    }
+                );
+            }
+
+            return Ok(new UserDetailDto
+            {
+                Id = user.Id,
+                FullName = user.FullName,
+                Email = user.Email,
+                Roles = [..await _userManager.GetRolesAsync(user)],
+                AccessFailedCount = user.AccessFailedCount
+            });
+        }
+
 
 
 /*
@@ -176,4 +203,6 @@ namespace EnergyAdvisor.Controllers
         }
         */
     }
+
+  
 }

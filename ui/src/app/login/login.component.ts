@@ -1,31 +1,65 @@
-import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
+import { Component, OnInit, inject } from '@angular/core';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, MatButtonModule, MatInputModule, MatToolbarModule],
+  imports: [
+    MatInputModule,
+    RouterLink,
+    MatSnackBarModule,
+    MatIconModule,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatToolbarModule,
+  ],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
 })
-export class LoginComponent {
-  loginForm: FormGroup;
+export class LoginComponent implements OnInit {
+  authService = inject(AuthService);
+  matSnackBar = inject(MatSnackBar);
+  router = inject(Router);
+  hide = true;
+  form!: FormGroup;
+  fb = inject(FormBuilder);
 
-  constructor(private fb: FormBuilder, private router: Router) {
-    this.loginForm = this.fb.group({
+  ngOnInit(): void {
+    this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required]
+      password: ['', Validators.required],
     });
   }
 
-  onLogin() {
-    if (this.loginForm.valid) {
-      console.log('login effectué', this.loginForm.value);
-      this.router.navigate(['/']);
+  login() {
+    if (this.form.valid) {
+      this.authService.login(this.form.value).subscribe({
+        next: (response) => {
+          this.matSnackBar.open(response.message, 'Close', {
+            duration: 5000,
+            horizontalPosition: 'center',
+          });
+          this.router.navigate(['/']);
+        },
+        error: (error) => {
+          this.matSnackBar.open(error.error.message, 'Close', {
+            duration: 3000,
+            horizontalPosition: 'center',
+          });
+        },
+      });
     }
   }
 }

@@ -83,7 +83,16 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseCors("AllowAll");
+//app.UseCors("AllowAll");
+
+app.UseCors(options =>  
+{
+    options.AllowAnyOrigin();
+    options.AllowAnyMethod();
+    options.AllowAnyHeader();
+});
+
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

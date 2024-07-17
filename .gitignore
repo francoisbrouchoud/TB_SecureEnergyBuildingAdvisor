@@ -255,3 +255,6 @@ ui/.angular/cache/18.0.2/vite/deps/@angular_common_http.js
 
 
 ui/.angular/cache/*
+
+**/cache/
+*.map

@@ -1,10 +1,12 @@
 using EnergyAdvisor.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace EnergyAdvisor.Controllers
 {
-    
+    [Authorize(Roles ="Admin")]
     [ApiController]
     [Route("api/[controller]")]
     public class RolesController : ControllerBase
@@ -42,6 +44,62 @@ namespace EnergyAdvisor.Controllers
 
             return BadRequest("Création du rôle a échoué");
         }
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<RoleResponseDto>>> GetRoles()
+        {
+            var roles = await _roleManager.Roles.ToListAsync();
+            
+            var roleResponses = new List<RoleResponseDto>();
+
+            foreach (var role in roles)
+            {
+                var usersInRole = await _userManager.GetUsersInRoleAsync(role.Name!);
+                roleResponses.Add(new RoleResponseDto
+                {
+                    Id = role.Id,
+                    Name = role.Name,
+                    TotalUsers = usersInRole.Count
+                });
+            }
+
+            return Ok(roleResponses);
+        }
+
+        [HttpPost("assign")]
+        public async Task<IActionResult> AssignRole([FromBody] RoleAssignDto roleAssignDto)
+        {
+            var user = await _userManager.FindByIdAsync(roleAssignDto.UserId);
+
+            if(user is null)
+            {
+                return NotFound("Utilisateur inexistant");
+            }
+
+            var role =await _roleManager.FindByIdAsync(roleAssignDto.RoleId);
+
+            if(role is null)
+
+            {
+                return NotFound("Role inexistant");
+            }
+
+            var result = await _userManager.AddToRoleAsync(user,role.Name!);
+
+            if(result.Succeeded)
+            {
+                return Ok(new {message="Role attribué avec succès"});
+            }
+
+            var error = result.Errors.FirstOrDefault();
+
+            return BadRequest(error!.Description);
+
+        }
+
+     
+
+
       
         
     }

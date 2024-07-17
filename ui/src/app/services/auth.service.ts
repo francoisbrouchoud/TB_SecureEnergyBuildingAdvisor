@@ -79,6 +79,15 @@ export class AuthService {
     localStorage.removeItem(this.tokenKey);
   };
 
+  getRoles = (): string[] | null => {
+    const token = this.getToken();
+    if(!token) 
+      return null;
+
+    const decodedToken: any = jwtDecode(token);
+    return decodedToken.role || null;
+  }
+
   private isTokenExpired() {
     const token = this.getToken();
     if (!token){
@@ -89,6 +98,10 @@ export class AuthService {
     if (isTokenExpired) this.logout();
     return isTokenExpired;
   }
+
+  getAll=():Observable<UserDetail[]> =>
+    this.http.get<UserDetail[]>(`${this.apiUrl}Users`);
+
 
 }
 

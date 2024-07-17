@@ -45,6 +45,7 @@ namespace EnergyAdvisor.Controllers
             return BadRequest("Création du rôle a échoué");
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<RoleResponseDto>>> GetRoles()
         {

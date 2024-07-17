@@ -6,6 +6,8 @@
   
   <span class="spacer"></span>
 
+  <a *ngIf="userDetail?.roles.includes('admin')" mat-button routerLink="/userlist">Admin</a>
+
 
   @if(isLoggedIn()){
     <div>

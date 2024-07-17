@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { RolesService } from '../services/roles.service';
+import { RoleService } from '../services/role.service';
 import { Observable } from 'rxjs';
 import { Role } from '../interfaces/role';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -19,13 +19,13 @@ import { AuthService } from '../services/auth.service';
   styleUrls: ['./register.component.css']
 })
 export class RegisterComponent implements OnInit {
-  roleService = inject(RolesService);
+  roleService = inject(RoleService);
   roles$!: Observable<Role[]>;
   fb = inject(FormBuilder);
   registerForm!: FormGroup;
   router = inject(Router);
-  confirmPassWordHide = true;
-  passwordHide = true;
+  confirmPassWordHide: boolean = true;
+  passwordHide: boolean = true;
   matSnackBar = inject(MatSnackBar);
   authService = inject(AuthService);
   
@@ -40,6 +40,8 @@ export class RegisterComponent implements OnInit {
     {
       validators: this.passwordMatchValidator,
     });
+
+    this.roles$ = this.roleService.getRoles();
   }
 
   passwordMatchValidator(group: FormGroup): { [key: string]: any } | null {

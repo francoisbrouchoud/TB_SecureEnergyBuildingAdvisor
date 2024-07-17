@@ -7,6 +7,9 @@ import { BuildingDataComponent } from './building-data/building-data.component';
 import { RegisterComponent } from './register/register.component';
 import { LoginComponent } from './login/login.component';
 import { AccountComponent } from './account/account.component';
+import { authGuard } from './guards/auth.guard';
+import { UserlistComponent } from './userlist/userlist.component';
+import { roleGuard } from './guards/role.guard';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -16,5 +19,15 @@ export const routes: Routes = [
   { path: 'training-theme/:topic/:id/:page', component: TrainingContentComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
-  { path : 'account', component: AccountComponent }
+  { 
+    path : 'account/:id', 
+    component: AccountComponent, 
+    canActivate: [authGuard]
+  },
+  {
+    path: 'userlist',
+    component: UserlistComponent,
+    canActivate: [roleGuard],
+    data: { roles: ['Admin'] }
+  }
 ];

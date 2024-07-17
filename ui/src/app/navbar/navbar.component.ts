@@ -32,6 +32,11 @@ export class NavbarComponent {
     return this.authService.isLoggedIn();
   }
 
+  isAdmin(): boolean {
+    const userDetails = this.authService.getUserDetail();
+    return userDetails && userDetails.roles.includes('Admin');
+  }
+
   logout() {
     this.authService.logout();
     this.matSnackBar.open('Vous vous êtes déconnecté.', 'Fermer', {

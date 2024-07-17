@@ -32,6 +32,22 @@ export class AuthService {
   private getToken = (): string | null =>
     localStorage.getItem(this.tokenKey) || '';
 
+
+  
+  getUserDetail = () => {
+    const token = this.getToken();
+    if (!token) return null;
+    const decodedToken: any = jwtDecode(token);
+    const userDetail = {
+      id: decodedToken.nameid,
+      fullName: decodedToken.name,
+      email: decodedToken.email,
+      roles: decodedToken.role || [],
+    };
+
+    return userDetail;
+  };
+
   isLoggedIn = (): boolean => {
     const token = this.getToken();
     if (!token) return false;

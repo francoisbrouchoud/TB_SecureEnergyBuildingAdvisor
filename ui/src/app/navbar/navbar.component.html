@@ -9,6 +9,12 @@
 
   @if(isLoggedIn()){
     <div>
+      <span>
+        Bienvenue {{ authService.getUserDetail()?.fullName }}
+        <span *ngIf="isAdmin()">(admin)</span>
+      </span>
+    </div>
+    <div>
           <button [routerLink]="['account',1]" mat-icon-button>
             <mat-icon>account_circle</mat-icon>
           </button>

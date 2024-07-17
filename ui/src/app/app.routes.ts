@@ -6,6 +6,7 @@ import { TrainingContentComponent } from './training-content/training-content.co
 import { BuildingDataComponent } from './building-data/building-data.component';
 import { RegisterComponent } from './register/register.component';
 import { LoginComponent } from './login/login.component';
+import { AccountComponent } from './account/account.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -14,5 +15,6 @@ export const routes: Routes = [
   { path: 'training-theme/:topic', component: TrainingTopicComponent },
   { path: 'training-theme/:topic/:id/:page', component: TrainingContentComponent },
   { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent }
+  { path: 'register', component: RegisterComponent },
+  { path : 'account', component: AccountComponent }
 ];

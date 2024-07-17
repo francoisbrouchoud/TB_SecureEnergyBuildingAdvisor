@@ -6,6 +6,7 @@ import { LoginRequest } from '../interfaces/login-request';
 import { AuthResponse } from '../interfaces/auth-response';
 import jwt_decode, { jwtDecode } from 'jwt-decode';
 import { RegisterRequest } from '../interfaces/register-request';
+import { UserDetail } from '../interfaces/user-detail';
 
 @Injectable({
   providedIn: 'root'
@@ -45,8 +46,12 @@ export class AuthService {
 
 
 
-  private getToken = (): string | null =>
+  getToken = (): string | null =>
     localStorage.getItem(this.tokenKey) || '';
+
+
+  getDetail=():Observable<UserDetail> =>
+    this.http.get<UserDetail>(`${this.apiUrl}Users/detail`);
 
 
   

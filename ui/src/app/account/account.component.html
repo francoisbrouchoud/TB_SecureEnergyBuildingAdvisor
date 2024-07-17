@@ -1,0 +1,12 @@
+<div class="account-container" *ngIf="accountDetail$ | async as accountDetail">
+    <h2>Account Details</h2>
+    <div class="account-info">
+      <p><strong>Full Name:</strong> {{ accountDetail.fullName }}</p>
+      <p><strong>Email:</strong> {{ accountDetail.email }}</p>
+      <p><strong>Roles:</strong> {{ accountDetail.roles.join(', ') }}</p>
+    </div>
+  </div>
+  <div *ngIf="!(accountDetail$ | async)">
+    <p>Loading account details...</p>
+  </div>
+  

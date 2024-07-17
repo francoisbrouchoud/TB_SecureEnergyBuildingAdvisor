@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { LoginRequest } from '../interfaces/login-request';
 import { AuthResponse } from '../interfaces/auth-response';
 import jwt_decode, { jwtDecode } from 'jwt-decode';
+import { RegisterRequest } from '../interfaces/register-request';
 
 @Injectable({
   providedIn: 'root'
@@ -28,6 +29,21 @@ export class AuthService {
         })
       );
   }
+
+  register(data: RegisterRequest): Observable<AuthResponse> {
+    return this.http
+      .post<AuthResponse>(`${this.apiUrl}Users/register`, data)
+      .pipe(
+        map((response) => {
+          if (response.isSuccess) {
+            localStorage.setItem(this.tokenKey, response.token);
+          }
+          return response;
+        })
+      );
+    }
+
+
 
   private getToken = (): string | null =>
     localStorage.getItem(this.tokenKey) || '';

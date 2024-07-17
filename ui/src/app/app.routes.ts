@@ -4,7 +4,7 @@ import { TrainingThemeComponent } from './training-theme/training-theme.componen
 import { TrainingTopicComponent } from './training-topic/training-topic.component';
 import { TrainingContentComponent } from './training-content/training-content.component';
 import { BuildingDataComponent } from './building-data/building-data.component';
-import { RegisterComponent } from './register/register.component.';
+import { RegisterComponent } from './register/register.component';
 import { LoginComponent } from './login/login.component';
 
 export const routes: Routes = [

@@ -4,7 +4,7 @@ import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { LoginRequest } from '../interfaces/login-request';
 import { AuthResponse } from '../interfaces/auth-response';
-import { jwtDecode } from 'jwt-decode';
+import jwt_decode, { jwtDecode } from 'jwt-decode';
 
 @Injectable({
   providedIn: 'root'
@@ -55,7 +55,4 @@ export class AuthService {
 
 }
 
-function jwtDecode(token: string) {
-  throw new Error('Function not implemented.');
 
-}

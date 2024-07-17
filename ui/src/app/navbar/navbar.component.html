@@ -1,14 +1,53 @@
 <mat-toolbar color="primary">
-    <button mat-icon-button>
-        <mat-icon>menu</mat-icon>
-    </button>
-    <span routerLink="/">Conseil énergétique des bâtiments</span>
-    
-    <span class="spacer"></span>
+  <button mat-icon-button>
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span routerLink="/">Conseil énergétique des bâtiments</span>
+  
+  <span class="spacer"></span>
+
+
+  @if(isLoggedIn()){
+    <div>
+          <button [routerLink]="['account',1]" mat-icon-button>
+            <mat-icon>account_circle</mat-icon>
+          </button>
+          <button (click)="logout()" mat-icon-button>
+            <mat-icon>
+              logout
+            </mat-icon>
+          </button>
+      </div>
+    }@else{
+<div>
+  <div class="flex gap5 items-center">
     <button mat-icon-button routerLink="/login">
       <mat-icon>login</mat-icon>
     </button>
     <button mat-icon-button routerLink="/register">
       <mat-icon>person_add</mat-icon>
     </button>
-  </mat-toolbar>
+
+  </div>
+  </div>
+    }
+
+
+
+  <ng-container *ngIf="isLoggedIn(); else notLoggedIn">
+    <span>Bienvenue</span>
+    <button mat-button routerLink="/account">Account</button>
+    <button mat-button (click)="logout()">Déconnexion</button>
+  </ng-container>
+  
+  <ng-template #notLoggedIn>
+    <div>
+      <button mat-icon-button routerLink="/login">
+        <mat-icon>login</mat-icon>
+      </button>
+      <button mat-icon-button routerLink="/register">
+        <mat-icon>person_add</mat-icon>
+      </button>
+    </div>
+  </ng-template>
+</mat-toolbar>

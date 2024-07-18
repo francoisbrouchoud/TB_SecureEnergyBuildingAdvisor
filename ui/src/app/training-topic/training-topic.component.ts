@@ -53,11 +53,16 @@ export class TrainingTopicComponent implements OnInit {
     this.trainingService.getAllProgresses().subscribe(
       (data: TrainingProgress[]) => {
         this.progresses = data;
+        console.warn('Progressions chargées:', this.progresses);
       },
       (error) => {
         console.error('Erreur lors du chargement des progressions:', error);
       }
     );
+  }
+
+  hasProgress(trainingContentId: number): boolean {
+    return this.progresses.some(p => p.trainingContentId === trainingContentId);
   }
 
   getResumeLink(trainingContentId: number): string {

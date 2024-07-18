@@ -1,144 +1,123 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TrainingService } from '../services/training.services';
-import { User } from '../models/user.model';
+import { AuthService } from '../services/auth.service';
 import { TrainingContent, TrainingPage } from '../models/training-content.model';
 import { TrainingProgress } from '../models/training-progess.model';
 
 @Component({
   selector: 'app-training-content',
   standalone: true,
-  imports: [MatButtonModule, MatProgressBarModule, MatToolbarModule, CommonModule, MatIconModule, RouterLink],
+  imports: [MatButtonModule, MatProgressBarModule, MatToolbarModule, CommonModule, MatIconModule],
   templateUrl: './training-content.component.html',
   styleUrls: ['./training-content.component.css']
 })
 export class TrainingContentComponent implements OnInit {
   contentId: number = 0;
-  pageIndex: number = 1;
+  pageIndex: number = 0;
   pages: TrainingPage[] = [];
-  user: User | undefined;
-  trainingProgress: TrainingProgress | undefined;
   trainingContent: TrainingContent | undefined;
+  userId: string | null = null;
+  progress: TrainingProgress | null = null;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private trainingService: TrainingService
-  ) { }
+    private trainingService: TrainingService,
+    private authService: AuthService
+  ) {}
 
   ngOnInit(): void {
-    const userId = 5; 
     this.contentId = parseInt(this.route.snapshot.paramMap.get('id') ?? '0', 10);
-    this.pageIndex = parseInt(this.route.snapshot.paramMap.get('page') ?? '1', 10);
-   
-    this.trainingService.getUser(userId).subscribe(user => {
-      console.warn('User loaded:', user);
-      this.user = user;
-      this.initializeContentAndProgress();
-    });
+    this.loadTrainingContent();
   }
 
-  initializeContentAndProgress() {
-    if (this.user && this.contentId) {
-      this.trainingService.getTrainingContentById(this.contentId).subscribe(data => {
-        this.trainingContent = data;
-        try {
-          this.pages = JSON.parse(data.pagesContent).pages;
-        } catch (error) {
-          console.error('Erreur de chargement du contenu de formation', error);
-        }
-
-        console.warn('Training content:', this.trainingContent.trainingContentId, 'user:', this.user?.userId);
-        if(this.pageIndex !== 0){
-          this.trainingService.getUserTrainingProgress(this.user!.userId, this.trainingContent.trainingContentId).subscribe({
-            next: (progress) => {
-              console.warn("ma progression" + progress.page);
-              if (progress) {
-                this.trainingProgress = progress;
-                this.pageIndex = progress.page;
-              } else {
-                console.error("Progression introuvable");
-              }
-            }
-          }); 
-        }
-      });
-    }
-  }
-
-  initializeProgress() {
-    this.trainingProgress = {
-      trainingProgressId: 0,
-      page: this.pageIndex,
-      progression: 0,
-      userId: this.user!.userId,
-      trainingContentId: this.trainingContent!.trainingContentId
-    };
-    
-    this.trainingService.createTrainingProgress(this.trainingProgress).subscribe({
-      next: (response) => {
-        this.trainingProgress!.trainingProgressId = response.trainingProgressId;
-        console.warn(response.trainingProgressId);
-      },
-      error: (err) => {
-        console.error("Erreur à la création de la progression : ", err);
+  loadTrainingContent(): void {
+    this.trainingService.getTrainingContentById(this.contentId).subscribe(data => {
+      this.trainingContent = data;
+      try {
+        this.pages = JSON.parse(data.pagesContent).pages;
+        this.loadProgress();
+      } catch (error) {
+        console.error('Erreur de chargement du contenu de formation', error);
       }
     });
   }
 
-  nextPage() {
-    if (this.pageIndex < this.pages.length - 1) {
-      this.pageIndex++;
-      this.updateProgress();
+
+  createInitialProgress(): void {
+    this.progress = {
+      progressId: 0,
+      userId: this.authService.getUserIdFromToken() ?? '', 
+      trainingContentId: this.contentId,
+      currentPageIndex: this.pageIndex
+    };
+
+    this.trainingService.updateProgress(this.progress).subscribe(
+      () => console.log('Nouvelle progression créée'),
+      error => console.error('Erreur de création de la nouvelle progression', error)
+    );
+  }
+
+  loadProgress(): void {
+    this.trainingService.getProgress(this.contentId).subscribe(
+      progress => {
+        this.progress = progress;
+        if (progress) {
+          this.pageIndex = progress.currentPageIndex;
+        }
+      },
+      error => {
+        console.warn('Erreur de chargement de la progression', error);
+        this.createInitialProgress();
+      }
+    );
+  }
+
+  updateProgress(): void {
+    if (this.authService.isLoggedIn() && this.progress) {
+      this.progress.currentPageIndex = this.pageIndex;
+
+      console.warn(this.progress);
+
+      this.trainingService.updateProgress(this.progress).subscribe(
+        () => console.warn('Progression mise à jour'),
+        error => console.warn('Erreur de mise à jour de la progression', error)
+      );
     }
   }
 
-  prevPage() {
+  nextPage(): void {
+    console.warn(this.pageIndex);
+    if (this.pageIndex < this.pages.length - 1) {
+      this.pageIndex++;
+      console.warn("nextPage");
+      this.updateProgress();
+     
+    }
+  }
+
+  prevPage(): void {
     if (this.pageIndex > 0) {
       this.pageIndex--;
       this.updateProgress();
     }
   }
 
-  completeTraining() {
+  completeTraining(): void {
     this.router.navigate(['/']);
   }
 
-  handleButtonClick() {
+  handleButtonClick(): void {
     if (this.pageIndex === this.pages.length - 1) {
       this.completeTraining();
     } else {
       this.nextPage();
-    }
-  }
-
-  getProgress() {
-    return ((this.pageIndex + 1) / this.pages.length) * 100;
-  }
-
-  updateProgress() {
-    if (this.trainingProgress) {
-      const progress: TrainingProgress = {
-        trainingProgressId: this.trainingProgress.trainingProgressId,
-        progression: 0, 
-        page: this.pageIndex,
-        userId: this.trainingProgress.userId,
-        trainingContentId: this.trainingProgress.trainingContentId
-      };
-
-      this.trainingService.updateTrainingProgress(progress).subscribe(() => {
-        console.warn("mise à jour de la progression");
-      }, error => {
-        console.error("Err:", error);
-      });
-      
-    } else {
-      this.initializeProgress();
     }
   }
 }

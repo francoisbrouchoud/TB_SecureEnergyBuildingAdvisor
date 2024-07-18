@@ -213,37 +213,28 @@ namespace EnergyAdvisor.Controllers
             });
         }
 
-
-
-
-/*
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<User>>> GetUsers()
+         [HttpGet("{id}")]
+        public async Task<ActionResult<UserDetailDto>> GetUserById(string id)
         {
-            return await _context.Users.ToListAsync();
-        }
-
-        [HttpGet("{id}")]
-        public async Task<ActionResult<User>> GetUser(int id)
-        {
-            var user = await _context.Users.FindAsync(id);
+            var user = await _userManager.FindByIdAsync(id);
             if (user == null)
             {
                 return NotFound();
             }
-            return user;
-        }
-        */
 
-        //[HttpPost]
-        /*
-        public async Task<ActionResult<User>> PostUser(User user)
-        {
-            _context.Users.Add(user);
-            await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetUser), new { id = user.UserId }, user);
+            return Ok(new UserDetailDto
+            {
+                Id = user.Id,
+                FullName = user.FullName,
+                Email = user.Email,
+                Roles = (await _userManager.GetRolesAsync(user)).ToArray(),
+                AccessFailedCount = user.AccessFailedCount,
+                TwoFactorEnabled = user.TwoFactorEnabled
+            });
         }
-        */
+
+
+
     }
 
   

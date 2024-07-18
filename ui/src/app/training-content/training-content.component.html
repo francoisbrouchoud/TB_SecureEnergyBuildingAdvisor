@@ -9,7 +9,7 @@
   <div [innerHTML]="pages[pageIndex]['content']" class="htmltext"></div>
 </div>
 
-<mat-progress-bar *ngIf="pages && pages.length > 0" mode="determinate" [value]="getProgress()"></mat-progress-bar>
+<mat-progress-bar *ngIf="pages && pages.length > 0" mode="determinate" [value]="((pageIndex+1)/pages.length)*100"></mat-progress-bar>
 
 <div class="navigation-buttons" *ngIf="pages && pages.length > 0">
   <button mat-button color="primary" (click)="prevPage()" [disabled]="pageIndex === 0">

@@ -7,7 +7,6 @@ using System.Collections.Generic;
 
 namespace EnergyAdvisor.Controllers
 {
-    /*
     [Route("api/[controller]")]
     [ApiController]
     public class TrainingContentsController : ControllerBase
@@ -136,6 +135,5 @@ namespace EnergyAdvisor.Controllers
             return _context.TrainingContents.Any(e => e.TrainingContentId == id);
         }
     }
-    */
 }
 

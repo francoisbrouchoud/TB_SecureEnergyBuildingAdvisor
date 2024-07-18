@@ -1,7 +1,6 @@
 export interface TrainingProgress {
-  trainingProgressId: number;
-  page: number;
-  progression: number;
-  userId: number;
+  progressId: number;
+  userId: string;
   trainingContentId: number;
+  currentPageIndex: number;
 }

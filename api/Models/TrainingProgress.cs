@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EnergyAdvisor.Models
 {
@@ -6,9 +7,13 @@ namespace EnergyAdvisor.Models
     {
         [Key]
         public int TrainingProgressId { get; set; }
-        public int Page { get; set; }
-        public int Progression { get; set; }
-        public int UserId { get; set; }
+
+        [ForeignKey("User")]
+        public string UserId { get; set; }
+
+         [ForeignKey("TrainingContent")]
         public int TrainingContentId { get; set; }
+
+        public int CurrentPageIndex { get; set; }
     }
 }

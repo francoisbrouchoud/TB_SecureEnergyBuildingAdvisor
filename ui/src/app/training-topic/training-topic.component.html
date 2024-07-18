@@ -17,7 +17,8 @@
       </mat-card-content>
       <mat-card-actions>
         <button mat-raised-button color="primary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, '0']">Démarrer la formation</button>
-        <button mat-raised-button color="accent" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, getProgressPage(topicItem)]" *ngIf="getProgressPage(topicItem)">Reprendre la formation</button>
+        <button mat-raised-button color="accent" [routerLink]="getResumeLink(topicItem.trainingContentId)">Reprendre la formation</button>
+
       </mat-card-actions>
     </mat-card>
   </div>

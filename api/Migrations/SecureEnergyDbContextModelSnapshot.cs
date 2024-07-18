@@ -63,17 +63,15 @@ namespace SecureEnergy.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TrainingProgressId"));
 
-                    b.Property<int>("Page")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Progression")
+                    b.Property<int>("CurrentPageIndex")
                         .HasColumnType("int");
 
                     b.Property<int>("TrainingContentId")
                         .HasColumnType("int");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("TrainingProgressId");
 

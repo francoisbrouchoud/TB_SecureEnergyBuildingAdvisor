@@ -20,10 +20,12 @@ import { TrainingProgress } from '../models/training-progess.model';
 export class TrainingTopicComponent implements OnInit {
   topic: string = '';
   topics: TrainingContent[] = [];
-  userId: number = 5; // fixed for dev
-  trainingProgresses: { [key: number]: TrainingProgress } = {};
+  progresses: TrainingProgress[] = [];
 
-  constructor(private route: ActivatedRoute, private trainingService: TrainingService) { }
+  constructor(
+    private route: ActivatedRoute,
+    private trainingService: TrainingService
+  ) {}
 
   ngOnInit(): void {
     const topicParam = this.route.snapshot.paramMap.get('topic');
@@ -32,13 +34,14 @@ export class TrainingTopicComponent implements OnInit {
     if (this.topic) {
       this.loadTopics(this.topic);
     }
+
+    this.loadAllProgresses();
   }
 
   loadTopics(topic: string) {
     this.trainingService.getTrainingContentsByTheme(topic).subscribe(
       (data: TrainingContent[]) => {
         this.topics = data;
-        this.loadUserProgress();
       },
       (error) => {
         console.error('Erreur lors du chargement des sujets:', error);
@@ -46,21 +49,20 @@ export class TrainingTopicComponent implements OnInit {
     );
   }
 
-  loadUserProgress() {
-    this.topics.forEach((topicItem) => {
-      this.trainingService.getUserTrainingProgress(this.userId, topicItem.trainingContentId).subscribe(
-        (progress: TrainingProgress) => {
-          this.trainingProgresses[topicItem.trainingContentId] = progress;
-        },
-        (error) => {
-          console.warn('Pas de progression trouvée pour le contenu:', topicItem.trainingContentId);
-        }
-      );
-    });
+  loadAllProgresses() {
+    this.trainingService.getAllProgresses().subscribe(
+      (data: TrainingProgress[]) => {
+        this.progresses = data;
+      },
+      (error) => {
+        console.error('Erreur lors du chargement des progressions:', error);
+      }
+    );
   }
 
-  getProgressPage(topicItem: TrainingContent): number | null {
-    const progress = this.trainingProgresses[topicItem.trainingContentId];
-    return progress ? progress.page : null;
+  getResumeLink(trainingContentId: number): string {
+    const progress = this.progresses.find(p => p.trainingContentId === trainingContentId);
+    const pageIndex = progress ? progress.currentPageIndex : 0;
+    return `/training-theme/${this.topic}/${trainingContentId}/${pageIndex}`;
   }
 }

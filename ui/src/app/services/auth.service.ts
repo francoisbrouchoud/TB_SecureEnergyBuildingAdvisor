@@ -49,6 +49,13 @@ export class AuthService {
   getToken = (): string | null =>
     localStorage.getItem(this.tokenKey) || '';
 
+  getUserIdFromToken(): string | null {
+    const token = this.getToken();
+    if (!token) return null;
+    const decodedToken: any = jwtDecode(token);
+    return decodedToken.nameid || null;
+  }
+
 
   getDetail=():Observable<UserDetail> =>
     this.http.get<UserDetail>(`${this.apiUrl}Users/detail`);

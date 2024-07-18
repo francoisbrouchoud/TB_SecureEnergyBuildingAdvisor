@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, Inject, inject } from '@angular/core';
 import { Router, RouterLink, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -29,6 +30,7 @@ export class NavbarComponent {
   authService = inject(AuthService);
   matSnackBar = inject(MatSnackBar);
   router = inject(Router);
+  location = inject(Location);
 
   isLoggedIn() {
     return this.authService.isLoggedIn();
@@ -46,5 +48,13 @@ export class NavbarComponent {
       horizontalPosition: 'center',
     });
     this.router.navigate(['/login']);
+  }
+
+  goBack() {
+    this.location.back();
+  }
+
+  possibleToGoBack(): boolean {
+    return window.history.length > 1;
   }
 }

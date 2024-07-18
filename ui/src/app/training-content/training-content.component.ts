@@ -34,15 +34,19 @@ export class TrainingContentComponent implements OnInit {
 
   ngOnInit(): void {
     this.contentId = parseInt(this.route.snapshot.paramMap.get('id') ?? '0', 10);
+    this.pageIndex = parseInt(this.route.snapshot.paramMap.get('page') ?? '0', 10);
     this.loadTrainingContent();
   }
 
   loadTrainingContent(): void {
     this.trainingService.getTrainingContentById(this.contentId).subscribe(data => {
       this.trainingContent = data;
+      console.warn(this.pageIndex);
       try {
         this.pages = JSON.parse(data.pagesContent).pages;
-        this.loadProgress();
+        if(this.pageIndex == -1) {
+          this.loadProgress();
+        }
       } catch (error) {
         console.error('Erreur de chargement du contenu de formation', error);
       }

@@ -68,6 +68,6 @@ export class TrainingTopicComponent implements OnInit {
   getResumeLink(trainingContentId: number): string {
     const progress = this.progresses.find(p => p.trainingContentId === trainingContentId);
     const pageIndex = progress ? progress.currentPageIndex : 0;
-    return `/training-theme/${this.topic}/${trainingContentId}/${pageIndex}`;
+    return `/training-theme/${this.topic}/${trainingContentId}/-1`;
   }
 }

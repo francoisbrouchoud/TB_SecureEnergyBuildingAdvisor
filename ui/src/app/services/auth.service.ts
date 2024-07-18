@@ -102,6 +102,10 @@ export class AuthService {
   getAll=():Observable<UserDetail[]> =>
     this.http.get<UserDetail[]>(`${this.apiUrl}Users`);
 
+  deleteUser(userId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}Users/${userId}`);
+  }
+
 
 }
 

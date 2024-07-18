@@ -1,1 +1,37 @@
-<p>users works!</p>
+<div class="container mx-auto py-10">
+    <h1 class="text-3xl font-bold text-center mb-8">All Users</h1>
+    <div class="shadow-md text-left rounded-md mt-4" *ngIf="users$ | async as users">
+      <mat-table [dataSource]="users" class="mat-elevation-z8">
+        <ng-container matColumnDef="name">
+          <mat-header-cell *matHeaderCellDef class="text-center"> Name </mat-header-cell>
+          <mat-cell *matCellDef="let item" class="text-center"> {{item.fullName}} </mat-cell>
+        </ng-container>
+        
+        <ng-container matColumnDef="email">
+          <mat-header-cell *matHeaderCellDef class="text-center"> Email </mat-header-cell>
+          <mat-cell *matCellDef="let item" class="text-center"> {{item.email}} </mat-cell>
+        </ng-container>
+        
+        <ng-container matColumnDef="role">
+          <mat-header-cell *matHeaderCellDef class="text-center"> Role </mat-header-cell>
+          <mat-cell *matCellDef="let item" class="text-center"> {{item.roles.join(', ') || '-'}} </mat-cell>
+        </ng-container>
+        
+        <ng-container matColumnDef="actions">
+          <mat-header-cell *matHeaderCellDef class="text-center"> Actions </mat-header-cell>
+          <mat-cell *matCellDef="let item" class="text-center">
+            <button mat-icon-button color="warn" (click)="deleteUser(item.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </mat-cell>
+        </ng-container>
+        
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      </mat-table>
+    </div>
+    <div *ngIf="!(users$ | async)">
+      <p class="text-center mt-4">Loading account details...</p>
+    </div>
+  </div>
+  

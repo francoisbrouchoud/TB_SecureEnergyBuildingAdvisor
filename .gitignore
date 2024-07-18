@@ -211,7 +211,6 @@ $RECYCLE.BIN/
 ~$*
 
 api/appsettings.json
-api/*.csproj
 api/bin/
 api/obj/
 api/appsettings.Development.json

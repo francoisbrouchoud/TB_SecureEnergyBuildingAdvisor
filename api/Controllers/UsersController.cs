@@ -193,6 +193,26 @@ namespace EnergyAdvisor.Controllers
             return Ok(users);
         }
 
+        [HttpDelete("{id}")]
+        public async Task<ActionResult<UserDetailDto>> DeleteUser(string id)
+        {
+            var user = await _userManager.FindByIdAsync(id);
+
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            await _userManager.DeleteAsync(user);
+
+            return Ok(new UserDetailDto
+            {
+                Id = user.Id,
+                Email = user.Email,
+                FullName = user.FullName
+            });
+        }
+
 
 
 

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, Inject, inject } from '@angular/core';
 import { Router, RouterLink, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu'; 
 import { AuthService } from '../services/auth.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-navbar',
@@ -18,7 +19,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatToolbarModule,
     MatIconModule,
     MatMenuModule, 
-    RouterLink
+    RouterLink, 
+    CommonModule
   ],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']

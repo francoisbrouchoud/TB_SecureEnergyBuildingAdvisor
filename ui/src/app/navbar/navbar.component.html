@@ -6,16 +6,19 @@
   
   <span class="spacer"></span>
 
-  <a *ngIf="userDetail?.roles.includes('admin')" mat-button routerLink="/userlist">Admin</a>
-
 
   @if(isLoggedIn()){
     <div>
       <span>
         Bienvenue {{ authService.getUserDetail()?.fullName }}
-        <span *ngIf="isAdmin()">(admin)</span>
       </span>
     </div>
+    <div *ngIf="isAdmin()">
+      <button mat-icon-button routerLink="/userlist">
+        <mat-icon>admin_panel_settings</mat-icon>
+      </button>
+    </div>
+
     <div>
           <button [routerLink]="['account',1]" mat-icon-button>
             <mat-icon>account_circle</mat-icon>
@@ -40,22 +43,4 @@
   </div>
     }
 
-
-
-  <ng-container *ngIf="isLoggedIn(); else notLoggedIn">
-    <span>Bienvenue</span>
-    <button mat-button routerLink="/account">Account</button>
-    <button mat-button (click)="logout()">Déconnexion</button>
-  </ng-container>
-  
-  <ng-template #notLoggedIn>
-    <div>
-      <button mat-icon-button routerLink="/login">
-        <mat-icon>login</mat-icon>
-      </button>
-      <button mat-icon-button routerLink="/register">
-        <mat-icon>person_add</mat-icon>
-      </button>
-    </div>
-  </ng-template>
 </mat-toolbar>

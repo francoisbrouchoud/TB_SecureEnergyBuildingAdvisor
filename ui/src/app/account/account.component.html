@@ -1,12 +1,12 @@
 <div class="account-container" *ngIf="accountDetail$ | async as accountDetail">
   <mat-card class="account-card">
     <mat-card-header>
-      <mat-card-title>Account Details</mat-card-title>
+      <mat-card-title>Mon compte</mat-card-title>
     </mat-card-header>
     <mat-card-content>
-      <p><strong>Full Name:</strong> {{ accountDetail.fullName }}</p>
-      <p><strong>Email:</strong> {{ accountDetail.email }}</p>
-      <p><strong>Roles:</strong> {{ accountDetail.roles.join(', ') }}</p>
+      <p><strong>Nom :</strong> {{ accountDetail.fullName }}</p>
+      <p><strong>Email :</strong> {{ accountDetail.email }}</p>
+      <p><strong>Mes roles :</strong> {{ accountDetail.roles.join(', ') }}</p>
     </mat-card-content>
     <mat-card-actions>
       <button mat-raised-button color="warn" (click)="deleteAccount()">Supprimer mon compte</button>

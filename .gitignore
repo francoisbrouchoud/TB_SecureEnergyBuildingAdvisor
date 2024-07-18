@@ -41,7 +41,6 @@ testem.log
 .DS_Store
 Thumbs.db
 
-
 ## ASP.NET ignore
 
 # User-specific files
@@ -211,50 +210,18 @@ $RECYCLE.BIN/
 ~$*
 
 api/appsettings.json
-api/..csproj
-api/appsettings.json
-ui/.angular/cache/18.0.2/SecureEnergyBuildingAdvisor/.tsbuildinfo
-ui/.angular/cache/18.0.2/vite/deps/@angular_common_http.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_common_http.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_common.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_core.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_forms.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_forms.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_button.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_button.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_card.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_card.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_form-field.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_form-field.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_icon.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_icon.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_input.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_input.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_progress-bar.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_progress-bar.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_toolbar.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_toolbar.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_platform-browser_animations_async.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_platform-browser_animations_async.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_platform-browser_animations.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_platform-browser_animations.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_platform-browser.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_router.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_router.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_common_http.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_common_http.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_common.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_core.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_button.js
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_button.js.map
-ui/.angular/cache/18.0.2/vite/deps/@angular_material_card.js
+api/*.csproj
+api/bin/
+api/obj/
+api/appsettings.Development.json
+api/appsettings.Production.json
+api/appsettings.Staging.json
 
-api/appsettings.json
-appsettings.json
-ui/.angular/cache/18.0.2/vite/deps/@angular_common_http.js
-
-
+# Angular cache in the ui folder
 ui/.angular/cache/*
 
+# Cache folders
 **/cache/
+
+# Source maps
 *.map

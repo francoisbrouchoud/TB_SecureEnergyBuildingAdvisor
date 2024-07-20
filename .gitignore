@@ -258,3 +258,5 @@ ui/.angular/cache/*
 
 **/cache/
 *.map
+ui/node_modules/*
+

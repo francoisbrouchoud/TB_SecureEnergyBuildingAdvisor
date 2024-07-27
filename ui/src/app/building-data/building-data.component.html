@@ -1,8 +1,7 @@
 <div class="container">
-   
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Saisir l'adresse du logement</mat-label>
-      <input matInput [formControl]="addressControl" (input)="searchAddress()" />
+      <input matInput [formControl]="addressControl" />
     </mat-form-field>
   
     <mat-list *ngIf="addresses.length > 0" class="address-list">
@@ -13,7 +12,6 @@
 
     <h3>Données sur le chauffage et l'isolation</h3>
     <p>Saisissez les données suivantes concernant votre maison</p>
-   
   
     <div class="content">
       <div class="left">
@@ -34,9 +32,6 @@
           <mat-label>Année de construction</mat-label>
           <input matInput type="number" [formControl]="yearControl" />
         </mat-form-field>
-       
       </div>
-     
     </div>
-  </div>
-  
+</div>

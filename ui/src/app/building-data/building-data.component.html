@@ -1,1 +1,30 @@
-<p>building-data works!</p>
+<div class="container">
+    <h3>Données sur le chauffage et l'isolation</h3>
+    <p>Saisissez les données suivantes concernant votre maison</p>
+   
+  
+    <div class="content">
+      <div class="left">
+        <mat-form-field appearance="outline">
+          <mat-label>Type de chauffage</mat-label>
+          <mat-select [formControl]="heatingControl">
+            <mat-option value="PAC">Pompe à chaleur</mat-option>
+            <mat-option value="Bois">Bois</mat-option>
+            <mat-option value="Solaire">Solaire</mat-option>
+            <mat-option value="CAD">Chaleur à distance</mat-option>
+            <mat-option value="Mazout">Mazout</mat-option>
+            <mat-option value="Gaz">Gaz</mat-option>
+            <mat-option value="Electricité">Electricité</mat-option>
+          </mat-select>
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline">
+          <mat-label>Année de construction</mat-label>
+          <input matInput type="number" [formControl]="yearControl" />
+        </mat-form-field>
+      </div>
+  
+      
+    </div>
+  </div>
+  

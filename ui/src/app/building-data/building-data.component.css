@@ -1,0 +1,24 @@
+.container {
+    width: 100%;
+    padding: 20px;
+  }
+  
+  .full-width {
+    width: 100%;
+  }
+  
+  .content {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .left {
+    flex: 0 0 45%;
+  }
+  
+
+  
+  mat-form-field {
+    width: 100%;
+    margin-bottom: 16px;
+  }

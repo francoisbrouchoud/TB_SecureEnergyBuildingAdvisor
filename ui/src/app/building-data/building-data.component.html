@@ -1,5 +1,6 @@
 <div class="container">
     <div class="address-section">
+      <p>Pour obtenir automantique des conseils sur votre logement, Saisissez l'adresse de celui-ci :</p>
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Saisir l'adresse du logement</mat-label>
         <input matInput [formControl]="addressControl" />
@@ -10,6 +11,10 @@
           {{ address.attrs.label }}
         </mat-list-item>
       </mat-list>
+
+      <div *ngIf="selectedAddress">
+        <p>ID : {{ selectedAddress.attrs.featureId }}</p>
+      </div>
     </div>
   
     <h3>Données sur le chauffage et l'isolation</h3>
@@ -36,5 +41,4 @@
         </mat-form-field>
       </div>
     </div>
-  </div>
-  
+</div>

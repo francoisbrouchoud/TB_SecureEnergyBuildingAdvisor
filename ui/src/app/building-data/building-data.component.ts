@@ -63,7 +63,43 @@ export class BuildingDataComponent implements OnInit {
 
   selectAddress(address: any) {
     this.selectedAddress = address;
-    this.addressControl.setValue(address.attrs.label, { emitEvent: false }); 
+    this.addressControl.setValue(address.attrs.label, { emitEvent: false });
     this.addresses = [];
+    this.fetchBuildingDetails(address.attrs.featureId);
+  }
+
+  fetchBuildingDetails(featureId: string) {
+    this.addressService.getBuildingDetails(featureId).subscribe((response: any) => {
+      const attributes = response.feature.attributes;
+      this.yearControl.setValue(attributes.gbauj);
+      this.setHeatingType(attributes.genh1);
+    });
+  }
+
+  setHeatingType(heatingCode: number) {
+    const heatingTypes: { [key: number]: string } = {
+      7500: 'Aucune',
+      7501: 'Pompe à chaleur',
+      7510: 'Géothermie',
+      7511: 'Sonde géothermique',
+      7512: 'Serpentin géothermique',
+      7513: 'Eau',
+      7520: 'Gaz',
+      7530: 'Mazout',
+      7540: 'Bois',
+      7541: 'Bois',
+      7542: 'Bois',
+      7543: 'Bois',
+      7550: 'Rejets thermiques',
+      7560: 'Electricité',
+      7570: 'Soleil',
+      7580: 'CAD',
+      7581: 'CAD',
+      7582: 'CAD',
+      7598: 'Indéterminée',
+      7599: 'Autre'
+    };
+    const heatingType = heatingTypes[heatingCode];
+    this.heatingControl.setValue(heatingType);
   }
 }

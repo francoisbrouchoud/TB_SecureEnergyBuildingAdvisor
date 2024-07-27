@@ -1,15 +1,17 @@
 <div class="container">
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Saisir l'adresse du logement</mat-label>
-      <input matInput [formControl]="addressControl" />
-    </mat-form-field>
+    <div class="address-section">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Saisir l'adresse du logement</mat-label>
+        <input matInput [formControl]="addressControl" />
+      </mat-form-field>
+      
+      <mat-list *ngIf="addresses.length > 0" class="address-list">
+        <mat-list-item *ngFor="let address of addresses" (click)="selectAddress(address)">
+          {{ address.attrs.label }}
+        </mat-list-item>
+      </mat-list>
+    </div>
   
-    <mat-list *ngIf="addresses.length > 0" class="address-list">
-      <mat-list-item *ngFor="let address of addresses" (click)="selectAddress(address)">
-        {{ address.attrs.label }}
-      </mat-list-item>
-    </mat-list>
-
     <h3>Données sur le chauffage et l'isolation</h3>
     <p>Saisissez les données suivantes concernant votre maison</p>
   
@@ -34,4 +36,5 @@
         </mat-form-field>
       </div>
     </div>
-</div>
+  </div>
+  

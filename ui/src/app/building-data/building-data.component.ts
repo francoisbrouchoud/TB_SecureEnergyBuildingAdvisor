@@ -7,7 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 import { NgFor, NgIf } from '@angular/common';
-
+import { AddressService } from '../services/address.service';
 
 @Component({
   selector: 'app-building-data',
@@ -27,6 +27,7 @@ import { NgFor, NgIf } from '@angular/common';
   styleUrls: ['./building-data.component.css']
 })
 export class BuildingDataComponent {
+  addressControl = new FormControl('', Validators.required);
   heatingControl = new FormControl('', Validators.required);
   yearControl = new FormControl<number | null>(null, [Validators.required, Validators.min(1850), Validators.max(new Date().getFullYear())]);
   
@@ -34,5 +35,23 @@ export class BuildingDataComponent {
   selectedAddress: any;
   advice: string = '';
   energySaving: string = '';
+
+  constructor(private addressService: AddressService) {}
+
+  searchAddress() {
+    const query = this.addressControl.value;
+    if (query && query.trim() !== '') {
+      this.addressService.searchAddress(query).subscribe((response: any) => {
+        this.addresses = response.results;
+      });
+    }
+  }
+
+  selectAddress(address: any) {
+    this.selectedAddress = address;
+    this.addressControl.setValue(address.attrs.label);
+    this.addresses = [];
+  }
+
   
 }

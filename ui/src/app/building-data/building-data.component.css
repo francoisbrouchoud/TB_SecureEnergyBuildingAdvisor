@@ -7,6 +7,13 @@
     width: 100%;
   }
   
+  .address-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+  }
+  
   .content {
     display: flex;
     justify-content: space-between;
@@ -22,3 +29,8 @@
     width: 100%;
     margin-bottom: 16px;
   }
+  
+  h3 {
+    margin-top: 0;
+  }
+  

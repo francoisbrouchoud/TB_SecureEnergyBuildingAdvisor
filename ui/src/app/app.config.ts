@@ -20,7 +20,7 @@ export const appConfig: ApplicationConfig = {
     MatCardModule,
     MatButtonModule,
     MatIconModule,
-    MatToolbarModule, provideAnimationsAsync()
+    MatToolbarModule, provideAnimationsAsync(), provideAnimationsAsync()
 
   ]
 };

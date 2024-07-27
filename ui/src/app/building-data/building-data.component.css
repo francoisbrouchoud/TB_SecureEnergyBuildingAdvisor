@@ -28,6 +28,10 @@
     flex: 0 0 45%;
     margin-right: 10px;
   }
+
+  .right {
+    flex: 0 0 45%;
+  }
   
   mat-form-field {
     width: 100%;

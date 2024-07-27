@@ -39,6 +39,14 @@
           <mat-label>Année de construction</mat-label>
           <input matInput type="number" [formControl]="yearControl" />
         </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="getAdvice()">Voir les conseils</button>
+    </div>
+
+    <div class="right">
+      <h3>Conseils</h3>
+      <p *ngIf="advice">{{ advice }}</p>
+      <p *ngIf="energySaving">{{ energySaving }}</p>
       </div>
     </div>
 </div>

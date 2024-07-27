@@ -102,4 +102,29 @@ export class BuildingDataComponent implements OnInit {
     const heatingType = heatingTypes[heatingCode];
     this.heatingControl.setValue(heatingType);
   }
+
+  getAdvice() {
+    const heatingType = this.heatingControl.value as string;
+    const year = this.yearControl.value;
+
+    if (['PAC', 'Bois', 'Solaire', 'CAD'].includes(heatingType)) {
+      this.advice = 'Félicitations ! Vous avez déjà un système de chauffage écologique basé sur des énergies renouvelables. Que ce soit du bois, une pompe à chaleur ou autre, vous contribuez activement à la protection de notre planète. Les systèmes de chauffage renouvelables ne sont pas seulement durables, mais ils aident aussi à réduire les coûts énergétiques à long terme. Merci de faire partie de la solution et d\'aider à préserver notre environnement.';
+    } else {
+      this.advice = 'Il est temps de changer ! Votre système de chauffage actuel repose sur des combustibles fossiles, qui sont limités et nocifs pour l\'environnement. Passer aux énergies renouvelables comme le bois, les pompes à chaleur ou l\'énergie solaire offre de nombreux avantages : vous réduisez vos émissions de CO2, diminuez vos coûts énergétiques à long terme et soutenez un avenir durable. Découvrez les différentes options disponibles et comment vous pouvez bénéficier des programmes de subventions gouvernementaux.';
+    }
+
+    if (year !== null) {
+      if (year < 1970) {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 5 fois plus d\'énergie.';
+      } else if (year < 1980) {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 5 fois plus d\'énergie.';
+      } else if (year < 1990) {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
+      } else if (year < 2000) {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
+      } else {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 0.5 fois plus d\'énergie.';
+      }
+    }
+  }
 }

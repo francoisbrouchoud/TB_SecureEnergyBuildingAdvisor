@@ -17,4 +17,10 @@ export class AddressService {
     const url = `https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bfs.gebaeude_wohnungs_register/${featureId}?returnGeometry=false`;
     return this.http.get(url);
   }
+
+  getCO2Data(egid: string): Observable<any> {
+    const formattedEgid = egid.replace(/_.*/, '');
+    const url = `https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bafu.klima-co2_ausstoss_gebaeude/${formattedEgid}`;
+    return this.http.get(url);
+  }
 }

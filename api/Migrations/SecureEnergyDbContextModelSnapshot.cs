@@ -22,6 +22,32 @@ namespace SecureEnergy.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("EnergyAdvisor.Models.BuildingCO2Data", b =>
+                {
+                    b.Property<int>("EGID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CO2_CLASS")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CO2_RANGE")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("GENH1")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("GWAERSCEH1")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("GWAERZH1")
+                        .HasColumnType("int");
+
+                    b.HasKey("EGID");
+
+                    b.ToTable("BuildingCO2Data");
+                });
+
             modelBuilder.Entity("EnergyAdvisor.Models.TrainingContent", b =>
                 {
                     b.Property<int>("TrainingContentId")

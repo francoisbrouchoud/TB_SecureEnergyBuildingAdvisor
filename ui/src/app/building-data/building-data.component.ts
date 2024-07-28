@@ -36,6 +36,7 @@ export class BuildingDataComponent implements OnInit {
   selectedAddress: any;
   advice: string = '';
   energySaving: string = '';
+  co2Range: string = '';
 
   constructor(private addressService: AddressService) {}
 
@@ -73,6 +74,13 @@ export class BuildingDataComponent implements OnInit {
       const attributes = response.feature.attributes;
       this.yearControl.setValue(attributes.gbauj);
       this.setHeatingType(attributes.genh1);
+      this.fetchCO2Data(featureId);
+    });
+  }
+
+  fetchCO2Data(featureId: string) {
+    this.addressService.getCO2Data(featureId).subscribe((response: any) => {
+      this.co2Range = response.feature.attributes.co2_range;
     });
   }
 

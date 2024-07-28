@@ -1,0 +1,14 @@
+.co2-scale {
+    display: flex;
+    flex-direction: column;
+    width: 100px;
+  }
+  
+  .co2-bar {
+    text-align: center;
+    padding: 10px;
+    color: white;
+    font-weight: bold;
+    margin: 2px 0; /* Adds spacing between bars */
+  }
+  

@@ -1,0 +1,9 @@
+<div class="co2-scale">
+    <p>Consommation de CO2 :</p>
+    <div *ngFor="let range of co2Ranges" 
+         class="co2-bar" 
+         [ngStyle]="{'background-color': range.color, 'border': range.label === co2Range ? '2px solid black' : 'none'}">
+      {{ range.label }}
+    </div>
+  </div>
+  

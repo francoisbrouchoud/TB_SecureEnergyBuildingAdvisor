@@ -9,6 +9,8 @@ import { CommonModule } from '@angular/common';
 import { NgFor, NgIf } from '@angular/common';
 import { AddressService } from '../services/address.service';
 import { catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
+import { CO2ScaleComponent } from "../co2-scale/co2-scale.component";
+
 
 @Component({
   selector: 'app-building-data',
@@ -22,8 +24,9 @@ import { catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'r
     MatButtonModule,
     CommonModule,
     NgIf,
-    NgFor
-  ],
+    NgFor,
+    CO2ScaleComponent
+],
   templateUrl: './building-data.component.html',
   styleUrls: ['./building-data.component.css']
 })

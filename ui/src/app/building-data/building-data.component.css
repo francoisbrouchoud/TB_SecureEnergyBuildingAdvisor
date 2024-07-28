@@ -1,7 +1,7 @@
 .container {
   width: 100%;
   padding: 20px;
-  box-sizing: border-box; /* Assurez-vous que le padding est inclus dans la largeur totale */
+  box-sizing: border-box; 
 }
 
 .address-section {
@@ -23,14 +23,14 @@
 .content {
   display: flex;
   justify-content: space-between;
-  flex-wrap: wrap; /* Ajout pour s'assurer que les éléments se déplacent à la ligne suivante si nécessaire */
-  max-width: 100%; /* Assurez-vous que la largeur maximale ne dépasse pas 100% */
+  flex-wrap: wrap; 
+  max-width: 100%; 
 }
 
 .left, .right {
-  flex: 1 1 45%; /* Permet de gérer la largeur des colonnes de manière plus fluide */
+  flex: 1 1 45%; 
   box-sizing: border-box;
-  margin-bottom: 20px; /* Ajout d'un espace en bas pour éviter les chevauchements */
+  margin-bottom: 20px; 
 }
 
 .form-group {
@@ -44,7 +44,7 @@ mat-form-field {
 }
 
 .dropdown-width {
-  max-width: 300px; /* Ajustez cette valeur selon vos besoins */
+  max-width: 300px; 
 }
 
 h3 {

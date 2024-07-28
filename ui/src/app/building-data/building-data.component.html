@@ -1,28 +1,28 @@
 <div class="container">
-    <div class="address-section">
-      <p>Pour obtenir automantique des conseils sur votre logement, Saisissez l'adresse de celui-ci :</p>
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Saisir l'adresse du logement</mat-label>
-        <input matInput [formControl]="addressControl" />
-      </mat-form-field>
-      
-      <mat-list *ngIf="addresses.length > 0" class="address-list">
-        <mat-list-item *ngFor="let address of addresses" (click)="selectAddress(address)">
-          {{ address.attrs.label }}
-        </mat-list-item>
-      </mat-list>
+  <div class="address-section">
+    <p>Pour obtenir automantique des conseils sur votre logement, Saisissez l'adresse de celui-ci :</p>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Saisir l'adresse du logement</mat-label>
+      <input matInput [formControl]="addressControl" />
+    </mat-form-field>
+    
+    <mat-list *ngIf="addresses.length > 0" class="address-list">
+      <mat-list-item *ngFor="let address of addresses" (click)="selectAddress(address)">
+        {{ address.attrs.label }}
+      </mat-list-item>
+    </mat-list>
 
-      <div *ngIf="selectedAddress">
-        <p>ID : {{ selectedAddress.attrs.featureId }}</p>
-      </div>
+    <div *ngIf="selectedAddress">
+      <p>ID : {{ selectedAddress.attrs.featureId }}</p>
     </div>
-  
-    <h3>Données sur le chauffage et l'isolation</h3>
-    <p>Saisissez les données suivantes concernant votre maison</p>
-  
-    <div class="content">
-      <div class="left">
-        <mat-form-field appearance="outline">
+  </div>
+
+  <div class="content">
+    <div class="left">
+      <h3>Données sur le chauffage et l'isolation</h3>
+      <p>Saisissez les données suivantes concernant votre maison</p>
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="dropdown-width">
           <mat-label>Type de chauffage</mat-label>
           <mat-select [formControl]="heatingControl">
             <mat-option value="PAC">Pompe à chaleur</mat-option>
@@ -34,19 +34,20 @@
             <mat-option value="Electricité">Electricité</mat-option>
           </mat-select>
         </mat-form-field>
-  
-        <mat-form-field appearance="outline">
+
+        <mat-form-field appearance="outline" class="dropdown-width">
           <mat-label>Année de construction</mat-label>
           <input matInput type="number" [formControl]="yearControl" />
         </mat-form-field>
+      </div>
 
-        <button mat-raised-button color="primary" (click)="getAdvice()">Voir les conseils</button>
+      <button mat-raised-button color="primary" (click)="getAdvice()">Voir les conseils</button>
     </div>
 
     <div class="right">
       <h3>Conseils</h3>
       <p *ngIf="advice">{{ advice }}</p>
       <p *ngIf="energySaving">{{ energySaving }}</p>
-      </div>
     </div>
+  </div>
 </div>

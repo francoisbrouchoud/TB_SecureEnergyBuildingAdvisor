@@ -1,48 +1,56 @@
 .container {
-    width: 100%;
-    padding: 20px;
-  }
-  
-  .address-section {
-    width: 50%;
-    margin: 0 auto 20px auto;
-  }
-  
-  .full-width {
-    width: 100%;
-  }
-  
-  .address-list {
-    max-height: 200px;
-    overflow-y: auto;
-    border: 1px solid #ccc;
-    margin-bottom: 20px;
-  }
-  
-  .content {
-    display: flex;
-    justify-content: space-between;
-  }
-  
-  .left {
-    flex: 0 0 45%;
-    margin-right: 10px;
-  }
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box; /* Assurez-vous que le padding est inclus dans la largeur totale */
+}
 
-  .right {
-    flex: 0 0 45%;
-  }
-  
-  mat-form-field {
-    width: 100%;
-    margin-bottom: 16px;
-  }
-  
-  h3 {
-    margin-top: 20px;
-  }
-  
-  p {
-    margin-top: 10px;
-  }
-  
+.address-section {
+  width: 50%;
+  margin: 0 auto 20px auto;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.address-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap; /* Ajout pour s'assurer que les éléments se déplacent à la ligne suivante si nécessaire */
+  max-width: 100%; /* Assurez-vous que la largeur maximale ne dépasse pas 100% */
+}
+
+.left, .right {
+  flex: 1 1 45%; /* Permet de gérer la largeur des colonnes de manière plus fluide */
+  box-sizing: border-box;
+  margin-bottom: 20px; /* Ajout d'un espace en bas pour éviter les chevauchements */
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.dropdown-width {
+  max-width: 300px; /* Ajustez cette valeur selon vos besoins */
+}
+
+h3 {
+  margin-top: 20px;
+}
+
+p {
+  margin-top: 10px;
+}

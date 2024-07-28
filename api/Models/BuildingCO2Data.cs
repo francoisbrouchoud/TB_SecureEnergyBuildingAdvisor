@@ -1,0 +1,15 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace EnergyAdvisor.Models
+{
+    public class BuildingCO2Data
+    {
+        [Key]
+        public int EGID { get; set; }
+        public int GWAERZH1 { get; set; }
+        public int GENH1 { get; set; }
+        public int GWAERSCEH1 { get; set; }
+        public int CO2_CLASS { get; set; }
+        public string CO2_RANGE { get; set; }
+    }
+}

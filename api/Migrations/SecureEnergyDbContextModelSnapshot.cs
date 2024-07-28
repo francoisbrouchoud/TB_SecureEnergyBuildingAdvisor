@@ -22,30 +22,36 @@ namespace SecureEnergy.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("EnergyAdvisor.Models.BuildingCO2Data", b =>
+            modelBuilder.Entity("EnergyAdvisor.Models.BuildingData", b =>
                 {
-                    b.Property<int>("EGID")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<int?>("CO2_CLASS")
-                        .HasColumnType("int");
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("CO2_RANGE")
+                    b.Property<string>("Address")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("GENH1")
+                    b.Property<string>("Egid")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HeatingType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Year")
                         .HasColumnType("int");
 
-                    b.Property<int?>("GWAERSCEH1")
-                        .HasColumnType("int");
+                    b.HasKey("Id");
 
-                    b.Property<int?>("GWAERZH1")
-                        .HasColumnType("int");
-
-                    b.HasKey("EGID");
-
-                    b.ToTable("BuildingCO2Data");
+                    b.ToTable("BuildingDatas");
                 });
 
             modelBuilder.Entity("EnergyAdvisor.Models.TrainingContent", b =>

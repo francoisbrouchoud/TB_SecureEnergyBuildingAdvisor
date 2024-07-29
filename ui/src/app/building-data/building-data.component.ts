@@ -10,6 +10,7 @@ import { NgFor, NgIf } from '@angular/common';
 import { AddressService } from '../services/address.service';
 import { catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 import { CO2ScaleComponent } from "../co2-scale/co2-scale.component";
+import { AuthService } from '../services/auth.service';
 
 
 @Component({
@@ -40,8 +41,13 @@ export class BuildingDataComponent implements OnInit {
   advice: string = '';
   energySaving: string = '';
   co2Range: string = '';
+  userData: any = {};
 
-  constructor(private addressService: AddressService) {}
+  constructor(
+    private addressService: AddressService,
+    private authService: AuthService 
+
+  ) {}
 
   ngOnInit() {
     this.addressControl.valueChanges.pipe(
@@ -63,7 +69,46 @@ export class BuildingDataComponent implements OnInit {
     ).subscribe((response: any) => {
       this.addresses = response.results;
     });
+
+    if (this.isLoggedIn()) {
+      this.loadUserData();
+    }
+
+    
   }
+
+  isLoggedIn(): boolean {
+    return this.authService.isLoggedIn();
+  }
+
+
+  saveData() {
+    if (this.isLoggedIn()) {
+      this.userData = {
+        address: this.addressControl.value,
+        egid: this.selectedAddress?.attrs.featureId,
+        heatingType: this.heatingControl.value,
+        year: this.yearControl.value,
+      };
+
+      this.authService.saveBuildingData(this.userData).subscribe(response => {
+        console.log('Données sauvegardées', response);
+      });
+    }
+  }
+
+  loadUserData() {
+    this.authService.getBuildingData().subscribe(data => {
+      if (data) {
+        this.userData = data;
+        this.addressControl.setValue(this.userData.address);
+        this.heatingControl.setValue(this.userData.heatingType);
+        this.yearControl.setValue(this.userData.year);
+        this.selectAddress({ attrs: { featureId: this.userData.egid, label: this.userData.address } });
+      }
+    });
+  }
+
 
   selectAddress(address: any) {
     this.selectedAddress = address;

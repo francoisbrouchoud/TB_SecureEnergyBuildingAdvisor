@@ -40,7 +40,7 @@
           <input matInput type="number" [formControl]="yearControl" />
         </mat-form-field>
       </div>
-
+      <button mat-raised-button color="primary" (click)="saveData()" *ngIf="isLoggedIn()">Enregistrer</button>
       <button mat-raised-button color="primary" (click)="getAdvice()">Voir les conseils</button>
     </div>
 

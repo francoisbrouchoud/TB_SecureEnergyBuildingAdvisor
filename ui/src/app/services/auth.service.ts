@@ -113,6 +113,14 @@ export class AuthService {
     return this.http.delete<void>(`${this.apiUrl}Users/${userId}`);
   }
 
+  saveBuildingData(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}Users/saveBuildingData`, data);
+  }
+
+  getBuildingData(): Observable<any> {
+    return this.http.get(`${this.apiUrl}Users/getBuildingData`);
+  }
+
 
 }
 

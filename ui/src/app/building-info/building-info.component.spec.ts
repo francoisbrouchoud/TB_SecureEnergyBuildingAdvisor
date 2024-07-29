@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HeatingDataComponent } from './heating-data.component';
+import { BuildingInfoComponent } from './building-info.component';
 
-describe('HeatingDataComponent', () => {
-  let component: HeatingDataComponent;
-  let fixture: ComponentFixture<HeatingDataComponent>;
+describe('BuildingInfoComponent', () => {
+  let component: BuildingInfoComponent;
+  let fixture: ComponentFixture<BuildingInfoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HeatingDataComponent]
+      imports: [BuildingInfoComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(HeatingDataComponent);
+    fixture = TestBed.createComponent(BuildingInfoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

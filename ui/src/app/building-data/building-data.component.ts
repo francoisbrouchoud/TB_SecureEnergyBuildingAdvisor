@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
 import { NgFor, NgIf } from '@angular/common';
 import { AddressService } from '../services/address.service';
@@ -8,8 +9,8 @@ import { catchError, of, switchMap, debounceTime, distinctUntilChanged } from 'r
 import { CO2ScaleComponent } from '../co2-scale/co2-scale.component';
 import { AuthService } from '../services/auth.service';
 import { AddressInputComponent } from '../address-input/address-input.component';
-import { HeatingDataComponent } from '../heating-data/heating-data.component';
 import { AdviceDisplayComponent } from '../advice-display/advice-display.component';
+import { BuildingInfoComponent } from "../building-info/building-info.component";
 
 @Component({
   selector: 'app-building-data',
@@ -17,14 +18,15 @@ import { AdviceDisplayComponent } from '../advice-display/advice-display.compone
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
+    MatCardModule,
     CommonModule,
     NgIf,
     NgFor,
     AddressInputComponent,
-    HeatingDataComponent,
     AdviceDisplayComponent,
-    CO2ScaleComponent
-  ],
+    CO2ScaleComponent,
+    BuildingInfoComponent
+],
   templateUrl: './building-data.component.html',
   styleUrls: ['./building-data.component.css']
 })

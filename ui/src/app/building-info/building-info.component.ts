@@ -6,7 +6,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-heating-data',
+  selector: 'app-building-info',
   standalone: true,
   imports: [
     ReactiveFormsModule,
@@ -15,10 +15,15 @@ import { CommonModule } from '@angular/common';
     MatSelectModule,
     CommonModule
   ],
-  templateUrl: './heating-data.component.html',
-  styleUrls: ['./heating-data.component.css']
+  templateUrl: './building-info.component.html',
+  styleUrls: ['./building-info.component.css']
 })
-export class HeatingDataComponent {
-  @Input() heatingControl = new FormControl('', Validators.required);
-  @Input() yearControl = new FormControl<number | null>(null, [Validators.required, Validators.min(1850), Validators.max(new Date().getFullYear())]);
+export class BuildingInfoComponent {
+  @Input() heatingControl = new FormControl('');
+  @Input() yearControl = new FormControl<number | null>(null, [
+    Validators.min(1850),
+    Validators.max(new Date().getFullYear())
+  ]);
+  
+  currentYear: number = new Date().getFullYear();
 }

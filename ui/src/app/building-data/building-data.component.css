@@ -9,17 +9,6 @@
   margin: 0 auto 20px auto;
 }
 
-.full-width {
-  width: 100%;
-}
-
-.address-list {
-  max-height: 200px;
-  overflow-y: auto;
-  border: 1px solid #ccc;
-  margin-bottom: 20px;
-}
-
 .content {
   display: flex;
   justify-content: space-between;
@@ -31,20 +20,6 @@
   flex: 1 1 45%; 
   box-sizing: border-box;
   margin-bottom: 20px; 
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-mat-form-field {
-  width: 100%;
-}
-
-.dropdown-width {
-  max-width: 300px; 
 }
 
 h3 {

@@ -52,11 +52,6 @@ export class BuildingDataComponent implements OnInit {
       this.loadUserData();
     }
 
-    this.addressControl.valueChanges.pipe(
-      debounceTime(300),
-      distinctUntilChanged()
-    ).subscribe(() => this.getAdvice());
-
     this.heatingControl.valueChanges.pipe(
       debounceTime(300),
       distinctUntilChanged()

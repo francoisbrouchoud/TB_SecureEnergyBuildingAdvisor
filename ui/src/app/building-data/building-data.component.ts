@@ -26,7 +26,7 @@ import { BuildingInfoComponent } from "../building-info/building-info.component"
     AdviceDisplayComponent,
     CO2ScaleComponent,
     BuildingInfoComponent
-],
+  ],
   templateUrl: './building-data.component.html',
   styleUrls: ['./building-data.component.css']
 })

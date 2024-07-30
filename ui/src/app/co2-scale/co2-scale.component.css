@@ -8,8 +8,10 @@
   min-width: 40px;
   padding: 10px;
   color: white;
-  font-weight: bold;
   margin: 2px 0; 
 }
   
+h3{
+    font-size: 1.5em;
+}
 

@@ -14,12 +14,13 @@
       </mat-card>
     </div>
 
-    <div class="right">
+    <div class="right" *ngIf="advice || energySaving || co2Range " >
       <mat-card class="card">
-        <h3>Conseils</h3>
-        <p *ngIf="advice">{{ advice }}</p>
-        <p *ngIf="energySaving">{{ energySaving }}</p>
-        <app-co2-scale *ngIf="co2Range" [co2Range]="co2Range"></app-co2-scale>
+        <app-advice-display 
+          [advice]="advice" 
+          [energySaving]="energySaving" 
+          [co2Range]="co2Range">
+        </app-advice-display>
       </mat-card>
     </div>
   </div>

@@ -97,6 +97,9 @@ export class BuildingDataComponent implements OnInit {
   selectAddress(address: any) {
     this.selectedAddress = address;
     this.addressControl.setValue(address.attrs.label, { emitEvent: false });
+    this.advice = '';
+    this.energySaving = '';
+    this.co2Range = '';
     this.fetchBuildingDetails(address.attrs.featureId);
   }
 

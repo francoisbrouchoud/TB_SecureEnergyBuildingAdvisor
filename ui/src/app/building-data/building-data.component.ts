@@ -1,12 +1,177 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
+import { AddressService } from '../services/address.service';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { CO2ScaleComponent } from '../co2-scale/co2-scale.component';
+import { AuthService } from '../services/auth.service';
+import { AddressInputComponent } from '../address-input/address-input.component';
+import { AdviceDisplayComponent } from '../advice-display/advice-display.component';
+import { BuildingInfoComponent } from "../building-info/building-info.component";
 
 @Component({
   selector: 'app-building-data',
   standalone: true,
-  imports: [],
+  imports: [
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatCardModule,
+    CommonModule,
+    NgIf,
+    NgFor,
+    AddressInputComponent,
+    AdviceDisplayComponent,
+    CO2ScaleComponent,
+    BuildingInfoComponent
+  ],
   templateUrl: './building-data.component.html',
-  styleUrl: './building-data.component.css'
+  styleUrls: ['./building-data.component.css']
 })
-export class BuildingDataComponent {
+export class BuildingDataComponent implements OnInit {
+  addressControl = new FormControl('', Validators.required);
+  heatingControl = new FormControl('', Validators.required);
+  yearControl = new FormControl<number | null>(null, [Validators.required, Validators.min(1850), Validators.max(new Date().getFullYear())]);
+  
+  addresses: any[] = [];
+  selectedAddress: any;
+  advice: string = '';
+  energySaving: string = '';
+  co2Range: string = '';
+  userData: any = {};
 
+  constructor(
+    private addressService: AddressService,
+    private authService: AuthService
+  ) {}
+
+  ngOnInit() {
+    if (this.isLoggedIn()) {
+      this.loadUserData();
+    }
+
+    this.heatingControl.valueChanges.pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    ).subscribe(() => this.getAdvice());
+
+    this.yearControl.valueChanges.pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    ).subscribe(() => this.getAdvice());
+  }
+
+  isLoggedIn(): boolean {
+    return this.authService.isLoggedIn();
+  }
+
+  saveData() {
+    if (this.isLoggedIn()) {
+      this.userData = {
+        address: this.addressControl.value,
+        egid: this.selectedAddress?.attrs.featureId,
+        heatingType: this.heatingControl.value,
+        year: this.yearControl.value,
+      };
+
+      this.authService.saveBuildingData(this.userData).subscribe(response => {
+        console.log('Données sauvegardées', response);
+      });
+    }
+  }
+
+  loadUserData() {
+    this.authService.getBuildingData().subscribe(data => {
+      if (data) {
+        this.userData = data;
+        this.addressControl.setValue(this.userData.address);
+        this.heatingControl.setValue(this.userData.heatingType);
+        this.yearControl.setValue(this.userData.year);
+        this.selectAddress({ attrs: { featureId: this.userData.egid, label: this.userData.address } });
+      }
+    });
+  }
+
+  selectAddress(address: any) {
+    this.selectedAddress = address;
+    this.addressControl.setValue(address.attrs.label, { emitEvent: false });
+    this.advice = '';
+    this.energySaving = '';
+    this.co2Range = '';
+    this.fetchBuildingDetails(address.attrs.featureId);
+  }
+
+  fetchBuildingDetails(featureId: string) {
+    this.addressService.getBuildingDetails(featureId).subscribe((response: any) => {
+      const attributes = response.feature.attributes;
+      this.yearControl.setValue(attributes.gbauj);
+      this.setHeatingType(attributes.genh1);
+      this.fetchCO2Data(featureId);
+    });
+  }
+
+  fetchCO2Data(featureId: string) {
+    this.addressService.getCO2Data(featureId).subscribe((response: any) => {
+      this.co2Range = response.feature.attributes.co2_range;
+    });
+  }
+
+  setHeatingType(heatingCode: number) {
+    const heatingTypes: { [key: number]: string } = {
+      // Aucune
+      7500: 'Autre',
+      7501: 'PAC',
+      7510: 'Géothermie',
+      // Sonde géothermique
+      7511: 'PAC',
+      // Serpentin géothermique
+      7512: 'PAC',
+      // Eau
+      7513: 'PAC',
+      7520: 'Gaz',
+      7530: 'Mazout',
+      7540: 'Bois',
+      7541: 'Bois',
+      7542: 'Bois',
+      7543: 'Bois',
+      // Chauffage à distance
+      7550: 'CAD',
+      7560: 'Electricité',
+      7570: 'Solaire',
+      7580: 'CAD',
+      7581: 'CAD',
+      7582: 'CAD',
+      // Inderterminée
+      7598: 'Autre',
+      7599: 'Autre'
+    };
+    const heatingType = heatingTypes[heatingCode];
+    this.heatingControl.setValue(heatingType);
+  }
+
+  getAdvice() {
+    const heatingType = this.heatingControl.value as string;
+    const year = this.yearControl.value;
+
+    if (['PAC', 'Bois', 'Solaire', 'CAD', "Géothermie"].includes(heatingType)) {
+      this.advice = 'Félicitations ! Vous avez déjà un système de chauffage écologique basé sur des énergies renouvelables. Que ce soit du bois, une pompe à chaleur ou autre, vous contribuez activement à la protection de notre planète. Les systèmes de chauffage renouvelables ne sont pas seulement durables, mais ils aident aussi à réduire les coûts énergétiques à long terme. Merci de faire partie de la solution et d\'aider à préserver notre environnement.';
+    } else if (['Gaz', 'Mazout', 'Electricité'].includes(heatingType)) {
+      this.advice = 'Il est temps de changer ! Votre système de chauffage actuel repose sur des combustibles fossiles, qui sont limités et nocifs pour l\'environnement. Passer aux énergies renouvelables comme le bois, les pompes à chaleur ou l\'énergie solaire offre de nombreux avantages : vous réduisez vos émissions de CO2, diminuez vos coûts énergétiques à long terme et soutenez un avenir durable. Découvrez les différentes options disponibles et comment vous pouvez bénéficier des programmes de subventions gouvernementaux.';
+    }
+
+    if (year !== null) {
+      if (year < 1970) {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 5 fois plus d\'énergie.';
+      } else if (year < 1980) {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 5 fois plus d\'énergie.';
+      } else if (year < 1990) {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
+      } else if (year < 2000) {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
+      } else {
+        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 0.5 fois plus d\'énergie.';
+      }
+    }
+  }
 }

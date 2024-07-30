@@ -1,0 +1,5 @@
+<h3 *ngIf="advice">Conseils pour le chauffage</h3>
+<p *ngIf="advice">{{ advice }}</p>
+<h3 *ngIf="energySaving">Conseils pour l'isolation</h3>
+<p *ngIf="energySaving">{{ energySaving }}</p>
+<app-co2-scale *ngIf="co2Range" [co2Range]="co2Range"></app-co2-scale>

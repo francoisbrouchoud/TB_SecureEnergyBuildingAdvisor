@@ -1,0 +1,17 @@
+.co2-scale {
+    display: flex;
+    flex-direction: row;
+  }
+  
+.co2-bar {
+  text-align: center;
+  min-width: 40px;
+  padding: 10px;
+  color: white;
+  margin: 2px 0; 
+}
+  
+h3{
+    font-size: 1.5em;
+}
+

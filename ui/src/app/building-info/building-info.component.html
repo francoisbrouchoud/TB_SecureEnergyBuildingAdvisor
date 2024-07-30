@@ -1,0 +1,32 @@
+<div>
+  <h3>Données du logement</h3>
+  <p>Saisissez les données suivantes concernant votre maison :</p>
+
+  <mat-form-field appearance="outline" class="dropdown-width">
+      <mat-label>Type de chauffage</mat-label>
+      <mat-select [formControl]="heatingControl">
+        <mat-option value="PAC">Pompe à chaleur</mat-option>
+        <mat-option value="Bois">Bois</mat-option>
+        <mat-option value="Solaire">Solaire</mat-option>
+        <mat-option value="CAD">Chaleur à distance</mat-option>
+        <mat-option value="Mazout">Mazout</mat-option>
+        <mat-option value="Gaz">Gaz</mat-option>
+        <mat-option value="Electricité">Electricité</mat-option>
+        <mat-option value="Géothermie">Géothermie</mat-option>
+        <mat-option value="Autre">Autre</mat-option>
+      </mat-select>
+  </mat-form-field>
+  
+  <mat-form-field appearance="outline" class="dropdown-width">
+    <mat-label>Année de construction</mat-label>
+    <input matInput type="number" [formControl]="yearControl" />
+    <mat-error *ngIf="yearControl.hasError('min') && yearControl.touched">
+      L'année doit être supérieure ou égale à 1850
+    </mat-error>
+    <mat-error *ngIf="yearControl.hasError('max') && yearControl.touched">
+      L'année doit être inférieure ou égale à {{ currentYear }}
+    </mat-error>
+  </mat-form-field>
+</div>
+
+  

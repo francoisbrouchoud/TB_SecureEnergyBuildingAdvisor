@@ -1,0 +1,14 @@
+<h3>Conseils énergétiques pour votre logement</h3>
+
+<div class="search-zone">
+  <mat-form-field appearance="outline" class="address-search-bar">
+      <mat-label>Saisir l'adresse postale du logement pour obtenir des conseils :</mat-label>
+      <input matInput [formControl]="addressControl" />
+  </mat-form-field>
+    
+  <mat-list *ngIf="addresses.length > 0" class="address-list">
+      <mat-list-item *ngFor="let address of addresses" (click)="selectAddress(address)">
+        {{ address.attrs.label }}
+      </mat-list-item>
+  </mat-list>
+</div>

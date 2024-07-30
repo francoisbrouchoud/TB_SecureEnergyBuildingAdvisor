@@ -1,1 +1,27 @@
-<p>building-data works!</p>
+<div class="container">
+  <div class="address-section">
+    <app-address-input [addressControl]="addressControl" (addressSelected)="selectAddress($event)"></app-address-input>
+  </div>
+
+  <div class="content">
+    <div class="left">
+      <mat-card class="card">
+        <app-building-info [heatingControl]="heatingControl" [yearControl]="yearControl"></app-building-info>
+        <div class="button-group">
+          <button mat-raised-button color="primary" (click)="saveData()" *ngIf="isLoggedIn()">Enregistrer</button>
+          <button mat-raised-button color="accent" (click)="getAdvice()">Voir les conseils</button>
+        </div>
+      </mat-card>
+    </div>
+
+    <div class="right" *ngIf="advice || energySaving || co2Range " >
+      <mat-card class="card">
+        <app-advice-display 
+          [advice]="advice" 
+          [energySaving]="energySaving" 
+          [co2Range]="co2Range">
+        </app-advice-display>
+      </mat-card>
+    </div>
+  </div>
+</div>

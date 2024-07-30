@@ -119,25 +119,31 @@ export class BuildingDataComponent implements OnInit {
 
   setHeatingType(heatingCode: number) {
     const heatingTypes: { [key: number]: string } = {
-      7500: 'Aucune',
-      7501: 'Pompe à chaleur',
+      // Aucune
+      7500: 'Autre',
+      7501: 'PAC',
       7510: 'Géothermie',
-      7511: 'Sonde géothermique',
-      7512: 'Serpentin géothermique',
-      7513: 'Eau',
+      // Sonde géothermique
+      7511: 'PAC',
+      // Serpentin géothermique
+      7512: 'PAC',
+      // Eau
+      7513: 'PAC',
       7520: 'Gaz',
       7530: 'Mazout',
       7540: 'Bois',
       7541: 'Bois',
       7542: 'Bois',
       7543: 'Bois',
-      7550: 'Rejets thermiques',
+      // Chauffage à distance
+      7550: 'CAD',
       7560: 'Electricité',
-      7570: 'Soleil',
+      7570: 'Solaire',
       7580: 'CAD',
       7581: 'CAD',
       7582: 'CAD',
-      7598: 'Indéterminée',
+      // Inderterminée
+      7598: 'Autre',
       7599: 'Autre'
     };
     const heatingType = heatingTypes[heatingCode];
@@ -148,9 +154,9 @@ export class BuildingDataComponent implements OnInit {
     const heatingType = this.heatingControl.value as string;
     const year = this.yearControl.value;
 
-    if (['PAC', 'Bois', 'Solaire', 'CAD'].includes(heatingType)) {
+    if (['PAC', 'Bois', 'Solaire', 'CAD', "Géothermie"].includes(heatingType)) {
       this.advice = 'Félicitations ! Vous avez déjà un système de chauffage écologique basé sur des énergies renouvelables. Que ce soit du bois, une pompe à chaleur ou autre, vous contribuez activement à la protection de notre planète. Les systèmes de chauffage renouvelables ne sont pas seulement durables, mais ils aident aussi à réduire les coûts énergétiques à long terme. Merci de faire partie de la solution et d\'aider à préserver notre environnement.';
-    } else {
+    } else if (['Gaz', 'Mazout', 'Electricité'].includes(heatingType)) {
       this.advice = 'Il est temps de changer ! Votre système de chauffage actuel repose sur des combustibles fossiles, qui sont limités et nocifs pour l\'environnement. Passer aux énergies renouvelables comme le bois, les pompes à chaleur ou l\'énergie solaire offre de nombreux avantages : vous réduisez vos émissions de CO2, diminuez vos coûts énergétiques à long terme et soutenez un avenir durable. Découvrez les différentes options disponibles et comment vous pouvez bénéficier des programmes de subventions gouvernementaux.';
     }
 

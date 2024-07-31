@@ -40,7 +40,7 @@ steps:
 
 - task: SonarCloudPrepare@2
   inputs:
-    SonarCloud: 'SonarCloudConnexion'
+    SonarCloud: 'SonarCloudConnect'
     organization: 'tb-secrureenergybuildingadvisor'
     scannerMode: 'MSBuild'
     projectKey: 'TBSecureEnergyBuildingAdvisor_EnergyAdvisorApp'

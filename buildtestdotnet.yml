@@ -19,14 +19,7 @@ steps:
 - task: NuGetToolInstaller@1
 - checkout: self
   fetchDepth: 0
-- task: SonarCloudPrepare@2
-  inputs:
-    SonarCloud: 'SonarCloudConnexion'
-    organization: 'tb-secrureenergybuildingadvisor'
-    scannerMode: 'MSBuild'
-    msBuildVersion: 'EnergyAdvisorApp'
-    projectKey: 'TBSecureEnergyBuildingAdvisor_EnergyAdvisorApp'
-    projectName: 'EnergyAdvisorApp'
+
 
 - task: NuGetCommand@2
   inputs:
@@ -43,3 +36,12 @@ steps:
   inputs:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
+
+- task: SonarCloudPrepare@2
+  inputs:
+    SonarCloud: 'SonarCloudConnexion'
+    organization: 'tb-secrureenergybuildingadvisor'
+    scannerMode: 'MSBuild'
+    msBuildVersion: 'EnergyAdvisorApp'
+    projectKey: 'TBSecureEnergyBuildingAdvisor_EnergyAdvisorApp'
+    projectName: 'EnergyAdvisorApp'

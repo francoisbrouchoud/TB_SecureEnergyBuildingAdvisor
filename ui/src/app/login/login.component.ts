@@ -43,6 +43,10 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  toggleHide() {
+    this.hide = !this.hide;
+  }
+
   login() {
     if (this.form.valid) {
       this.authService.login(this.form.value).subscribe({

@@ -7,7 +7,6 @@ import { AddressService } from '../services/address.service';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { CO2ScaleComponent } from '../co2-scale/co2-scale.component';
 import { AuthService } from '../services/auth.service';
-import { AddressInputComponent } from '../address-input/address-input.component';
 import { AdviceDisplayComponent } from '../advice-display/advice-display.component';
 import { BuildingInfoComponent } from "../building-info/building-info.component";
 
@@ -21,7 +20,6 @@ import { BuildingInfoComponent } from "../building-info/building-info.component"
     CommonModule,
     NgIf,
     NgFor,
-    AddressInputComponent,
     AdviceDisplayComponent,
     CO2ScaleComponent,
     BuildingInfoComponent

@@ -1,12 +1,8 @@
 <div class="container">
-  <div class="address-section">
-    <app-address-input [addressControl]="addressControl" (addressSelected)="selectAddress($event)"></app-address-input>
-  </div>
-
   <div class="content">
     <div class="left">
       <mat-card class="card">
-        <app-building-info [heatingControl]="heatingControl" [yearControl]="yearControl"></app-building-info>
+        <app-building-info [addressControl]="addressControl" [heatingControl]="heatingControl" [yearControl]="yearControl" (addressSelected)="selectAddress($event)"></app-building-info>
         <div class="button-group">
           <button mat-raised-button color="primary" (click)="saveData()" *ngIf="isLoggedIn()">Enregistrer</button>
         </div>

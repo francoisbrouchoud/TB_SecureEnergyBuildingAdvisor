@@ -2,8 +2,12 @@
   <h2>S'enregistrer</h2>
   <form [formGroup]="registerForm" (ngSubmit)="register()">
     <mat-form-field appearance="fill">
+      <mat-label>Prénom</mat-label>
+      <input matInput formControlName="firstName" type="text">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
       <mat-label>Nom</mat-label>
-      <input matInput formControlName="fullName">
+      <input matInput formControlName="lastName" type="text">
     </mat-form-field>
     <mat-form-field appearance="fill">
       <mat-label>Email</mat-label>

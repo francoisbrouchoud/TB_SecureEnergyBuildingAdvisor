@@ -3,8 +3,8 @@
     <div class="shadow-md text-left rounded-md mt-4" *ngIf="users$ | async as users">
       <mat-table [dataSource]="users" class="mat-elevation-z8">
         <ng-container matColumnDef="name">
-          <mat-header-cell *matHeaderCellDef class="text-center"> Name </mat-header-cell>
-          <mat-cell *matCellDef="let item" class="text-center"> {{item.fullName}} </mat-cell>
+          <mat-header-cell *matHeaderCellDef class="text-center"> Nom </mat-header-cell>
+          <mat-cell *matCellDef="let item" class="text-center"> {{item.firstName + " " + item.lastName}} </mat-cell>
         </ng-container>
         
         <ng-container matColumnDef="email">

@@ -10,7 +10,7 @@
   @if(isLoggedIn()){
     <div>
       <span>
-        Bienvenue {{ authService.getUserDetail()?.fullName }}
+        Bienvenue {{ authService.getUserDetail()?.firstName }}
       </span>
     </div>
     <div *ngIf="isAdmin()">

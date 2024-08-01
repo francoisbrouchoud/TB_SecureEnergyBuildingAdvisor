@@ -48,7 +48,8 @@ namespace EnergyAdvisor.Controllers
 
             var user = new User{
                 Email = registerDto.Email,
-                FullName = registerDto.FullName,
+                FirstName = registerDto.FirstName,
+                LastName = registerDto.LastName,
                 UserName = registerDto.Email
 
             };
@@ -121,7 +122,8 @@ namespace EnergyAdvisor.Controllers
             List<Claim> claims =
             [
                 new (JwtRegisteredClaimNames.Email, user.Email ?? ""),
-                new (JwtRegisteredClaimNames.Name, user.FullName ?? ""),
+                new (JwtRegisteredClaimNames.GivenName, user.FirstName ?? ""),
+                new (JwtRegisteredClaimNames.FamilyName, user.LastName ?? ""),
                 new (JwtRegisteredClaimNames.NameId, user.Id ?? ""),
                 new (JwtRegisteredClaimNames.Aud,_configuration.GetSection("Jwt").GetSection("Audience").Value!),
                 new (JwtRegisteredClaimNames.Iss,_configuration.GetSection("Jwt").GetSection("Issuer").Value!),
@@ -164,7 +166,8 @@ namespace EnergyAdvisor.Controllers
             return Ok(new UserDetailDto
             {
                 Id = user.Id,
-                FullName = user.FullName,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
                 Email = user.Email,
                 Roles = [..await _userManager.GetRolesAsync(user)],
                 AccessFailedCount = user.AccessFailedCount
@@ -180,7 +183,8 @@ namespace EnergyAdvisor.Controllers
                 {
                     Id = u.Id,
                     Email = u.Email,
-                    FullName = u.FullName
+                    FirstName = u.FirstName,
+                    LastName = u.LastName
                 })
                 .ToListAsync();
 
@@ -209,7 +213,8 @@ namespace EnergyAdvisor.Controllers
             {
                 Id = user.Id,
                 Email = user.Email,
-                FullName = user.FullName
+                FirstName = user.FirstName,
+                LastName = user.LastName
             });
         }
 
@@ -225,7 +230,8 @@ namespace EnergyAdvisor.Controllers
             return Ok(new UserDetailDto
             {
                 Id = user.Id,
-                FullName = user.FullName,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
                 Email = user.Email,
                 Roles = (await _userManager.GetRolesAsync(user)).ToArray(),
                 AccessFailedCount = user.AccessFailedCount,

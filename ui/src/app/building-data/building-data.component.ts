@@ -104,7 +104,7 @@ export class BuildingDataComponent implements OnInit {
     this.addressService.getBuildingDetails(featureId).subscribe((response: any) => {
       const attributes = response.feature.attributes;
       this.yearControl.setValue(attributes.gbauj);
-      this.setHeatingType(attributes.genh1);
+      this.setHeatingType(attributes.genh1 == 7598 ? attributes.gwaerzh1 : attributes.genh1);
       this.fetchCO2Data(featureId);
     });
   }
@@ -142,7 +142,30 @@ export class BuildingDataComponent implements OnInit {
       7582: 'CAD',
       // Inderterminée
       7598: 'Autre',
-      7599: 'Autre'
+      7599: 'Autre',
+      // GWAERZH1
+      7400: 'Autre',
+      7410: 'PAC',
+      7411: 'PAC',
+      7420: 'Solaire',
+      7421: 'Solaire',
+      7430: 'Autre',
+      7431: 'Autre',
+      7432: 'Autre',
+      7433: 'Autre',
+      7434: 'Autre',
+      7435: 'Autre',
+      7436: 'Autre',
+      7440: 'Autre',
+      7441: 'Autre',
+      // Chauffage central électrique
+      7450: 'Electricité',
+      7451: 'Electricité',
+      // Chauffage électrique direct
+      7452: 'Electricité',
+      7460: 'Autre',
+      7461: 'Autre',
+      7499: 'Autre'
     };
     const heatingType = heatingTypes[heatingCode];
     this.heatingControl.setValue(heatingType);

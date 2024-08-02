@@ -37,6 +37,8 @@ export class BuildingDataComponent implements OnInit {
   advice: string = '';
   energySaving: string = '';
   co2Range: string = '';
+  solarPotential: string = '';
+  solarEnergy: string = '';
   userData: any = {};
 
   constructor(
@@ -97,6 +99,8 @@ export class BuildingDataComponent implements OnInit {
     this.advice = '';
     this.energySaving = '';
     this.co2Range = '';
+    this.solarPotential = '';
+    this.solarEnergy = '';
     this.fetchBuildingDetails(address.attrs.featureId);
   }
 
@@ -105,13 +109,24 @@ export class BuildingDataComponent implements OnInit {
       const attributes = response.feature.attributes;
       this.yearControl.setValue(attributes.gbauj);
       this.setHeatingType(attributes.genh1 == 7598 ? attributes.gwaerzh1 : attributes.genh1);
-      this.fetchCO2Data(featureId);
+      this.fetchCO2Data(attributes.egid);
+      this.fetchSolarData(attributes.gkode, attributes.gkodn);
     });
   }
 
-  fetchCO2Data(featureId: string) {
-    this.addressService.getCO2Data(featureId).subscribe((response: any) => {
+  fetchCO2Data(egid: string) {
+    this.addressService.getCO2Data(egid).subscribe((response: any) => {
       this.co2Range = response.feature.attributes.co2_range;
+    });
+  }
+
+  fetchSolarData(gkode: number, gkodn: number) {
+    this.addressService.getSolarData(gkode, gkodn).subscribe((response: any) => {
+      if (response.results && response.results.length > 0) {
+        const solarAttributes = response.results[0].attributes;
+        this.solarPotential = solarAttributes.klasse_text.split('##')[1]=='Trés bonne'?'Très bonne':solarAttributes.klasse_text.split('##')[1];
+        this.solarEnergy = `${solarAttributes.stromertrag} kWh/an`;
+      }
     });
   }
 

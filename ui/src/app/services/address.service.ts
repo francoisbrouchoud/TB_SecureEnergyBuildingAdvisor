@@ -23,4 +23,9 @@ export class AddressService {
     const url = `https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bafu.klima-co2_ausstoss_gebaeude/${formattedEgid}`;
     return this.http.get(url);
   }
+
+  getSolarData(gkode: number, gkodn: number): Observable<any> {
+    const url = `https://api3.geo.admin.ch//rest/services/api/MapServer/identify?geometryType=esriGeometryPoint&returnGeometry=true&layers=all:ch.bfe.solarenergie-eignung-daecher&geometry=${gkode},${gkodn}&tolerance=0&order=distance&lang=fr&sr=2056`;
+    return this.http.get(url);
+  }
 }

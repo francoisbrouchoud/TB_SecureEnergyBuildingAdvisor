@@ -13,4 +13,6 @@ export class AdviceDisplayComponent {
   @Input() advice: string = '';
   @Input() energySaving: string = '';
   @Input() co2Range: string = '';
+  @Input() solarPotential: string = '';
+  @Input() solarEnergy: string = '';
 }

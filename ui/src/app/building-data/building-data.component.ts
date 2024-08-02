@@ -124,8 +124,8 @@ export class BuildingDataComponent implements OnInit {
     this.addressService.getSolarData(gkode, gkodn).subscribe((response: any) => {
       if (response.results && response.results.length > 0) {
         const solarAttributes = response.results[0].attributes;
-        this.solarPotential = solarAttributes.klasse_text.split('##')[1]=='Trés bonne'?'Très bonne':solarAttributes.klasse_text.split('##')[1];
-        this.solarEnergy = `${solarAttributes.stromertrag} kWh/an`;
+        this.solarPotential = solarAttributes.klasse_text.split('##')[1];
+        this.solarEnergy = `${solarAttributes.stromertrag*0.7} kWh/an`;
       }
     });
   }

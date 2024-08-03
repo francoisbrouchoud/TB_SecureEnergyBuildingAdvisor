@@ -3,16 +3,3 @@
 <h3 *ngIf="energySaving">Conseils pour l'isolation</h3>
 <p *ngIf="energySaving">{{ energySaving }}</p>
 <app-co2-scale *ngIf="co2Range" [co2Range]="co2Range"></app-co2-scale>
-<h3 *ngIf="solarPotential">Potentiel solaire</h3>
-
-<div class="solar-container" *ngIf="solarPotential">
-    
-    <ng-container *ngFor="let i of [1, 2, 3, 4, 5]; let index = index">
-        <mat-icon [ngClass]="{'solar-filled': index < solarLevels, 'solar-empty': index >= solarLevels}">wb_sunny</mat-icon>
-    </ng-container>
-</div>
-  
-
-<p *ngIf="solarEnergy">Aptitude : {{ solarPotential }} Énergie estimée : {{ solarEnergy }}</p>
-<p *ngIf="consumptionRatio">Cela correspond à l'équivalent de  : {{ consumptionRatio | number: '1.1-1' }} x la consommation d'un ménage moyen.</p>
-

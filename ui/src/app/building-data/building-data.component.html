@@ -7,17 +7,22 @@
           <button mat-raised-button color="primary" (click)="saveData()" *ngIf="isLoggedIn()">Enregistrer</button>
         </div>
       </mat-card>
+      
+      <mat-card class="card" *ngIf="solarEnergy || solarPotential">
+        <app-solar-potential 
+          [solarPotential]="solarPotential" 
+          [solarEnergy]="solarEnergy">
+        </app-solar-potential>
+      </mat-card>
     </div>
 
-    <div class="right" *ngIf="advice || energySaving || co2Range || solarPotential">
+    <div class="right" *ngIf="advice || energySaving || co2Range">
       <mat-card class="card">
         <app-advice-display 
           [advice]="advice" 
           [energySaving]="energySaving" 
-          [co2Range]="co2Range" 
-          [solarPotential]="solarPotential" 
-          [solarEnergy]="solarEnergy">
-        </app-advice-display>
+          [co2Range]="co2Range">
+        </app-advice-display> 
       </mat-card>
     </div>
   </div>

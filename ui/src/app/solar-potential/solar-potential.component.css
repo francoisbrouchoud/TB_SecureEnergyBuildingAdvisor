@@ -1,0 +1,108 @@
+h3 {
+    font-size: 1.5em;
+}
+
+.solar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    position: relative; 
+}
+
+.solar-icons {
+    display: flex;
+    align-items: center;
+}
+
+.solar-filled {
+    color: gold;
+}
+
+.solar-empty {
+    color: lightgray;
+}
+
+.houses-container {
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start; 
+    margin-top: 10px;
+}
+
+.houses-icons {
+    display: flex;
+    align-items: center;
+    position: relative; 
+}
+
+.house-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 24px;
+    height: 24px; 
+    margin-right: 5px; 
+}
+
+.house-empty {
+    color: lightgray;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.house-filled {
+    color: black;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+.house-tooltip {
+    visibility: hidden;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 5px; 
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.houses-icons:hover .house-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.card {
+    margin: 10px 0;
+}
+
+.solar-energy-tooltip {
+    visibility: hidden;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 5px; 
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.solar-container:hover .solar-energy-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+

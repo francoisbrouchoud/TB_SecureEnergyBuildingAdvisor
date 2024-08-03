@@ -1,0 +1,28 @@
+<h3>Potentiel solaire</h3>
+
+<div class="solar-container" *ngIf="solarPotential">
+    <div class="solar-icons">
+        Aptitude de la toiture : 
+        <ng-container *ngFor="let i of [1, 2, 3, 4, 5]; let index = index">
+            <mat-icon [ngClass]="{'solar-filled': index < solarLevels, 'solar-empty': index >= solarLevels}">wb_sunny</mat-icon>
+            <span class="solar-energy-tooltip">Aptitude {{ solarPotentialTerms[index] }}</span>
+        </ng-container>
+    </div>
+</div>
+
+<div class="houses-container">
+    <p>Production annuelle estimée : {{ solarEnergy }}</p>
+    <div *ngIf="shouldDisplayHouseIcons(); else displayNumber" class="houses-icons">
+        Equilvalent en ménages :
+        <ng-container *ngFor="let i of getHouseArray(); let index = index">
+            <div class="house-wrapper">
+                <mat-icon class="house-empty">home</mat-icon>
+                <mat-icon class="house-filled" [ngStyle]="{'width.%': getFillPercentage(index)}">home</mat-icon>
+            </div>
+        </ng-container>
+        <span class="house-tooltip">Equilvalent de la consommation de {{ numberOfHouseholds | number: '1.1-1'}} ménage(s)</span>
+    </div>
+    <ng-template #displayNumber>
+        <p>Permet d'alimenter : {{ numberOfHouseholds | number: '1.1-1' }} ménages</p>
+    </ng-template>
+</div>

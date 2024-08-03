@@ -9,6 +9,7 @@ import { CO2ScaleComponent } from '../co2-scale/co2-scale.component';
 import { AuthService } from '../services/auth.service';
 import { AdviceDisplayComponent } from '../advice-display/advice-display.component';
 import { BuildingInfoComponent } from "../building-info/building-info.component";
+import { SolarPotentialComponent } from "../solar-potential/solar-potential.component";
 
 @Component({
   selector: 'app-building-data',
@@ -22,7 +23,8 @@ import { BuildingInfoComponent } from "../building-info/building-info.component"
     NgFor,
     AdviceDisplayComponent,
     CO2ScaleComponent,
-    BuildingInfoComponent
+    BuildingInfoComponent,
+    SolarPotentialComponent
   ],
   templateUrl: './building-data.component.html',
   styleUrls: ['./building-data.component.css']
@@ -31,7 +33,7 @@ export class BuildingDataComponent implements OnInit {
   addressControl = new FormControl('', Validators.required);
   heatingControl = new FormControl('', Validators.required);
   yearControl = new FormControl<number | null>(null, [Validators.required, Validators.min(1850), Validators.max(new Date().getFullYear())]);
-  
+
   addresses: any[] = [];
   selectedAddress: any;
   advice: string = '';
@@ -125,7 +127,7 @@ export class BuildingDataComponent implements OnInit {
       if (response.results && response.results.length > 0) {
         const solarAttributes = response.results[0].attributes;
         this.solarPotential = solarAttributes.klasse_text.split('##')[1];
-        this.solarEnergy = `${solarAttributes.stromertrag*0.7} kWh/an`;
+        this.solarEnergy = `${solarAttributes.stromertrag*0.7 } kWh/an`;
       }
     });
   }
@@ -180,7 +182,7 @@ export class BuildingDataComponent implements OnInit {
       7452: 'Electricité',
       7460: 'Autre',
       7461: 'Autre',
-      7499: 'Autre'
+       7499: 'Autre'
     };
     const heatingType = heatingTypes[heatingCode];
     this.heatingControl.setValue(heatingType);

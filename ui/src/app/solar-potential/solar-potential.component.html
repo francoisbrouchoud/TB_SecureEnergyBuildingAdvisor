@@ -5,7 +5,7 @@
         Aptitude de la toiture : 
         <ng-container *ngFor="let i of [1, 2, 3, 4, 5]; let index = index">
             <mat-icon [ngClass]="{'solar-filled': index < solarLevels, 'solar-empty': index >= solarLevels}">wb_sunny</mat-icon>
-            <span class="solar-energy-tooltip">Aptitude {{ solarPotentialTerms[index-1] }}</span>
+            <span class="solar-energy-tooltip">Aptitude {{ solarPotentialTerms[index-2] }}</span>
         </ng-container>
     </div>
 </div>

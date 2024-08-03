@@ -20,7 +20,7 @@
                 <mat-icon class="house-filled" [ngStyle]="{'width.%': getFillPercentage(index)}">home</mat-icon>
             </div>
         </ng-container>
-        <span class="house-tooltip">Equilvalent de la consommation de {{ numberOfHouseholds | number: '1.1-1'}} ménage(s)</span>
+        <span class="house-tooltip">Equilvalent de la consommation de {{ numberOfHouseholds | number: '1.1-1'}} ménage(s) à 5000 KWh/an</span>
     </div>
     <ng-template #displayNumber>
         <p>Permet d'alimenter : {{ numberOfHouseholds | number: '1.1-1' }} ménages</p>

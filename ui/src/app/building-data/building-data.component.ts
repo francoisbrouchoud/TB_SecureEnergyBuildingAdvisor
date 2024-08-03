@@ -42,6 +42,7 @@ export class BuildingDataComponent implements OnInit {
   solarPotential: string = '';
   solarEnergy: string = '';
   userData: any = {};
+  partOfBuildingEquiped: number = 0;
 
   constructor(
     private addressService: AddressService,
@@ -113,6 +114,13 @@ export class BuildingDataComponent implements OnInit {
       this.setHeatingType(attributes.genh1 == 7598 ? attributes.gwaerzh1 : attributes.genh1);
       this.fetchCO2Data(attributes.egid);
       this.fetchSolarData(attributes.gkode, attributes.gkodn);
+      this.fetchPartOfBuildingEquiped(attributes.ggdenr);
+    });
+  }
+
+  fetchPartOfBuildingEquiped(ofsNumber: number) {
+    this.addressService.getPartOfBuildingEquiped(ofsNumber).subscribe((response: number) => {
+      this.partOfBuildingEquiped = response;
     });
   }
 

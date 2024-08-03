@@ -26,3 +26,7 @@
         <p>Permet d'alimenter : {{ numberOfHouseholds | number: '1.1-1' }} ménages</p>
     </ng-template>
 </div>
+
+<div *ngIf="partOfBuildingEquiped">
+    <p>Dans votre commune, {{ partOfBuildingEquiped | percent }} de toits sont équipés de pannaux solaires.</p>
+ </div>

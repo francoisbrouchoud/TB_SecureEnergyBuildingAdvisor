@@ -13,6 +13,7 @@ export class SolarPotentialComponent implements OnInit {
   @Input() solarPotential: string = '';
   @Input() solarEnergy: string = '';
   @Input() householdConsumption: number = 5000;
+  @Input() partOfBuildingEquiped: number = 0;
 
   solarLevels: number = 0;
   solarPotentialTerms: string[] = ['faible', 'moyenne', 'bonne', 'très bonne', 'excellente'];

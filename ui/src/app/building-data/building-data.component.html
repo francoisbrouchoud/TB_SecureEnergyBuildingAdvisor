@@ -11,7 +11,8 @@
       <mat-card class="card" *ngIf="solarEnergy || solarPotential">
         <app-solar-potential 
           [solarPotential]="solarPotential" 
-          [solarEnergy]="solarEnergy">
+          [solarEnergy]="solarEnergy"
+          [partOfBuildingEquiped]="partOfBuildingEquiped">
         </app-solar-potential>
       </mat-card>
     </div>

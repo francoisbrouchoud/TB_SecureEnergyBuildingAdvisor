@@ -13,6 +13,9 @@ namespace EnergyAdvisor.Data
         public DbSet<TrainingProgress> TrainingProgresses { get; set; }
 
         public DbSet<BuildingData> BuildingDatas { get; set; } 
+
+        public DbSet<SolarInstallation> SolarInstallations { get; set; }
+
        
     }
 }

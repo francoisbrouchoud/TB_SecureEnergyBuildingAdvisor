@@ -316,6 +316,25 @@ namespace SecureEnergy.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("SolarInstallation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("OfsNumber")
+                        .HasColumnType("int");
+
+                    b.Property<double>("PartOfBuildingEquiped")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SolarInstallations");
+                });
+
             modelBuilder.Entity("EnergyAdvisor.Models.TrainingProgress", b =>
                 {
                     b.HasOne("EnergyAdvisor.Models.TrainingContent", null)

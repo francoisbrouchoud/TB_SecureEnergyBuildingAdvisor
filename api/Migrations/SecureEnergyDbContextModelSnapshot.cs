@@ -70,6 +70,10 @@ namespace SecureEnergy.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ImageSource")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PagesContent")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

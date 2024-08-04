@@ -1,24 +1,54 @@
+h1 {
+  text-align: center;
+  font-size: 2em;
+  color: #333;
+  margin: 20px 0;
+}
+
+
 .container {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     flex-wrap: wrap;
     margin: 20px;
   }
-  
+
+.card {
+  width: 40%;
+  max-width: 500px;
+  margin: 20px;
+}
+
+mat-card-header {
+  margin-bottom: 10px;
+}
+
+
+@media (max-width: 1200px) {
+  .container {
+    justify-content: center;
+  }
   .card {
-    width: 40%;
-    max-width: 500px;
-    margin: 20px;
+    flex: 1 1 45%;
+    max-width: 45%;
   }
-  
-  @media (min-width: 1280px) {
-    .container {
-      justify-content: center;
-    }
-    .card {
-      margin: 20px 40px;
-    }
+}
+
+@media (max-width: 900px) {
+  .container {
+    justify-content: center;
   }
+  .card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+.mat-tooltip {
+  font-size: 12px;
+  color: white;
+  background-color: black;
+}
 
 
 

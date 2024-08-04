@@ -21,3 +21,16 @@ mat-card-header {
   background-color: black;
 }
 
+@media (max-width: 1200px) {
+  .card {
+    flex: 1 1 45%;
+    max-width: 45%;
+  }
+}
+
+@media (max-width: 900px) {
+  .card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}

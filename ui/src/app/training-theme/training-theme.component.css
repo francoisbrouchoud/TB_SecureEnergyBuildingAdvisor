@@ -14,3 +14,10 @@
 mat-card-header {
   margin-bottom: 10px;
 }
+
+.mat-tooltip {
+  font-size: 12px;
+  color: white;
+  background-color: black;
+}
+

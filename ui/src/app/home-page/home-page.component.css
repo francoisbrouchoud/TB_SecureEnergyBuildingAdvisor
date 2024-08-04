@@ -5,6 +5,13 @@ h1 {
   margin: 20px 0;
 }
 
+p  {
+  text-align: center;
+  font-size: 1.2em;
+  color: #333;
+  margin: 20px 0;
+}
+
 
 .container {
     display: flex;

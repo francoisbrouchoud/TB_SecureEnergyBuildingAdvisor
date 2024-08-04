@@ -1,30 +1,29 @@
-  <h1>Choisissez une thématique pour commencer :</h1>
+<h1>Choisissez une thématique pour commencer :</h1>
+<p *ngIf="!isLoggedIn()">ⓘ Vous pouvez vous <a routerLink="/register">vous enregistrer</a> pour mémoriser votre progression.</p>
+<div class="container">
+  <mat-card class="card">
+    <mat-card-header>
+      <mat-card-title>Formations</mat-card-title>
+    </mat-card-header>
+    <img mat-card-image src="assets/formations.png" alt="Formations" matTooltip="Source de l'image : hevs.ch">
+    <mat-card-content>
+      <p>Apprenez les concepts énergétiques clés pour améliorer l'efficacité énergétique de votre habitat.</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" routerLink="/training-theme">Vers les formations</button>
+    </mat-card-actions>
+  </mat-card>
 
-  <div class="container">
-    <mat-card class="card">
-      <mat-card-header>
-        <mat-card-title>Formations</mat-card-title>
-      </mat-card-header>
-      <img mat-card-image src="assets/formations.png" alt="Formations" matTooltip="Source de l'image : hevs.ch">
-      <mat-card-content>
-        <p>Apprenez les concepts énergétiques clés pour améliorer l'efficacité énergétique de votre habitat.</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" routerLink="/training-theme">Vers les formations</button>
-      </mat-card-actions>
-    </mat-card>
-  
-    <mat-card class="card">
-      <mat-card-header>
-        <mat-card-title>Données du bâtiment</mat-card-title>
-      </mat-card-header>
-      <img mat-card-image src="assets/donneesbatiment.png" alt="Données du bâtiment" matTooltip="Source de l'image : hevs.ch">
-      <mat-card-content>
-        <p>Entrez les informations sur votre logement pour recevoir des conseils personnalisés.</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" routerLink="/building-data">Vers les données du logement</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-  
+  <mat-card class="card">
+    <mat-card-header>
+      <mat-card-title>Données du bâtiment</mat-card-title>
+    </mat-card-header>
+    <img mat-card-image src="assets/donneesbatiment.png" alt="Données du bâtiment" matTooltip="Source de l'image : hevs.ch">
+    <mat-card-content>
+      <p>Entrez les informations sur votre logement pour recevoir des conseils personnalisés.</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" routerLink="/building-data">Vers les données du logement</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

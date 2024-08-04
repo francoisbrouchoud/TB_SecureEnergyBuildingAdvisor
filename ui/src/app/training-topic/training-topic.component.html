@@ -4,12 +4,12 @@
     <mat-card class="card" *ngFor="let topicItem of topics">
       <mat-card-header>
         <mat-card-title>{{ topicItem.title }}</mat-card-title>
-      </mat-card-header>
-      <img mat-card-image src="assets/{{ topicItem.imagePath }}" alt="{{ topicItem.imagePath }}">
+      </mat-card-header >
+      <img mat-card-image src="assets/{{ topicItem.imagePath }}" alt="{{ topicItem.imagePath }}" matTooltip="{{topicItem.imageSource}}" class="card-image">
       <mat-card-content>
         <p>{{ topicItem.description }}</p>
       </mat-card-content>
-      <mat-card-actions>
+      <mat-card-actions class="card-actions">
         <button mat-raised-button color="primary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, '0']">Démarrer la formation</button>
         <button *ngIf="hasProgress(topicItem.trainingContentId)" mat-raised-button color="accent" [routerLink]="getResumeLink(topicItem.trainingContentId)">Reprendre la formation</button>
       </mat-card-actions>

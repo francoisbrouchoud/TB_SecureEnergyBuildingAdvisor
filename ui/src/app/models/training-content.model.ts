@@ -4,6 +4,7 @@ export interface TrainingContent {
   description: string;
   pagesContent: string;
   imagePath: string;
+  imageSource: string;
 }
 
 export interface TrainingPage {

@@ -9,11 +9,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { TrainingService } from '../services/training.services';
 import { TrainingContent } from '../models/training-content.model';
 import { TrainingProgress } from '../models/training-progess.model';
+import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-training-topic',
   standalone: true,
-  imports: [NgFor, NgIf, TitleCasePipe, RouterModule, MatCardModule, MatButtonModule, MatToolbarModule, MatIconModule],
+  imports: [NgFor, NgIf, TitleCasePipe, RouterModule, MatCardModule, MatButtonModule, MatToolbarModule, MatIconModule, MatTooltip],
   templateUrl: './training-topic.component.html',
   styleUrls: ['./training-topic.component.css']
 })

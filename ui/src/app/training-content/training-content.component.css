@@ -1,26 +1,30 @@
 .container {
-    padding: 20px;
-    text-align: center;
-  }
-  
-  .training-image {
-    width: 20%;
-    margin: 20px 0;
-  }
-  
-  .navigation-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-  }
-  
-  mat-progress-bar {
-    margin: 20px 0;
-  }
+  padding: 20px;
+  text-align: center;
+}
 
-  .htmltext {
-    text-align: left;
-    margin: 20px 0;
-    margin-left: 20%;
-    max-width: 60%;
-  }
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+mat-progress-bar {
+  margin: 20px 0;
+}
+
+
+.htmltext {
+  text-align: left;
+  margin: 20px auto;
+  max-width: 60%;
+  line-height: 2; /* Increase line height for better readability */
+}
+
+.htmltext h2 {
+  
+}
+
+.htmltext p {
+  margin-bottom: 1.5em; /* Add space between paragraphs */
+}

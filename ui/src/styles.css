@@ -31,6 +31,22 @@
   a:hover {
     text-decoration: underline;
   }
+
+
+  .htmltext {
+    text-align: left;
+    margin: 20px auto;
+    max-width: 60%;
+    line-height: 1.6; /* Increase line height for better readability */
+  }
+  
+  .htmltext h2 {
+    font-size: 1.5em; /* Reduce the size of the titles */
+  }
+  
+  .htmltext p {
+    margin-bottom: 1.5em; /* Add space between paragraphs */
+  }
   
 
 

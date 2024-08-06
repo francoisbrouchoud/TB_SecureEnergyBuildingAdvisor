@@ -12,6 +12,7 @@ namespace EnergyAdvisor.Dtos
         public bool TwoFactorEnabled { get; set; }
 
         public int AccessFailedCount { get; set; }
+        public bool IsLoginOlderThanOneYear { get; set; }
 
     }
 }

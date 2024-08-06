@@ -102,6 +102,10 @@ namespace EnergyAdvisor.Controllers
                     Message = "Mot de passe incorrect.",
                 });
             }
+            
+            user.LastLogin = DateTime.UtcNow;
+            await _userManager.UpdateAsync(user);
+
 
             var token = GenerateToken(user);
 
@@ -179,12 +183,13 @@ namespace EnergyAdvisor.Controllers
         public async Task<ActionResult<IEnumerable<UserDetailDto>>> GetUsers()
         {
             var users = await _userManager.Users
-                .Select(u => new UserDetailDto
+                .Select(user => new UserDetailDto
                 {
-                    Id = u.Id,
-                    Email = u.Email,
-                    FirstName = u.FirstName,
-                    LastName = u.LastName
+                    Id = user.Id,
+                    Email = user.Email,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    IsLoginOlderThanOneYear = user.LastLogin.HasValue && (DateTime.UtcNow - user.LastLogin.Value).TotalDays > 365
                 })
                 .ToListAsync();
 
@@ -218,7 +223,7 @@ namespace EnergyAdvisor.Controllers
             });
         }
 
-         [HttpGet("{id}")]
+        [HttpGet("{id}")]
         public async Task<ActionResult<UserDetailDto>> GetUserById(string id)
         {
             var user = await _userManager.FindByIdAsync(id);
@@ -235,7 +240,8 @@ namespace EnergyAdvisor.Controllers
                 Email = user.Email,
                 Roles = (await _userManager.GetRolesAsync(user)).ToArray(),
                 AccessFailedCount = user.AccessFailedCount,
-                TwoFactorEnabled = user.TwoFactorEnabled
+                TwoFactorEnabled = user.TwoFactorEnabled,
+                IsLoginOlderThanOneYear = user.LastLogin.HasValue && (DateTime.UtcNow - user.LastLogin.Value).TotalDays > 365
             });
         }
 

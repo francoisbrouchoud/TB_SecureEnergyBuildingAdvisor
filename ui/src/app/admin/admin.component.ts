@@ -26,7 +26,7 @@ import { CommonModule } from '@angular/common';
 export class AdminComponent implements OnInit {
   users$!: Observable<UserDetail[]>;
   trainings$!: Observable<TrainingContent[]>;
-  displayedColumns: string[] = ['name', 'email', 'role', 'actions'];
+  displayedColumns: string[] = ['name', 'email', 'role', 'isLoginOlderThanOneYear', 'actions'];
   trainingColumns: string[] = ['title', 'path', 'actions'];
 
   constructor(

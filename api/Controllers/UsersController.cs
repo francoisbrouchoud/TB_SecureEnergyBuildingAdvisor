@@ -94,14 +94,38 @@ namespace EnergyAdvisor.Controllers
                 });
             }
 
+             if (await _userManager.IsLockedOutAsync(user))
+            {
+                return Unauthorized(new AuthResponseDto
+                {
+                    IsSuccess = false,
+                    Message = "Votre compte est verrouillé. Réessayez plus tard.",
+                });
+            }
+
             var result = await _userManager.CheckPasswordAsync(user, loginDto.Password);
 
             if(!result){
-                return Unauthorized(new AuthResponseDto{
+                await _userManager.AccessFailedAsync(user);
+
+                if (await _userManager.IsLockedOutAsync(user))
+                {
+                    return Unauthorized(new AuthResponseDto
+                    {
+                        IsSuccess = false,
+                        Message = "Suite à trop de tentatives de connexion, votre compte est vérouillé pendant un moment.",
+                    });
+                }
+
+                return Unauthorized(new AuthResponseDto
+                {
                     IsSuccess = false,
                     Message = "Mot de passe incorrect.",
                 });
             }
+
+            await _userManager.ResetAccessFailedCountAsync(user);
+
             
             user.LastLogin = DateTime.UtcNow;
             await _userManager.UpdateAsync(user);

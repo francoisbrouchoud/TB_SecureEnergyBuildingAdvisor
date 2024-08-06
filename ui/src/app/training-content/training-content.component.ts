@@ -114,7 +114,7 @@ export class TrainingContentComponent implements OnInit {
   }
 
   completeTraining(): void {
-    this.router.navigate(['/']);
+    this.router.navigate(['/training-theme/' + this.trainingContent?.path]);
   }
 
   handleButtonClick(): void {

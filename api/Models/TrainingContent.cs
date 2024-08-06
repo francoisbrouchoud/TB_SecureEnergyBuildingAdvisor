@@ -12,6 +12,7 @@ namespace EnergyAdvisor.Models
         public string ImagePath { get; set;}
         public string ImageSource { get; set; }
         public string Theme {get; set;}
+        public string Path { get; set; }
         public string Description { get; set; }
         public string PagesContent { get; set; }
         public ICollection<TrainingProgress>? TrainingProgresses { get; set; }

@@ -8,8 +8,9 @@ import { RegisterComponent } from './register/register.component';
 import { LoginComponent } from './login/login.component';
 import { AccountComponent } from './account/account.component';
 import { authGuard } from './guards/auth.guard';
-import { UserlistComponent } from './userlist/userlist.component';
 import { roleGuard } from './guards/role.guard';
+import { EditTrainingContentComponent } from './edit-training-content/edit-training-content.component';
+import { AdminComponent } from './admin/admin.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -25,9 +26,15 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
-    path: 'userlist',
-    component: UserlistComponent,
+    path: 'admin',
+    component: AdminComponent,
     canActivate: [roleGuard],
     data: { roles: ['Admin'] }
-  }
+  },
+  {
+    path: 'admin/edit-training/:id',
+    component: EditTrainingContentComponent,
+    canActivate: [roleGuard],
+    data: { roles: ['Admin'] }
+  },
 ];

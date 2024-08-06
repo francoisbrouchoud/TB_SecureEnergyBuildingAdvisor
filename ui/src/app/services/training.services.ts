@@ -50,6 +50,10 @@ export class TrainingService {
   updateProgress(progress: TrainingProgress): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}TrainingProgress`, progress);
   }
+
+  updateTrainingContent(trainingContent: TrainingContent): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}TrainingContents/${trainingContent.trainingContentId}`, trainingContent);
+  }
 }
 
 

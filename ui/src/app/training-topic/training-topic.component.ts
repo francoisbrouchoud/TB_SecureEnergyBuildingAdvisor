@@ -40,7 +40,7 @@ export class TrainingTopicComponent implements OnInit {
   }
 
   loadTopics(topic: string) {
-    this.trainingService.getTrainingContentsByTheme(topic).subscribe(
+    this.trainingService.getTrainingContentsByPath(topic).subscribe(
       (data: TrainingContent[]) => {
         this.topics = data;
       },

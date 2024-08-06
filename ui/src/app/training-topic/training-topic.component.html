@@ -1,11 +1,11 @@
 <div class="container">
-  <h3>{{ topic | titlecase }}</h3>
+  <h1>Formations sur le thème {{ topics[0].theme}} :</h1>
   <div class="tiles">
     <mat-card class="card" *ngFor="let topicItem of topics">
       <mat-card-header>
         <mat-card-title>{{ topicItem.title }}</mat-card-title>
       </mat-card-header >
-      <img mat-card-image src="assets/{{ topicItem.imagePath }}" alt="{{ topicItem.imagePath }}" matTooltip="{{topicItem.imageSource}}" class="card-image">
+      <img mat-card-image src="assets/{{ topicItem.imagePath }}" alt="illustration de la thématique" matTooltip="{{topicItem.imageSource}}" class="card-image">
       <mat-card-content>
         <p>{{ topicItem.description }}</p>
       </mat-card-content>
@@ -15,4 +15,4 @@
       </mat-card-actions>
     </mat-card>
   </div>
-</div>
+</div>  

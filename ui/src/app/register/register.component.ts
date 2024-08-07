@@ -4,8 +4,9 @@ import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
 import { RoleService } from '../services/role.service';
-import { first, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { Role } from '../interfaces/role';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -14,7 +15,7 @@ import { AuthService } from '../services/auth.service';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, MatButtonModule, MatInputModule, MatToolbarModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatInputModule, MatToolbarModule, MatIconModule],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
@@ -35,7 +36,7 @@ export class RegisterComponent implements OnInit {
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required],
+      password: ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', Validators.required]
     },
     {
@@ -87,29 +88,44 @@ export class RegisterComponent implements OnInit {
           }
         },
         error: (err: HttpErrorResponse) => {
-          if (err.status === 400) {
-            if (err.error[0].code === "PasswordRequiresNonAlphanumeric") {
-              this.errorMessage = 'Le mot de passe doit contenir au moins un caractère non alphanumérique.';
-            } else if (err.error[0].code === "PasswordRequiresLower") {
-              this.errorMessage = 'Le mot de passe doit contenir au moins une lettre minuscule.';
-            } else if (err.error[0].code === "PasswordRequiresUpper") {
-              this.errorMessage = 'Le mot de passe doit contenir au moins une lettre majuscule.';
-            } else if (err.error[0].code === "DuplicateUserName") {
-              this.errorMessage = 'Le compte existe déjà.';
-            } else if (err.error[0].code === "PasswordTooShort") {
-              this.errorMessage = 'Le mot de passe doit contenir au moins 8 caractères.';
-            } else {
-              this.errorMessage = 'Une erreur inconnue est survenue.';
-            }
-
-            this.matSnackBar.open(this.errorMessage, 'Fermer', {
-              duration: 5000,
-              horizontalPosition: 'center',
-            });
-          }
-          console.error(err);
+          this.handleError(err);
         },
         complete: () => console.log('Enregistrement réussi')
+      });
+    }
+  }
+
+  private handleError(err: HttpErrorResponse) {
+    if (err.status === 400 && err.error[0]) {
+      switch (err.error[0].code) {
+        case "PasswordRequiresNonAlphanumeric":
+          this.errorMessage = 'Le mot de passe doit contenir au moins un caractère non alphanumérique.';
+          break;
+        case "PasswordRequiresLower":
+          this.errorMessage = 'Le mot de passe doit contenir au moins une lettre minuscule.';
+          break;
+        case "PasswordRequiresUpper":
+          this.errorMessage = 'Le mot de passe doit contenir au moins une lettre majuscule.';
+          break;
+        case "DuplicateUserName":
+          this.errorMessage = 'Le compte existe déjà.';
+          break;
+        case "PasswordTooShort":
+          this.errorMessage = 'Le mot de passe doit contenir au moins 8 caractères.';
+          break;
+        default:
+          this.errorMessage = 'Une erreur inconnue est survenue.';
+      }
+
+      this.matSnackBar.open(this.errorMessage, 'Fermer', {
+        duration: 5000,
+        horizontalPosition: 'center',
+      });
+    } else {
+      console.error(err);
+      this.matSnackBar.open('Une erreur inconnue est survenue.', 'Fermer', {
+        duration: 5000,
+        horizontalPosition: 'center',
       });
     }
   }

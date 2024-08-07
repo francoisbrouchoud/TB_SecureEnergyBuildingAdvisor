@@ -1,10 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
@@ -63,6 +58,11 @@ export class LoginComponent implements OnInit {
             horizontalPosition: 'center',
           });
         },
+      });
+    } else {
+      this.matSnackBar.open('Veuillez remplir tous les champs correctement.', 'Close', {
+        duration: 3000,
+        horizontalPosition: 'center',
       });
     }
   }

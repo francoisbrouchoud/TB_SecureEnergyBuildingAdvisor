@@ -21,19 +21,22 @@ namespace EnergyAdvisor.Controllers
             _context = context;
         }
 
-        [HttpGet("{trainingContentId}")]
-        public async Task<ActionResult<bool>> IsTrainingCompleted(int trainingContentId)
+        [HttpGet("completed")]
+        public async Task<ActionResult<IEnumerable<TrainingContent>>> GetCompletedTrainings()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var progress = await _context.TrainingProgresses
-                .FirstOrDefaultAsync(p => p.UserId == userId && p.TrainingContentId == trainingContentId);
 
-            if (progress == null)
+            var completedTrainings = await _context.TrainingProgresses
+                .Where(p => p.UserId == userId && p.IsCompleted)
+                .Select(p => p.TrainingContentId)
+                .ToListAsync();
+
+            if (completedTrainings == null || !completedTrainings.Any())
             {
                 return NotFound();
             }
 
-            return Ok(progress.IsCompleted);
+            return Ok(completedTrainings);
         }
 
         [HttpPost("{trainingContentId}")]

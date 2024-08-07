@@ -22,7 +22,7 @@ namespace EnergyAdvisor.Controllers
         }
 
         [HttpGet("{trainingContentId}")]
-        public async Task<ActionResult<TrainingProgress>> GetProgress(int trainingContentId)
+        public async Task<ActionResult<bool>> IsTrainingCompleted(int trainingContentId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var progress = await _context.TrainingProgresses
@@ -33,44 +33,35 @@ namespace EnergyAdvisor.Controllers
                 return NotFound();
             }
 
-            return progress;
+            return Ok(progress.IsCompleted);
         }
 
-        [HttpPost]
-        public async Task<ActionResult> UpdateProgress([FromBody] TrainingProgress progress)
+        [HttpPost("{trainingContentId}")]
+        public async Task<ActionResult> MarkTrainingAsCompleted(int trainingContentId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var existingProgress = await _context.TrainingProgresses
-                .FirstOrDefaultAsync(p => p.UserId == userId && p.TrainingContentId == progress.TrainingContentId);
+            var progress = await _context.TrainingProgresses
+                .FirstOrDefaultAsync(p => p.UserId == userId && p.TrainingContentId == trainingContentId);
 
-            if (existingProgress == null)
+            if (progress == null)
             {
-                progress.UserId = userId;
+                progress = new TrainingProgress
+                {
+                    UserId = userId,
+                    TrainingContentId = trainingContentId,
+                    IsCompleted = true
+                };
                 _context.TrainingProgresses.Add(progress);
             }
             else
             {
-                existingProgress.CurrentPageIndex = progress.CurrentPageIndex;
-                _context.TrainingProgresses.Update(existingProgress);
+                progress.IsCompleted = true;
+                _context.TrainingProgresses.Update(progress);
             }
 
             await _context.SaveChangesAsync();
 
             return NoContent();
         }
-
-
-        [HttpGet("all")]
-        public async Task<ActionResult<IEnumerable<TrainingProgress>>> GetAllProgresses()
-        {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var progresses = await _context.TrainingProgresses
-                .Where(p => p.UserId == userId)
-                .ToListAsync();
-
-            return Ok(progresses);
-        }
-
     }
 }

@@ -13,7 +13,6 @@ namespace EnergyAdvisor.Models
 
          [ForeignKey("TrainingContent")]
         public int TrainingContentId { get; set; }
-
-        public int CurrentPageIndex { get; set; }
+        public bool IsCompleted { get; set; }
     }
 }

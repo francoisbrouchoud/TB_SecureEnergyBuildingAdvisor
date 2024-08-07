@@ -103,8 +103,8 @@ namespace SecureEnergy.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TrainingProgressId"));
 
-                    b.Property<int>("CurrentPageIndex")
-                        .HasColumnType("int");
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("bit");
 
                     b.Property<int>("TrainingContentId")
                         .HasColumnType("int");

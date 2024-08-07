@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './building-info.component.html',
   styleUrls: ['./building-info.component.css']
 })
-export class BuildingInfoComponent {
+export class BuildingInfoComponent implements OnInit {
   @Input() addressControl = new FormControl('');
   @Input() heatingControl = new FormControl('');
   @Input() yearControl = new FormControl<number | null>(null, [
@@ -33,7 +33,6 @@ export class BuildingInfoComponent {
   
   currentYear: number = new Date().getFullYear();
   addresses: any[] = [];
-
 
   constructor(private addressService: AddressService) {}
 
@@ -64,7 +63,3 @@ export class BuildingInfoComponent {
     this.addresses = [];
   }
 }
-
-
-
-  

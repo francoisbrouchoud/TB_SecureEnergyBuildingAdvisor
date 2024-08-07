@@ -90,36 +90,45 @@ export class BuildingDataComponent implements OnInit {
       if (data) {
         this.userData = data;
         this.addressControl.setValue(this.userData.address);
-        this.heatingControl.setValue(this.userData.heatingType);
-        this.yearControl.setValue(this.userData.year);
-        this.selectAddress({ attrs: { featureId: this.userData.egid, label: this.userData.address } });
+        this.selectAddress({ attrs: { featureId: this.userData.egid, label: this.userData.address } }).then(() => {
+          this.heatingControl.setValue(this.userData.heatingType);
+          this.yearControl.setValue(this.userData.year);
+        });
       }
     });
   }
 
-  selectAddress(address: any) {
-    this.selectedAddress = address;
-    this.addressControl.setValue(address.attrs.label, { emitEvent: false });
-    this.advice = '';
-    this.energySaving = '';
-    this.co2Range = '';
-    this.solarPotential = '';
-    this.solarEnergy = '';
-    this.fetchBuildingDetails(address.attrs.featureId);
+  selectAddress(address: any): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      this.selectedAddress = address;
+      this.addressControl.setValue(address.attrs.label, { emitEvent: false });
+      this.advice = '';
+      this.energySaving = '';
+      this.co2Range = '';
+      this.solarPotential = '';
+      this.solarEnergy = '';
+      this.fetchBuildingDetails(address.attrs.featureId).then(() => {
+        this.showSource = true;
+        resolve();
+      }).catch(error => reject(error));
+    });
   }
 
-  fetchBuildingDetails(featureId: string) {
-    this.addressService.getBuildingDetails(featureId).subscribe((response: any) => {
-      const attributes = response.feature.attributes;
-      this.yearControl.setValue(attributes.gbauj);
-      this.setHeatingType(attributes.genh1 == 7598 ? attributes.gwaerzh1 : attributes.genh1);
-      this.fetchCO2Data(attributes.egid);
-      this.fetchSolarData(attributes.gkode, attributes.gkodn);
-      this.fetchPartOfBuildingEquiped(attributes.ggdenr);
+  fetchBuildingDetails(featureId: string): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      this.addressService.getBuildingDetails(featureId).subscribe((response: any) => {
+        const attributes = response.feature.attributes;
+        this.yearControl.setValue(attributes.gbauj);
+        this.setHeatingType(attributes.genh1 == 7598 ? attributes.gwaerzh1 : attributes.genh1);
+        this.fetchCO2Data(attributes.egid);
+        this.fetchSolarData(attributes.gkode, attributes.gkodn);
+        this.fetchPartOfBuildingEquiped(attributes.ggdenr);
 
-      if (attributes.gbauj || attributes.genh1) {
-        this.showSource = true;
-      }
+        if (attributes.gbauj || attributes.genh1) {
+          this.showSource = true;
+        }
+        resolve();
+      }, error => reject(error));
     });
   }
 
@@ -140,7 +149,7 @@ export class BuildingDataComponent implements OnInit {
       if (response.results && response.results.length > 0) {
         const solarAttributes = response.results[0].attributes;
         this.solarPotential = solarAttributes.klasse_text.split('##')[1];
-        this.solarEnergy = `${solarAttributes.stromertrag*0.7 } kWh/an`;
+        this.solarEnergy = `${solarAttributes.stromertrag * 0.7} kWh/an`;
       }
     });
   }
@@ -170,7 +179,7 @@ export class BuildingDataComponent implements OnInit {
       7580: 'CAD',
       7581: 'CAD',
       7582: 'CAD',
-      // Inderterminée
+      // Indéterminée
       7598: 'Autre',
       7599: 'Autre',
       // GWAERZH1
@@ -195,7 +204,7 @@ export class BuildingDataComponent implements OnInit {
       7452: 'Electricité',
       7460: 'Autre',
       7461: 'Autre',
-       7499: 'Autre'
+      7499: 'Autre'
     };
     const heatingType = heatingTypes[heatingCode];
     this.heatingControl.setValue(heatingType);

@@ -28,6 +28,7 @@ export class RegisterComponent implements OnInit {
   passwordHide: boolean = true;
   matSnackBar = inject(MatSnackBar);
   authService = inject(AuthService);
+  errorMessage: string = '';
   
 
   ngOnInit(): void {
@@ -60,7 +61,24 @@ export class RegisterComponent implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         if (err.status === 400) {
-          this.matSnackBar.open('Erreur de validation', 'Fermer', {
+            if (err.error[0].code === "PasswordRequiresNonAlphanumeric") {
+            this.errorMessage = 'Le mot de passe doit contenir au moins un caractère non alphanumérique.';
+            } else if (err.error[0].code === "PasswordRequiresLower") {
+            this.errorMessage = 'Le mot de passe doit contenir au moins une lettre minuscule.';
+            } else if (err.error[0].code === "PasswordRequiresUpper") {
+            this.errorMessage = 'Le mot de passe doit contenir au moins une lettre majuscule.';
+            } else if (err.error[0].code === "DuplicateUserName") {
+            this.errorMessage = 'Le compte existe déjà.';
+            } else if (err.error[0].code === "PasswordTooShort") {
+            this.errorMessage = 'Le mot de passe doit conteni au moins 8 caractères.';
+            } else {
+            this.errorMessage = 'Une erreur inconnue est survenue.';
+            }
+            console.error("dshu" + this.errorMessage);
+          
+
+
+          this.matSnackBar.open(this.errorMessage, 'Fermer', {
             duration: 5000,
             horizontalPosition: 'center',
           });

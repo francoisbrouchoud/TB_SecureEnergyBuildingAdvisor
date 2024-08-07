@@ -55,7 +55,7 @@ export class LoginComponent implements OnInit {
             duration: 5000,
             horizontalPosition: 'center',
           });
-          this.router.navigate(['/']);
+          this.router.navigate(['/'], { replaceUrl: true });
         },
         error: (error) => {
           this.matSnackBar.open(error.error.message, 'Close', {

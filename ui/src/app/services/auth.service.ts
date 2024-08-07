@@ -4,9 +4,10 @@ import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { LoginRequest } from '../interfaces/login-request';
 import { AuthResponse } from '../interfaces/auth-response';
-import jwt_decode, { jwtDecode } from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { RegisterRequest } from '../interfaces/register-request';
 import { UserDetail } from '../interfaces/user-detail';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +17,7 @@ export class AuthService {
   apiUrl: string = environment.apiUrl;
   private tokenKey = 'token';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   login(data: LoginRequest): Observable<AuthResponse> {
     return this.http
@@ -25,6 +26,7 @@ export class AuthService {
         map((response) => {
           if (response.isSuccess) {
             localStorage.setItem(this.tokenKey, response.token);
+            this.router.navigate(['/'], { replaceUrl: true });
           }
           return response;
         })
@@ -38,6 +40,7 @@ export class AuthService {
         map((response) => {
           if (response.isSuccess) {
             localStorage.setItem(this.tokenKey, response.token);
+            this.router.navigate(['/'], { replaceUrl: true });
           }
           return response;
         })
@@ -85,6 +88,7 @@ export class AuthService {
 
   logout = (): void => {
     localStorage.removeItem(this.tokenKey);
+    this.router.navigate(['/login'], { replaceUrl: true });
   };
 
   getRoles = (): string[] | null => {

@@ -29,7 +29,6 @@ export class RegisterComponent implements OnInit {
   matSnackBar = inject(MatSnackBar);
   authService = inject(AuthService);
   errorMessage: string = '';
-  
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
@@ -51,41 +50,67 @@ export class RegisterComponent implements OnInit {
   }
 
   register() {
-    this.authService.register(this.registerForm.value).subscribe({
-      next: (response) => {
-        console.log(response);
-        this.matSnackBar.open(response.message, 'Fermer', {
-          duration: 5000,
-          horizontalPosition: 'center',
-        });
-      },
-      error: (err: HttpErrorResponse) => {
-        if (err.status === 400) {
+    if (this.registerForm.valid) {
+      this.authService.register(this.registerForm.value).subscribe({
+        next: (response) => {
+          if (response.isSuccess) {
+            this.matSnackBar.open(response.message, 'Fermer', {
+              duration: 5000,
+              horizontalPosition: 'center',
+            });
+            this.authService.login({
+              email: this.registerForm.value.email,
+              password: this.registerForm.value.password
+            }).subscribe({
+              next: (loginResponse) => {
+                if (loginResponse.isSuccess) {
+                  this.router.navigate(['/'], { replaceUrl: true }); 
+                } else {
+                  this.matSnackBar.open(loginResponse.message, 'Fermer', {
+                    duration: 5000,
+                    horizontalPosition: 'center',
+                  });
+                }
+              },
+              error: (loginError) => {
+                this.matSnackBar.open(loginError.error.message, 'Fermer', {
+                  duration: 5000,
+                  horizontalPosition: 'center',
+                });
+              }
+            });
+          } else {
+            this.matSnackBar.open(response.message, 'Fermer', {
+              duration: 5000,
+              horizontalPosition: 'center',
+            });
+          }
+        },
+        error: (err: HttpErrorResponse) => {
+          if (err.status === 400) {
             if (err.error[0].code === "PasswordRequiresNonAlphanumeric") {
-            this.errorMessage = 'Le mot de passe doit contenir au moins un caractère non alphanumérique.';
+              this.errorMessage = 'Le mot de passe doit contenir au moins un caractère non alphanumérique.';
             } else if (err.error[0].code === "PasswordRequiresLower") {
-            this.errorMessage = 'Le mot de passe doit contenir au moins une lettre minuscule.';
+              this.errorMessage = 'Le mot de passe doit contenir au moins une lettre minuscule.';
             } else if (err.error[0].code === "PasswordRequiresUpper") {
-            this.errorMessage = 'Le mot de passe doit contenir au moins une lettre majuscule.';
+              this.errorMessage = 'Le mot de passe doit contenir au moins une lettre majuscule.';
             } else if (err.error[0].code === "DuplicateUserName") {
-            this.errorMessage = 'Le compte existe déjà.';
+              this.errorMessage = 'Le compte existe déjà.';
             } else if (err.error[0].code === "PasswordTooShort") {
-            this.errorMessage = 'Le mot de passe doit conteni au moins 8 caractères.';
+              this.errorMessage = 'Le mot de passe doit contenir au moins 8 caractères.';
             } else {
-            this.errorMessage = 'Une erreur inconnue est survenue.';
+              this.errorMessage = 'Une erreur inconnue est survenue.';
             }
-            console.error("dshu" + this.errorMessage);
-          
 
-
-          this.matSnackBar.open(this.errorMessage, 'Fermer', {
-            duration: 5000,
-            horizontalPosition: 'center',
-          });
-        }
-        console.error(err);
-      },
-      complete: () => console.log('Enregistrement réussi')
-    });
+            this.matSnackBar.open(this.errorMessage, 'Fermer', {
+              duration: 5000,
+              horizontalPosition: 'center',
+            });
+          }
+          console.error(err);
+        },
+        complete: () => console.log('Enregistrement réussi')
+      });
+    }
   }
 }

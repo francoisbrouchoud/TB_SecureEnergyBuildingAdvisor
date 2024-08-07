@@ -11,7 +11,9 @@
 </div>
 
 <div class="houses-container">
-    <p>Production annuelle estimée : {{ solarEnergy }}</p>
+    <p class="production">Production annuelle estimée : {{ solarEnergy }}
+        <span class="production-tooltip">En prenant en compte 70% de la toiture couverte. </span>
+    </p>
     <div *ngIf="shouldDisplayHouseIcons(); else displayNumber" class="houses-icons">
         Equilvalent en ménages :
         <ng-container *ngFor="let i of getHouseArray(); let index = index">
@@ -29,4 +31,6 @@
 
 <div *ngIf="partOfBuildingEquiped">
     <p>Dans votre commune, {{ partOfBuildingEquiped | percent }} de toits sont équipés de pannaux solaires.</p>
- </div>
+</div>
+
+<p>Sources : <a href="https://www.uvek-gis.admin.ch/BFE/sonnendach/" target="_blank">Toit solaire</a>, <a href="https://vlhmobetic.hevs.ch/energy-dashboard" target="_blank">Energy Dashboard</a></p>

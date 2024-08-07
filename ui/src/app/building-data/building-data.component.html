@@ -5,6 +5,10 @@
         <app-building-info [addressControl]="addressControl" [heatingControl]="heatingControl" [yearControl]="yearControl" (addressSelected)="selectAddress($event)"></app-building-info>
         <div class="button-group">
           <button mat-raised-button color="primary" (click)="saveData()" *ngIf="isLoggedIn()">Enregistrer</button>
+          <span *ngIf="showSource" class="source-text">
+            ⓘ Récupéré du
+            <a href="https://www.housing-stat.ch/fr/madd/public.html#introduction" target="_blank">registre des bâtiments et logements.</a>
+          </span>
         </div>
       </mat-card>
       

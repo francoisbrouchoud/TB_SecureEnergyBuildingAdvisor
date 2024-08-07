@@ -43,6 +43,7 @@ export class BuildingDataComponent implements OnInit {
   solarEnergy: string = '';
   userData: any = {};
   partOfBuildingEquiped: number = 0;
+  showSource: boolean = false;
 
   constructor(
     private addressService: AddressService,
@@ -115,6 +116,10 @@ export class BuildingDataComponent implements OnInit {
       this.fetchCO2Data(attributes.egid);
       this.fetchSolarData(attributes.gkode, attributes.gkodn);
       this.fetchPartOfBuildingEquiped(attributes.ggdenr);
+
+      if (attributes.gbauj || attributes.genh1) {
+        this.showSource = true;
+      }
     });
   }
 
@@ -216,7 +221,7 @@ export class BuildingDataComponent implements OnInit {
       } else if (year < 2000) {
         this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
       } else {
-        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 0.5 fois plus d\'énergie.';
+        this.energySaving = 'En prenant en compte l\'année de construction, votre maison respecte le label Minergie.';
       }
     }
   }

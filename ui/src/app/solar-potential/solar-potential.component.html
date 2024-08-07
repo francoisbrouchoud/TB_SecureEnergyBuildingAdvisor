@@ -2,7 +2,7 @@
 
 <div class="solar-container" *ngIf="solarPotential">
     <div class="solar-icons">
-        Aptitude de la toiture : 
+        Aptitude de la toiture :  
         <ng-container *ngFor="let i of [1, 2, 3, 4, 5]; let index = index">
             <mat-icon [ngClass]="{'solar-filled': index < solarLevels, 'solar-empty': index >= solarLevels}">wb_sunny</mat-icon>
         </ng-container>
@@ -11,7 +11,7 @@
 </div>
 
 <div class="houses-container">
-    <p class="production">Production annuelle estimée : {{ solarEnergy }}
+    <p class="production">Production annuelle estimée : {{ formattedSolarEnergy }} kWh
         <span class="production-tooltip">En prenant en compte 70% de la toiture couverte. </span>
     </p>
     <div *ngIf="shouldDisplayHouseIcons(); else displayNumber" class="houses-icons">

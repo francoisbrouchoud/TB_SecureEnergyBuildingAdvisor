@@ -19,10 +19,12 @@ export class SolarPotentialComponent implements OnInit {
   solarPotentialTerms: string[] = ['faible', 'moyenne', 'bonne', 'très bonne', 'excellente'];
   numberOfHouseholds: number = 0;
   maxHouseIcons: number = 12; 
+  formattedSolarEnergy: string = '';
 
   ngOnInit(): void {
     this.solarLevels = this.getSolarLevels();
     this.calculateNumberOfHouseholds();
+    this.formatSolarEnergy();
   }
 
   getSolarLevels(): number {
@@ -56,6 +58,11 @@ export class SolarPotentialComponent implements OnInit {
     } else {
       return 0;
     }
+  }
+
+  formatSolarEnergy(): void {
+    const solarEnergyNumber = parseFloat(this.solarEnergy);
+    this.formattedSolarEnergy = Math.round(solarEnergyNumber).toString();
   }
 
   getHouseArray(): number[] {

@@ -8,7 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { TrainingService } from '../services/training.services';
 import { TrainingContent } from '../models/training-content.model';
-import { TrainingProgress } from '../models/training-progess.model';
+import { AuthService } from '../services/auth.service';
 import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
@@ -21,22 +21,28 @@ import { MatTooltip } from '@angular/material/tooltip';
 export class TrainingTopicComponent implements OnInit {
   topic: string = '';
   topics: TrainingContent[] = [];
-  progresses: TrainingProgress[] = [];
+  completedTrainingIds: number[] = [];
+  isLoggedIn: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
-    private trainingService: TrainingService
+    private trainingService: TrainingService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
     const topicParam = this.route.snapshot.paramMap.get('topic');
     this.topic = topicParam ? topicParam : '';
 
+    this.isLoggedIn = this.authService.isLoggedIn();
+
+    if (this.isLoggedIn) {
+      this.loadCompletedTrainings();
+    }
+
     if (this.topic) {
       this.loadTopics(this.topic);
     }
-
-    this.loadAllProgresses();
   }
 
   loadTopics(topic: string) {
@@ -50,25 +56,18 @@ export class TrainingTopicComponent implements OnInit {
     );
   }
 
-  loadAllProgresses() {
-    this.trainingService.getAllProgresses().subscribe(
-      (data: TrainingProgress[]) => {
-        this.progresses = data;
-        console.warn('Progressions chargées:', this.progresses);
+  loadCompletedTrainings() {
+    this.trainingService.getCompletedTrainings().subscribe(
+      (data: number[]) => {
+        this.completedTrainingIds = data;
       },
       (error) => {
-        console.error('Erreur lors du chargement des progressions:', error);
+        console.error('Erreur lors du chargement des formations terminées:', error);
       }
     );
   }
 
-  hasProgress(trainingContentId: number): boolean {
-    return this.progresses.some(p => p.trainingContentId === trainingContentId);
-  }
-
-  getResumeLink(trainingContentId: number): string {
-    const progress = this.progresses.find(p => p.trainingContentId === trainingContentId);
-    const pageIndex = progress ? progress.currentPageIndex : 0;
-    return `/training-theme/${this.topic}/${trainingContentId}/-1`;
+  isTrainingCompleted(trainingContentId: number): boolean {
+    return this.completedTrainingIds.includes(trainingContentId);
   }
 }

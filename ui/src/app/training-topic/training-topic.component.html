@@ -1,18 +1,22 @@
 <div class="container">
-  <h1>Formations sur le thème {{ topics[0].theme}} :</h1>
+  <h1>Formations sur le thème {{ topic }} :</h1>
   <div class="tiles">
     <mat-card class="card" *ngFor="let topicItem of topics">
       <mat-card-header>
         <mat-card-title>{{ topicItem.title }}</mat-card-title>
-      </mat-card-header >
+      </mat-card-header>
       <img mat-card-image src="assets/{{ topicItem.imagePath }}" alt="illustration de la thématique" matTooltip="{{topicItem.imageSource}}" class="card-image">
       <mat-card-content>
         <p>{{ topicItem.description }}</p>
       </mat-card-content>
       <mat-card-actions class="card-actions">
-        <button mat-raised-button color="primary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, '0']">Démarrer la formation</button>
-        <button *ngIf="hasProgress(topicItem.trainingContentId)" mat-raised-button color="accent" [routerLink]="getResumeLink(topicItem.trainingContentId)">Reprendre la formation</button>
+        <button mat-raised-button color="primary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, '0']">
+          Démarrer la formation
+        </button>
+        <span *ngIf="isTrainingCompleted(topicItem.trainingContentId)" class="completed-indicator">
+          Terminé
+        </span>
       </mat-card-actions>
     </mat-card>
   </div>
-</div>  
+</div>

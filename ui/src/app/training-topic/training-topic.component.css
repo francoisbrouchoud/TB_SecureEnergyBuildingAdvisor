@@ -79,3 +79,10 @@ mat-card-title, mat-card-content, mat-card-actions {
     max-width: 100%;
   }
 }
+
+.completed-indicator {
+  color: green;
+  font-weight: bold;
+  margin-left: 10px;
+}
+

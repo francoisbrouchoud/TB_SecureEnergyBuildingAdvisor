@@ -39,16 +39,12 @@ export class TrainingService {
     return this.http.get<User>(`${this.apiUrl}Users/${id}`);
   }
 
-  getProgress(trainingContentId: number): Observable<TrainingProgress> {
-    return this.http.get<TrainingProgress>(`${this.apiUrl}TrainingProgress/${trainingContentId}`);
+  getCompletedTrainings(): Observable<number[]> {
+    return this.http.get<number[]>(`${this.apiUrl}TrainingProgress/completed`);
   }
 
-  getAllProgresses(): Observable<TrainingProgress[]> {
-    return this.http.get<TrainingProgress[]>(`${this.apiUrl}TrainingProgress/all`);
-  }
-
-  updateProgress(progress: TrainingProgress): Observable<void> {
-    return this.http.post<void>(`${this.apiUrl}TrainingProgress`, progress);
+  markTrainingAsCompleted(trainingContentId: number): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}TrainingProgress/${trainingContentId}`, {});
   }
 
   updateTrainingContent(trainingContent: TrainingContent): Observable<void> {

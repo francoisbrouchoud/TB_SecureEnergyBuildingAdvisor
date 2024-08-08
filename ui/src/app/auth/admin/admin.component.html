@@ -1,5 +1,5 @@
 <div class="container">
-  <h1 class="title">Liste des formations</h1>
+  <h1>Liste des formations</h1>
   <div class="table-container" *ngIf="trainings$ | async as trainings">
     <mat-table [dataSource]="trainings" class="mat-elevation-z8">
       <ng-container matColumnDef="title">
@@ -29,7 +29,7 @@
     <p class="loading-text">Chargement des formations...</p>
   </div>
 
-  <h1 class="title">Liste des utilisateurs</h1>
+  <h1>Liste des utilisateurs</h1>
   <div class="table-container" *ngIf="users$ | async as users">
     <mat-table [dataSource]="users" class="mat-elevation-z8">
       <ng-container matColumnDef="name">

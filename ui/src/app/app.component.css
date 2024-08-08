@@ -1,9 +1,3 @@
-html, body {
-  height: 100%;
-  margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-}
-
 .app-container {
   display: flex;
   flex-direction: column;
@@ -20,3 +14,4 @@ html, body {
 app-footer {
   margin-top: auto;
 }
+

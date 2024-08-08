@@ -47,8 +47,6 @@ export class AuthService {
       );
     }
 
-
-
   getToken = (): string | null =>
     localStorage.getItem(this.tokenKey) || '';
 
@@ -59,12 +57,9 @@ export class AuthService {
     return decodedToken.nameid || null;
   }
 
-
   getDetail=():Observable<UserDetail> =>
     this.http.get<UserDetail>(`${this.apiUrl}Users/detail`);
 
-
-  
   getUserDetail = () => {
     const token = this.getToken();
     if (!token) return null;
@@ -125,8 +120,6 @@ export class AuthService {
   getBuildingData(): Observable<any> {
     return this.http.get(`${this.apiUrl}Users/getBuildingData`);
   }
-
-
 }
 
 

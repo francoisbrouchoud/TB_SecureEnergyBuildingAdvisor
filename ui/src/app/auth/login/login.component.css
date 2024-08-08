@@ -22,6 +22,14 @@ button {
   align-self: center;
 }
 
+h1 {
+  text-align: center;
+  font-size: 2em;
+  color: #333;
+  margin: 20px 0;
+}
+
+
 @media (max-width: 600px) {
   .container {
     padding: 0 10px;

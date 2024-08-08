@@ -11,7 +11,9 @@
   margin: 2px 0; 
 }
   
-h3{
-    font-size: 1.5em;
+h3 {
+  font-size: 1.5em;
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 

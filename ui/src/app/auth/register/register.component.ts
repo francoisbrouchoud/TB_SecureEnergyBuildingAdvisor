@@ -56,8 +56,12 @@ export class RegisterComponent implements OnInit {
     return group.get('password')!.value === group.get('confirmPassword')!.value ? null : { mismatch: true };
   }
 
+  
   openTermsDialog(): void {
-    this.dialog.open(TermsDialogComponent);
+    this.dialog.open(TermsDialogComponent, {
+      width: '80%', 
+      maxWidth: '1000px' 
+    });
   }
 
   register() {

@@ -47,17 +47,3 @@ mat-progress-bar {
   margin-bottom: 10px;
 }
 
-.htmltext {
-  text-align: left;
-  margin: 20px auto;
-  max-width: 60%;
-  line-height: 2; 
-}
-
-.htmltext h2 {
-  /* Your styles for h2 */
-}
-
-.htmltext p {
-  margin-bottom: 1.5em; /* Add space between paragraphs */
-}

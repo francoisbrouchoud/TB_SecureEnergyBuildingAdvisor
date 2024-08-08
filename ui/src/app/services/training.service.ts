@@ -52,26 +52,3 @@ export class TrainingService {
   }
 }
 
-
-  /*
-
-  getUserTrainingProgress(userId: string, contentId: number): Observable<TrainingProgress> {
-    return this.http.get<TrainingProgress>(`${this.apiUrl}TrainingProgresses/user/${userId}/content/${contentId}`);
-  }
-
-  createTrainingProgress(progress: TrainingProgress): Observable<TrainingProgress> {
-    return this.http.post<TrainingProgress>(`${this.apiUrl}TrainingProgresses`, progress).pipe(
-      map(response => {
-        return response;
-      }),
-      catchError(error => {
-        console.error('Erreur à la création du trainingprogress:', error);
-        return throwError(error);
-      })
-    );
-  }
-
-  updateTrainingProgress(progress: TrainingProgress): Observable<void> {
-    return this.http.put<void>(`${this.apiUrl}TrainingProgresses/${progress.trainingProgressId}`, progress);
-  }*/
-

@@ -18,16 +18,13 @@ h1 {
 }
 
 .mat-header-cell, .mat-cell {
+  flex: 1;
   padding: 16px;
   text-align: center;
 }
 
 .mat-header-row, .mat-row {
   display: flex;
-}
-
-.mat-header-cell, .mat-cell {
-  flex: 1;
 }
 
 .mat-header-cell:first-child, .mat-cell:first-child {
@@ -40,6 +37,9 @@ h1 {
   margin-top: 20px;
 }
 
+/*
+  more than 365 days no login
+*/
 .text-red {
   color: red;
 }

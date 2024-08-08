@@ -22,10 +22,11 @@ button {
   align-self: center;
 }
 
-a {
-  color: #007bff;
-  cursor: pointer;
-  text-decoration: underline;
+h1 {
+  text-align: center;
+  font-size: 2em;
+  color: #333;
+  margin: 20px 0;
 }
 
 @media (max-width: 600px) {

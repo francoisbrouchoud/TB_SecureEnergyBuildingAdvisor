@@ -1,62 +1,47 @@
-.tiles {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-  }
-  
-  .tile {
-    width: 30%;
-    margin: 10px;
-    text-align: center;
-  }
-  
-  .tile img {
-    width: 100px;
-    height: 100px;
-  }
-  
-  .tile p {
-    font-size: 1.2em;
-  }
-  
-  html, body { height: 100%; }
-  body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; 
-  }
+/* Global style */
+html, body { 
+  height: 100%; 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
+}
 
-  a {
-    color: #007bff;
-    text-decoration: none;
-  }
-  
-  a:hover {
-    text-decoration: underline;
-  }
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2em;
+  color: #333;
+  margin: 20px 0;
+}
 
 
-  .htmltext {
-    text-align: left;
-    margin: 20px auto;
-    max-width: 60%;
-    line-height: 1.6; 
-  }
-  
-  .htmltext h2 {
-    font-size: 1.5em;
-  }
+/* Style of training content html */
+.htmltext {
+  text-align: left;
+  margin: 20px auto;
+  max-width: 60%;
+  line-height: 2; 
+}
 
-  .htmltext h3 {
-    font-size: 1.3em; 
-  }
-  
-  .htmltext p {
-    margin-bottom: 1.5em;
-  }
-  
-  .htmltext img {
-    max-width: 50%;
-  }
+.htmltext h2 {
+  font-size: 1.5em;
+}
 
+.htmltext h3 {
+  font-size: 1.3em; 
+}
 
+.htmltext p {
+  margin-bottom: 1.5em;
+}
 
-
-
+.htmltext img {
+  max-width: 50%;
+}

@@ -1,49 +1,4 @@
 <div class="container">
-  <h1 class="title">Liste des utilisateurs</h1>
-  <div class="table-container" *ngIf="users$ | async as users">
-    <mat-table [dataSource]="users" class="mat-elevation-z8">
-      <ng-container matColumnDef="name">
-        <mat-header-cell *matHeaderCellDef class="text-center"> Nom </mat-header-cell>
-        <mat-cell *matCellDef="let item" class="text-center"> {{item.firstName + " " + item.lastName}} </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="email">
-        <mat-header-cell *matHeaderCellDef class="text-center"> Email </mat-header-cell>
-        <mat-cell *matCellDef="let item" class="text-center"> {{item.email}} </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="role">
-        <mat-header-cell *matHeaderCellDef class="text-center"> Rôle </mat-header-cell>
-        <mat-cell *matCellDef="let item" class="text-center"> {{item.roles.join(', ') || '-'}} </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="isLoginOlderThanOneYear">
-        <mat-header-cell *matHeaderCellDef class="text-center"> Dernière connexion </mat-header-cell>
-        <mat-cell *matCellDef="let item" class="text-center">
-          <span *ngIf="item.isLoginOlderThanOneYear">Plus de 365 jours</span>
-          <span *ngIf="!item.isLoginOlderThanOneYear">Moins de 365 jours</span>
-        </mat-cell>
-      </ng-container>
-
-      <ng-container matColumnDef="actions">
-        <mat-header-cell *matHeaderCellDef class="text-center"> Actions </mat-header-cell>
-        <mat-cell *matCellDef="let item" class="text-center">
-          <button mat-icon-button color="warn" (click)="deleteUser(item.id)">
-            <mat-icon>delete</mat-icon>
-          </button>
-        </mat-cell>
-      </ng-container>
-
-      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-    </mat-table>
-  </div>
-  <div *ngIf="!(users$ | async)">
-    <p class="loading-text">Chargement des comptes...</p>
-  </div>
-</div>
-
-<div class="container">
   <h1 class="title">Liste des formations</h1>
   <div class="table-container" *ngIf="trainings$ | async as trainings">
     <mat-table [dataSource]="trainings" class="mat-elevation-z8">
@@ -72,5 +27,48 @@
   </div>
   <div *ngIf="!(trainings$ | async)">
     <p class="loading-text">Chargement des formations...</p>
+  </div>
+
+  <h1 class="title">Liste des utilisateurs</h1>
+  <div class="table-container" *ngIf="users$ | async as users">
+    <mat-table [dataSource]="users" class="mat-elevation-z8">
+      <ng-container matColumnDef="name">
+        <mat-header-cell *matHeaderCellDef class="text-center"> Nom </mat-header-cell>
+        <mat-cell *matCellDef="let item" class="text-center"> {{item.firstName + " " + item.lastName}} </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <mat-header-cell *matHeaderCellDef class="text-center"> Email </mat-header-cell>
+        <mat-cell *matCellDef="let item" class="text-center"> {{item.email}} </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="role">
+        <mat-header-cell *matHeaderCellDef class="text-center"> Rôle </mat-header-cell>
+        <mat-cell *matCellDef="let item" class="text-center"> {{item.roles.join(', ') || '-'}} </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="isLoginOlderThanOneYear">
+        <mat-header-cell *matHeaderCellDef class="text-center"> Dernière connexion </mat-header-cell>
+        <mat-cell *matCellDef="let item" class="text-center" [ngClass]="{'text-red': item.isLoginOlderThanOneYear}">
+          <span *ngIf="item.isLoginOlderThanOneYear">Plus de 365 jours</span>
+          <span *ngIf="!item.isLoginOlderThanOneYear">Moins de 365 jours</span>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <mat-header-cell *matHeaderCellDef class="text-center"> Actions </mat-header-cell>
+        <mat-cell *matCellDef="let item" class="text-center">
+          <button mat-icon-button color="warn" (click)="deleteUser(item.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+  </div>
+  <div *ngIf="!(users$ | async)">
+    <p class="loading-text">Chargement des comptes...</p>
   </div>
 </div>

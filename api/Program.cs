@@ -9,16 +9,18 @@ using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Set up the database context to use SQL Server
 builder.Services.AddDbContext<SecureEnergyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Set up Identity for user and role management, and password rules
 builder.Services.AddIdentity<User, IdentityRole>(options =>
     {
         options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
         options.Lockout.MaxFailedAccessAttempts = 5;
         options.Lockout.AllowedForNewUsers = true;
 
-        // Password requirements
+        // Password rules
         options.Password.RequireDigit = true; 
         options.Password.RequireLowercase = true; 
         options.Password.RequireUppercase = true; 
@@ -28,6 +30,7 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     .AddEntityFrameworkStores<SecureEnergyDbContext>()
     .AddDefaultTokenProviders();
 
+// Set up JWT Bearer authentication
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -48,13 +51,14 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
+// Add controllers and set up Swagger for API documentation
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
-        Description = @"Mettre Bearer +  token",
+        Description = @"Put 'Bearer' then your token",
         Name = "Authorization",
         In = ParameterLocation.Header,
         Type = SecuritySchemeType.ApiKey,
@@ -79,6 +83,7 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// Set up CORS to allow any origin, method, and header
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
@@ -87,6 +92,7 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// Middleware for development environment
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
@@ -95,8 +101,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-//app.UseCors("AllowAll");
 
+// Apply CORS policy
 app.UseCors(options =>  
 {
     options.AllowAnyOrigin();
@@ -104,11 +110,14 @@ app.UseCors(options =>
     options.AllowAnyHeader();
 });
 
-
+// Add authentication and authorization middleware
 app.UseAuthentication();
 app.UseAuthorization();
+
+// Map controllers
 app.MapControllers();
 
+// Initialize the database
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -119,7 +128,7 @@ using (var scope = app.Services.CreateScope())
     }
     catch (Exception ex)
     {
-        Console.WriteLine($"Erreur à db init : {ex.Message}");
+        Console.WriteLine($"Database initialization error: {ex.Message}");
     }
 }
 

@@ -2,8 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EnergyAdvisor.Data;
 using EnergyAdvisor.Models;
-using System.Threading.Tasks;
-using System.Collections.Generic;
 
 namespace EnergyAdvisor.Controllers
 {
@@ -18,12 +16,21 @@ namespace EnergyAdvisor.Controllers
             _context = context;
         }
 
+        /// <summary>
+        /// Get all trainings
+        /// </summary>
+        /// <returns>List of all training contents</returns>
         [HttpGet]
         public async Task<ActionResult<IEnumerable<TrainingContent>>> GetTrainingContents()
         {
             return await _context.TrainingContents.ToListAsync();
         }
 
+        /// <summary>
+        /// Get a training by id
+        /// </summary>
+        /// <param name="id">Id of training</param>
+        /// <returns>Training content corresponding to the id</returns>
         [HttpGet("{id}")]
         public async Task<ActionResult<TrainingContent>> GetTrainingContent(int id)
         {
@@ -35,6 +42,11 @@ namespace EnergyAdvisor.Controllers
             return trainingContent;
         }
 
+        /// <summary>
+        /// Get a training by its title
+        /// </summary>
+        /// <param name="title">Title of training</param>
+        /// <returns>Training content corresponding to the id</returns>
         [HttpGet("bytitle/{title}")]
         public async Task<ActionResult<TrainingContent>> GetTrainingContentByTitle(string title)
         {
@@ -49,20 +61,11 @@ namespace EnergyAdvisor.Controllers
             return trainingContent;
         }
 
-        [HttpGet("bytitleid/{title}")]
-        public async Task<ActionResult<int>> GetTrainingContentIdByTitle(string title)
-        {
-            var trainingContent = await _context.TrainingContents
-                .FirstOrDefaultAsync(tc => tc.Title.ToLower() == title.ToLower());
-            
-            if (trainingContent == null)
-            {
-                return NotFound();
-            }
-
-            return trainingContent.TrainingContentId;
-        }
-
+        /// <summary>
+        /// Get all trainings by their path
+        /// </summary>
+        /// <param name="path">Path of the training (theme)</param>
+        /// <returns>List of all training contents by their path</returns>
         [HttpGet("path/{path}")]
         public async Task<ActionResult<IEnumerable<TrainingContent>>> GetTrainingContentsByPath(string path)
         {
@@ -78,7 +81,12 @@ namespace EnergyAdvisor.Controllers
             return trainingContents;
         }
 
-
+        /// <summary>
+        /// Update a training content
+        /// </summary>
+        /// <param name="id">Id of training</param>
+        /// <param name="trainingContent">Object that contains new content</param>
+        /// <returns>result indicating success or failure of operation</returns>
         [HttpPut("{id}")]
         public async Task<IActionResult> PutTrainingContent(int id, TrainingContent trainingContent)
         {
@@ -108,14 +116,11 @@ namespace EnergyAdvisor.Controllers
             return NoContent();
         }
 
-        [HttpPost]
-        public async Task<ActionResult<TrainingContent>> PostTrainingContent(TrainingContent trainingContent)
-        {
-            _context.TrainingContents.Add(trainingContent);
-            await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetTrainingContent), new { id = trainingContent.TrainingContentId }, trainingContent);
-        }
-
+        /// <summary>
+        /// Delete a training content
+        /// </summary>
+        /// <param name="id">Id of training</param>
+        /// <returns>result indicating success or failure of operation</returns>
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteTrainingContent(int id)
         {

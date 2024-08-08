@@ -10,10 +10,11 @@ namespace EnergyAdvisor.Models
 
         [ForeignKey("User")]
         public string UserId { get; set; }
-
         public string Address { get; set; }
         public string Egid { get; set; }
         public string HeatingType { get; set; }
+        
+        // Year of construction
         public int Year { get; set; }
 
     }

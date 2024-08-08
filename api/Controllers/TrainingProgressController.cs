@@ -2,8 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EnergyAdvisor.Data;
 using EnergyAdvisor.Models;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 
@@ -21,8 +19,12 @@ namespace EnergyAdvisor.Controllers
             _context = context;
         }
 
+        /// <summary>
+        /// Gets a list of completed training contents for the current user.
+        /// </summary>
+        /// <returns>A list of completed training content IDs.</returns>
         [HttpGet("completed")]
-        public async Task<ActionResult<IEnumerable<TrainingContent>>> GetCompletedTrainings()
+        public async Task<ActionResult<IEnumerable<int>>> GetCompletedTrainings()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -39,6 +41,11 @@ namespace EnergyAdvisor.Controllers
             return Ok(completedTrainings);
         }
 
+        /// <summary>
+        /// Marks a specific training content as completed for the current user.
+        /// </summary>
+        /// <param name="trainingContentId">Id of training to mark it as completed</param>
+        /// <returns>No content if the operation is successful, or error if there is a failure.</returns>
         [HttpPost("{trainingContentId}")]
         public async Task<ActionResult> MarkTrainingAsCompleted(int trainingContentId)
         {

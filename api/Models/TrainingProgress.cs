@@ -11,8 +11,10 @@ namespace EnergyAdvisor.Models
         [ForeignKey("User")]
         public string UserId { get; set; }
 
-         [ForeignKey("TrainingContent")]
+        [ForeignKey("TrainingContent")]
         public int TrainingContentId { get; set; }
+
+        // Used to mark if training is completed
         public bool IsCompleted { get; set; }
     }
 }

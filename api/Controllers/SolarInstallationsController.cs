@@ -1,8 +1,6 @@
 using EnergyAdvisor.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Linq;
-using System.Threading.Tasks;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -15,10 +13,15 @@ public class SolarInstallationsController : ControllerBase
         _context = context;
     }
 
-    // GET: api/SolarInstallations/{ofsNumber}
+    /// <summary>
+    /// Gets the part of the building equipped with solar installations in a town based on the OFS number.
+    /// </summary>
+    /// <param name="ofsNumber">The OFS number of the town.</param>
+    /// <returns>The part of the building equipped with solar installations.</returns>
     [HttpGet("{ofsNumber}")]
     public async Task<ActionResult<double>> GetPartOfBuildingEquiped(int ofsNumber)
     {
+        // Query the database to find the part of solar installation in the town base on the OFS number
         var solarInstallation = await _context.SolarInstallations
             .Where(s => s.OfsNumber == ofsNumber)
             .FirstOrDefaultAsync();

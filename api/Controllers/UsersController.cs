@@ -2,11 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EnergyAdvisor.Data;
 using EnergyAdvisor.Models;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore.Internal;
 using EnergyAdvisor.Dtos;
 using System.Text;
 using System.Security.Claims;
@@ -23,20 +19,21 @@ namespace EnergyAdvisor.Controllers
     public class UsersController : ControllerBase
     {
         private readonly SecureEnergyDbContext _context;
-
         private readonly UserManager<User> _userManager;
-        private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IConfiguration _configuration;
 
-        public UsersController(UserManager<User> userManager, RoleManager<IdentityRole> roleManager, IConfiguration configuration, SecureEnergyDbContext context)
+        public UsersController(UserManager<User> userManager, IConfiguration configuration, SecureEnergyDbContext context)
         {
             _context = context;
             _userManager = userManager;
-            _roleManager = roleManager;
             _configuration = configuration;
         }
 
-    
+        /// <summary>
+        /// Registers a new user
+        /// </summary>
+        /// <param name="registerDto">Registration details</param>
+        /// <returns>success message or validation errors</returns>
         [AllowAnonymous]
         [HttpPost("register")]
         public async Task<ActionResult<string>> Register(RegisterDto registerDto)
@@ -69,13 +66,18 @@ namespace EnergyAdvisor.Controllers
                 }
             }
 
-
             return Ok(new AuthResponseDto{
                 IsSuccess = true,
                 Message = "Compte créé avec succès."
             });
         }
 
+        
+        /// <summary>
+        /// Authenticates a user and returns a JWT token if the credentials are valid
+        /// </summary>
+        /// <param name="loginDto">Email and pwd</param>
+        /// <returns>authentication response with a JWT token if successful or an error message if it fails</returns>
         [AllowAnonymous]
         [HttpPost("login")]
         public async Task<ActionResult<AuthResponseDto>> Login(LoginDto loginDto)
@@ -140,6 +142,11 @@ namespace EnergyAdvisor.Controllers
             });
         }
 
+        /// <summary>
+        /// Generates a JWT token for the specified user.
+        /// </summary>
+        /// <param name="user">the user for whom the token id being generated<./param>
+        /// <returns>A JWT token</returns>
         private string GenerateToken(User user){
             var tokenHandler = new JwtSecurityTokenHandler();
 
@@ -175,6 +182,11 @@ namespace EnergyAdvisor.Controllers
 
         }
 
+
+        /// <summary>
+        /// Get the details of the authenticated user
+        /// </summary>
+        /// <returns>Detail of the authenticated user</returns>
         [Authorize]
         [HttpGet("detail")]
         public async Task<ActionResult<UserDetailDto>> GetUserDetail()
@@ -226,6 +238,11 @@ namespace EnergyAdvisor.Controllers
             return Ok(users);
         }
 
+        /// <summary>
+        /// Deletes a user
+        /// </summary>
+        /// <param name="id">The id of the user to delete</param>
+        /// <returns>Success or failed</returns>
         [HttpDelete("{id}")]
         public async Task<ActionResult<UserDetailDto>> DeleteUser(string id)
         {
@@ -247,6 +264,11 @@ namespace EnergyAdvisor.Controllers
             });
         }
 
+        /// <summary>
+        /// Get a user by id
+        /// </summary>
+        /// <param name="id">The id of the user to get</param>
+        /// <returns>the user to get</returns>
         [HttpGet("{id}")]
         public async Task<ActionResult<UserDetailDto>> GetUserById(string id)
         {
@@ -269,66 +291,68 @@ namespace EnergyAdvisor.Controllers
             });
         }
 
-
+        /// <summary>
+        /// Saves building data for the authenticated user.
+        /// </summary>
+        /// <param name="buildingDataDto">The building data to save.</param>
+        /// <returns>Success message or error details</returns>
         [Authorize]
-            [HttpPost("saveBuildingData")]
-            public async Task<IActionResult> SaveBuildingData([FromBody] BuildingDataDto buildingDataDto)
+        [HttpPost("saveBuildingData")]
+        public async Task<IActionResult> SaveBuildingData([FromBody] BuildingDataDto buildingDataDto)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var buildingData = await _context.BuildingDatas.FirstOrDefaultAsync(b => b.UserId == userId);
+
+            if (buildingData == null)
             {
-                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                var buildingData = await _context.BuildingDatas.FirstOrDefaultAsync(b => b.UserId == userId);
-
-                if (buildingData == null)
+                buildingData = new BuildingData
                 {
-                    buildingData = new BuildingData
-                    {
-                        UserId = userId,
-                        Address = buildingDataDto.Address,
-                        Egid = buildingDataDto.Egid,
-                        HeatingType = buildingDataDto.HeatingType,
-                        Year = buildingDataDto.Year
-                    };
-                    _context.BuildingDatas.Add(buildingData);
-                }
-                else
-                {
-                    buildingData.Address = buildingDataDto.Address;
-                    buildingData.Egid = buildingDataDto.Egid;
-                    buildingData.HeatingType = buildingDataDto.HeatingType;
-                    buildingData.Year = buildingDataDto.Year;
-                }
-
-                await _context.SaveChangesAsync();
-
-                return Ok(new { Message = "Données sauvegardées avec succès." });
-            }
-
-            [Authorize]
-            [HttpGet("getBuildingData")]
-            public async Task<ActionResult<BuildingDataDto>> GetBuildingData()
-            {
-                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                var buildingData = await _context.BuildingDatas.FirstOrDefaultAsync(b => b.UserId == userId);
-
-                if (buildingData == null)
-                {
-                    return NotFound();
-                }
-
-                var buildingDataDto = new BuildingDataDto
-                {
-                    Address = buildingData.Address,
-                    Egid = buildingData.Egid,
-                    HeatingType = buildingData.HeatingType,
-                    Year = buildingData.Year
+                    UserId = userId,
+                    Address = buildingDataDto.Address,
+                    Egid = buildingDataDto.Egid,
+                    HeatingType = buildingDataDto.HeatingType,
+                    Year = buildingDataDto.Year
                 };
-
-                return Ok(buildingDataDto);
+                _context.BuildingDatas.Add(buildingData);
+            }
+            else
+            {
+                buildingData.Address = buildingDataDto.Address;
+                buildingData.Egid = buildingDataDto.Egid;
+                buildingData.HeatingType = buildingDataDto.HeatingType;
+                buildingData.Year = buildingDataDto.Year;
             }
 
+            await _context.SaveChangesAsync();
 
+            return Ok(new { Message = "Données sauvegardées avec succès." });
+        }
 
+        /// <summary>
+        /// Get building data for the authenticated user.
+        /// </summary>
+        /// <returns>Building data to get</returns>
+        [Authorize]
+        [HttpGet("getBuildingData")]
+        public async Task<ActionResult<BuildingDataDto>> GetBuildingData()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var buildingData = await _context.BuildingDatas.FirstOrDefaultAsync(b => b.UserId == userId);
 
+            if (buildingData == null)
+            {
+                return NotFound();
+            }
+
+            var buildingDataDto = new BuildingDataDto
+            {
+                Address = buildingData.Address,
+                Egid = buildingData.Egid,
+                HeatingType = buildingData.HeatingType,
+                Year = buildingData.Year
+            };
+
+            return Ok(buildingDataDto);
+        }
     }
-
-  
 }

@@ -16,6 +16,7 @@ export class SolarPotentialComponent implements OnInit {
   @Input() partOfBuildingEquiped: number = 0;
 
   solarLevels: number = 0;
+  // our scale with right values
   solarPotentialTerms: string[] = ['faible', 'moyenne', 'bonne', 'très bonne', 'excellente'];
   numberOfHouseholds: number = 0;
   maxHouseIcons: number = 12; 
@@ -27,6 +28,7 @@ export class SolarPotentialComponent implements OnInit {
     this.formatSolarEnergy();
   }
 
+  // Solar levels on map geo admin api convert to scale 1-5
   getSolarLevels(): number {
     switch (this.solarPotential) {
       case 'Faible':
@@ -49,6 +51,7 @@ export class SolarPotentialComponent implements OnInit {
     this.numberOfHouseholds = solarEnergyNumber / this.householdConsumption;
   }
 
+  // Fill house with black color
   getFillPercentage(index: number): number {
     const level = this.numberOfHouseholds - index;
     if (level >= 1) {
@@ -60,15 +63,18 @@ export class SolarPotentialComponent implements OnInit {
     }
   }
 
+  // Format solar energy to round number
   formatSolarEnergy(): void {
     const solarEnergyNumber = parseFloat(this.solarEnergy);
     this.formattedSolarEnergy = Math.round(solarEnergyNumber).toString();
   }
 
+  // Array of house icons
   getHouseArray(): number[] {
     return Array(Math.ceil(this.numberOfHouseholds)).fill(0).map((x, i) => i);
   }
 
+  // Display house icons if number of households is less than maxHouseIcons
   shouldDisplayHouseIcons(): boolean {
     return this.numberOfHouseholds <= this.maxHouseIcons;
   }

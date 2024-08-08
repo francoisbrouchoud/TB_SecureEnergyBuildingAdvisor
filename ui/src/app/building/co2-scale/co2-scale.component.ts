@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 export class CO2ScaleComponent {
   @Input() co2Range?: string;
 
+  // color ranges for CO2 emissions green to red
   co2Ranges = [
     { label: '0', color: '#33a357' },
     { label: '0 - 5', color: '#79b752' },

@@ -55,11 +55,13 @@ export class BuildingDataComponent implements OnInit {
       this.loadUserData();
     }
 
+    // Fetch heating on input change
     this.heatingControl.valueChanges.pipe(
       debounceTime(300),
       distinctUntilChanged()
     ).subscribe(() => this.getAdvice());
 
+    // Fetch build year on input change
     this.yearControl.valueChanges.pipe(
       debounceTime(300),
       distinctUntilChanged()
@@ -70,6 +72,7 @@ export class BuildingDataComponent implements OnInit {
     return this.authService.isLoggedIn();
   }
 
+  // Save the data to the backend
   saveData() {
     if (this.isLoggedIn()) {
       this.userData = {
@@ -85,6 +88,7 @@ export class BuildingDataComponent implements OnInit {
     }
   }
 
+  // load user data from the backend
   loadUserData() {
     this.authService.getBuildingData().subscribe(data => {
       if (data) {
@@ -114,6 +118,7 @@ export class BuildingDataComponent implements OnInit {
     });
   }
 
+  // get building details from map geo admin api
   fetchBuildingDetails(featureId: string): Promise<void> {
     return new Promise<void>((resolve, reject) => {
       this.addressService.getBuildingDetails(featureId).subscribe((response: any) => {
@@ -132,18 +137,21 @@ export class BuildingDataComponent implements OnInit {
     });
   }
 
+  // get part of building equiped from backend
   fetchPartOfBuildingEquiped(ofsNumber: number) {
     this.addressService.getPartOfBuildingEquiped(ofsNumber).subscribe((response: number) => {
       this.partOfBuildingEquiped = response;
     });
   }
 
+  // get co2 data from map geo admin api
   fetchCO2Data(egid: string) {
     this.addressService.getCO2Data(egid).subscribe((response: any) => {
       this.co2Range = response.feature.attributes.co2_range;
     });
   }
 
+  // get co2 data from map geo admin api
   fetchSolarData(gkode: number, gkodn: number) {
     this.addressService.getSolarData(gkode, gkodn).subscribe((response: any) => {
       if (response.results && response.results.length > 0) {
@@ -154,6 +162,7 @@ export class BuildingDataComponent implements OnInit {
     });
   }
 
+  // set heating type based on code
   setHeatingType(heatingCode: number) {
     const heatingTypes: { [key: number]: string } = {
       // Aucune
@@ -210,6 +219,7 @@ export class BuildingDataComponent implements OnInit {
     this.heatingControl.setValue(heatingType);
   }
 
+  // get advice based on heating type and year
   getAdvice() {
     const heatingType = this.heatingControl.value as string;
     const year = this.yearControl.value;

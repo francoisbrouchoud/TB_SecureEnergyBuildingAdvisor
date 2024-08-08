@@ -38,6 +38,7 @@ export class BuildingInfoComponent implements OnInit {
 
   ngOnInit() {
     this.addressControl.valueChanges.pipe(
+      // wait 300ms after each input to avoid too many requests on map geo admin search api
       debounceTime(300),
       distinctUntilChanged(),
       switchMap(value => {

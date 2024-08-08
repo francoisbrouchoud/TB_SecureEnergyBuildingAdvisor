@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import { Observable } from 'rxjs';
 import { TrainingContent } from '../models/training-content.model';
-import { User } from '../models/user.model';
 import { TrainingProgress } from '../models/training-progess.model';
 import { environment } from '../../environments/environment';
 
@@ -15,38 +14,36 @@ export class TrainingService {
 
   constructor(private http: HttpClient) { }
 
+  // Get all trainings
   getTrainingContents(): Observable<TrainingContent[]> {
     return this.http.get<TrainingContent[]>(`${this.apiUrl}TrainingContents`);
   }
 
+  // Get training by title
   getTrainingContent(content: string): Observable<TrainingContent> {
     return this.http.get<TrainingContent>(`${this.apiUrl}TrainingContents/bytitle/${content}`);
   }
 
+  // Get training by id
   getTrainingContentById(id: number): Observable<TrainingContent> {
     return this.http.get<TrainingContent>(`${this.apiUrl}TrainingContents/${id}`);
   }
-
+  // Get trainings by path
   getTrainingContentsByPath(path: string): Observable<TrainingContent[]> {
     return this.http.get<TrainingContent[]>(`${this.apiUrl}TrainingContents/path/${path}`);
   }
 
-  getUsers(): Observable<User[]> {
-    return this.http.get<User[]>(`${this.apiUrl}Users`);
-  }
-
-  getUser(id: string): Observable<User> {
-    return this.http.get<User>(`${this.apiUrl}Users/${id}`);
-  }
-
+  // Get complted trainings
   getCompletedTrainings(): Observable<number[]> {
     return this.http.get<number[]>(`${this.apiUrl}TrainingProgress/completed`);
   }
 
+  // Mark a training as completed
   markTrainingAsCompleted(trainingContentId: number): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}TrainingProgress/${trainingContentId}`, {});
   }
 
+  // Update training content
   updateTrainingContent(trainingContent: TrainingContent): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}TrainingContents/${trainingContent.trainingContentId}`, trainingContent);
   }

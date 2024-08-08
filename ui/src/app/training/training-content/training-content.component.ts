@@ -35,16 +35,18 @@ export class TrainingContentComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // Get the content id form the route
     this.contentId = parseInt(this.route.snapshot.paramMap.get('id') ?? '0', 10);
-    this.pageIndex = parseInt(this.route.snapshot.paramMap.get('page') ?? '0', 10);
     this.isLoggedIn = this.authService.isLoggedIn();
     this.loadTrainingContent();
   }
 
+  // load the training content by id
   loadTrainingContent(): void {
     this.trainingService.getTrainingContentById(this.contentId).subscribe(data => {
       this.trainingContent = data;
       try {
+        // get data and sanitize html with DOMPurify
         this.pages = JSON.parse(data.pagesContent).pages.map((page: any) => ({
           content: this.sanitizer.bypassSecurityTrustHtml(DOMPurify.sanitize(page.content))
         }));
@@ -54,34 +56,35 @@ export class TrainingContentComponent implements OnInit {
     });
   }
 
-
+  // Go to next page
   nextPage(): void {
-    console.warn(this.pageIndex);
     if (this.pageIndex < this.pages.length - 1) {
       this.pageIndex++;
      
     }
   }
 
+  // Go to previous page
   prevPage(): void {
     if (this.pageIndex > 0) {
       this.pageIndex--;
     }
   }
 
+  // Mark the training as completed
   completeTraining(): void {
-    console.error('form' + this.isLoggedIn);
     if (this.isLoggedIn) {
-     console.error('form' + this.isLoggedIn);
-      this.trainingService.markTrainingAsCompleted(this.contentId).subscribe(
-        () => console.log('Formation terminée'),
-        error => console.error('Erreur de mise à jour de la progression', error)
-      );
+      this.trainingService.markTrainingAsCompleted(this.contentId).subscribe({
+        next: () => console.log('Formation terminée'),
+        error: (error) => console.error('Erreur de mise à jour de la progression', error)
+      });
+      this.router.navigate(['/training-theme', this.trainingContent?.path], { queryParams: { reload: true } });
+    } else {
+      this.router.navigate(['/training-theme', this.trainingContent?.path]);
     }
-    this.router.navigate(['/training-theme', this.trainingContent?.path], { queryParams: { reload: true } });
-    
   }
 
+  // Button click either to go next page or complete training
   handleButtonClick(): void {
     if (this.pageIndex === this.pages.length - 1) {
       this.completeTraining();

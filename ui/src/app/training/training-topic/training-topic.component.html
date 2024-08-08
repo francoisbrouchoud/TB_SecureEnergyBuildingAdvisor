@@ -10,7 +10,7 @@
         <p>{{ topicItem.description }}</p>
       </mat-card-content>
       <mat-card-actions class="card-actions">
-        <button mat-raised-button color="primary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId, '0']">
+        <button mat-raised-button color="primary" [routerLink]="['/training-theme', topic, topicItem.trainingContentId]">
           Démarrer la formation
         </button>
         <span *ngIf="isTrainingCompleted(topicItem.trainingContentId)" class="completed-indicator">

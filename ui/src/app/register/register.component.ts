@@ -5,17 +5,21 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
+import { MatCheckboxModule } from '@angular/material/checkbox'; 
+import { MatDialog, MatDialogModule } from '@angular/material/dialog'; 
 import { RoleService } from '../services/role.service';
 import { Observable } from 'rxjs';
 import { Role } from '../interfaces/role';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../services/auth.service';
+import { TermsDialogComponent } from '../terms-dialog/terms-dialog.component';
+
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, MatButtonModule, MatInputModule, MatToolbarModule, MatIconModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatInputModule, MatToolbarModule, MatIconModule, MatCheckboxModule, MatDialogModule], // Add MatDialogModule to imports
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
@@ -29,6 +33,7 @@ export class RegisterComponent implements OnInit {
   passwordHide: boolean = true;
   matSnackBar = inject(MatSnackBar);
   authService = inject(AuthService);
+  dialog = inject(MatDialog);
   errorMessage: string = '';
 
   ngOnInit(): void {
@@ -37,7 +42,8 @@ export class RegisterComponent implements OnInit {
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]],
-      confirmPassword: ['', Validators.required]
+      confirmPassword: ['', Validators.required],
+      acceptTerms: [false, Validators.requiredTrue] 
     },
     {
       validators: this.passwordMatchValidator,
@@ -48,6 +54,10 @@ export class RegisterComponent implements OnInit {
 
   passwordMatchValidator(group: FormGroup): { [key: string]: any } | null {
     return group.get('password')!.value === group.get('confirmPassword')!.value ? null : { mismatch: true };
+  }
+
+  openTermsDialog(): void {
+    this.dialog.open(TermsDialogComponent);
   }
 
   register() {

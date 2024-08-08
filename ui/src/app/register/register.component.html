@@ -21,6 +21,10 @@
       <mat-label>Confirmez le mot de passe</mat-label>
       <input matInput formControlName="confirmPassword" type="password">
     </mat-form-field>
+    <mat-checkbox formControlName="acceptTerms">
+      Je valide avoir lu et accepté les 
+      <a (click)="openTermsDialog()">conditions</a>.
+    </mat-checkbox>
     <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid">S'enregistrer</button>
   </form>
 </div>

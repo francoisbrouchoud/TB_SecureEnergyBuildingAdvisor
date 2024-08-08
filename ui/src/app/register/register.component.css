@@ -22,6 +22,12 @@ button {
   align-self: center;
 }
 
+a {
+  color: #007bff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 @media (max-width: 600px) {
   .container {
     padding: 0 10px;

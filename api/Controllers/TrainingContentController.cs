@@ -50,8 +50,13 @@ namespace EnergyAdvisor.Controllers
         [HttpGet("bytitle/{title}")]
         public async Task<ActionResult<TrainingContent>> GetTrainingContentByTitle(string title)
         {
+            if (string.IsNullOrEmpty(title))
+            {
+                return BadRequest("Le titre ne peut pas être vide.");
+            }
+
             var trainingContent = await _context.TrainingContents
-                .FirstOrDefaultAsync(tc => tc.Title.ToLower() == title.ToLower());
+                .FirstOrDefaultAsync(tc => tc.Title != null && tc.Title.ToLower() == title.ToLower());
             
             if (trainingContent == null)
             {
@@ -69,8 +74,13 @@ namespace EnergyAdvisor.Controllers
         [HttpGet("path/{path}")]
         public async Task<ActionResult<IEnumerable<TrainingContent>>> GetTrainingContentsByPath(string path)
         {
+            if (string.IsNullOrEmpty(path))
+            {
+                return BadRequest("Le chemin ne peut pas être vide.");
+            }
+
             var trainingContents = await _context.TrainingContents
-                .Where(tc => tc.Path.ToLower() == path.ToLower())
+                .Where(tc => tc.Path != null && tc.Path.ToLower() == path.ToLower())
                 .ToListAsync();
 
             if (trainingContents == null || trainingContents.Count == 0)

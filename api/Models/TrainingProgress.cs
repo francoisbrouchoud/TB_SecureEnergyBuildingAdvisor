@@ -9,7 +9,7 @@ namespace EnergyAdvisor.Models
         public int TrainingProgressId { get; set; }
 
         [ForeignKey("User")]
-        public string UserId { get; set; }
+        public string? UserId { get; set; }
 
         [ForeignKey("TrainingContent")]
         public int TrainingContentId { get; set; }

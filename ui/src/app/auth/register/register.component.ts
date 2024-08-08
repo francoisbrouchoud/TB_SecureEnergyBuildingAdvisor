@@ -7,12 +7,12 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxModule } from '@angular/material/checkbox'; 
 import { MatDialog, MatDialogModule } from '@angular/material/dialog'; 
-import { RoleService } from '../services/role.service';
+import { RoleService } from '../../services/role.service';
 import { Observable } from 'rxjs';
-import { Role } from '../interfaces/role';
+import { Role } from '../../interfaces/role';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { AuthService } from '../services/auth.service';
+import { AuthService } from '../../services/auth.service';
 import { TermsDialogComponent } from '../terms-dialog/terms-dialog.component';
 
 

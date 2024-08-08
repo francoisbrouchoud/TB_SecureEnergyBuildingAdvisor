@@ -5,9 +5,9 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { TrainingService } from '../services/training.services';
-import { AuthService } from '../services/auth.service';
-import { TrainingContent, TrainingPage } from '../models/training-content.model';
+import { TrainingService } from '../../services/training.service';
+import { AuthService } from '../../services/auth.service';
+import { TrainingContent, TrainingPage } from '../../models/training-content.model';
 
 @Component({
   selector: 'app-training-content',

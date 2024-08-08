@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { AuthService } from '../services/auth.service';
+import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -8,9 +8,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
 import { Observable } from 'rxjs';
-import { UserDetail } from '../interfaces/user-detail';
-import { TrainingContent } from '../models/training-content.model';
-import { TrainingService } from '../services/training.services';
+import { UserDetail } from '../../interfaces/user-detail';
+import { TrainingContent } from '../../models/training-content.model';
+import { TrainingService } from '../../services/training.service';
 import { MatIcon } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 

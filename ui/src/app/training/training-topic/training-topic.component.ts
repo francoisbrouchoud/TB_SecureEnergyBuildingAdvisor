@@ -6,9 +6,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
-import { TrainingService } from '../services/training.services';
-import { TrainingContent } from '../models/training-content.model';
-import { AuthService } from '../services/auth.service';
+import { TrainingService } from '../../services/training.service';
+import { TrainingContent } from '../../models/training-content.model';
+import { AuthService } from '../../services/auth.service';
 import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({

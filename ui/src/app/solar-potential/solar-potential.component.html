@@ -15,14 +15,14 @@
         <span class="production-tooltip">En prenant en compte 70% de la toiture couverte. </span>
     </p>
     <div *ngIf="shouldDisplayHouseIcons(); else displayNumber" class="houses-icons">
-        Equilvalent en ménages :
+        Équivalent en ménages :
         <ng-container *ngFor="let i of getHouseArray(); let index = index">
             <div class="house-wrapper">
                 <mat-icon class="house-empty">home</mat-icon>
                 <mat-icon class="house-filled" [ngStyle]="{'width.%': getFillPercentage(index)}">home</mat-icon>
             </div>
         </ng-container>
-        <span class="house-tooltip">Equilvalent de la consommation de {{ numberOfHouseholds | number: '1.1-1'}} ménage(s) à 5000 KWh/an</span>
+        <span class="house-tooltip">Équivalent de la consommation de {{ numberOfHouseholds | number: '1.1-1'}} ménage(s) à 5000 KWh/an</span>
     </div>
     <ng-template #displayNumber>
         <p>Permet d'alimenter : {{ numberOfHouseholds | number: '1.1-1' }} ménages</p>

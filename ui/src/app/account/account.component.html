@@ -7,7 +7,7 @@
       <p><strong>Prénom :</strong> {{ accountDetail.firstName }}</p>
       <p><strong>Nom :</strong> {{ accountDetail.lastName }}</p>
       <p><strong>Email :</strong> {{ accountDetail.email }}</p>
-      <p><strong>Mes roles :</strong> {{ accountDetail.roles.join(', ') }}</p>
+      <p><strong>Rôle :</strong> {{ accountDetail.roles.join(', ') }}</p>
     </mat-card-content>
     <mat-card-actions>
       <button mat-raised-button color="warn" (click)="deleteAccount()">Supprimer mon compte</button>

@@ -217,18 +217,18 @@ export class BuildingDataComponent implements OnInit {
     if (['PAC', 'Bois', 'Solaire', 'CAD', "Géothermie"].includes(heatingType)) {
       this.advice = 'Félicitations ! Vous avez déjà un système de chauffage écologique basé sur des énergies renouvelables. Que ce soit du bois, une pompe à chaleur ou autre, vous contribuez activement à la protection de notre planète. Les systèmes de chauffage renouvelables ne sont pas seulement durables, mais ils aident aussi à réduire les coûts énergétiques à long terme. Merci de faire partie de la solution et d\'aider à préserver notre environnement.';
     } else if (['Gaz', 'Mazout', 'Electricité'].includes(heatingType)) {
-      this.advice = 'Il est temps de changer ! Votre système de chauffage actuel repose sur des combustibles fossiles, qui sont limités et nocifs pour l\'environnement. Passer aux énergies renouvelables comme le bois, les pompes à chaleur ou l\'énergie solaire offre de nombreux avantages : vous réduisez vos émissions de CO2, diminuez vos coûts énergétiques à long terme et soutenez un avenir durable. Découvrez les différentes options disponibles et comment vous pouvez bénéficier des programmes de subventions gouvernementaux.';
+      this.advice = 'Il est temps de changer ! Votre système de chauffage actuel repose sur des combustibles fossiles, limités et nocifs pour l\'environnement. Passer aux énergies renouvelables comme le bois, les pompes à chaleur ou l\'énergie solaire offre de nombreux avantages : réduire vos émissions de CO2, diminuer vos coûts énergétiques à long terme et soutenir un avenir durable. Découvrez les options disponibles et profitez des subventions gouvernementales.';
     }
 
     if (year !== null) {
       if (year < 1970) {
-        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 5 fois plus d\'énergie.';
+        this.energySaving = 'En prenant en compte l\'année de construction et le label Minergie, vous pourriez économiser environ 5 fois plus d\'énergie.';
       } else if (year < 1980) {
-        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 5 fois plus d\'énergie.';
+        this.energySaving = 'En prenant en compte l\'année de construction et le label Minergie, vous pourriez économiser environ 5 fois plus d\'énergie.';
       } else if (year < 1990) {
-        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
+        this.energySaving = 'En prenant en compte l\'année de construction et le label Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
       } else if (year < 2000) {
-        this.energySaving = 'Comparé à une maison Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
+        this.energySaving = 'En prenant en compte l\'année de construction et le label Minergie, vous pourriez économiser environ 2 fois plus d\'énergie.';
       } else {
         this.energySaving = 'En prenant en compte l\'année de construction, votre maison respecte le label Minergie.';
       }

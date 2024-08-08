@@ -7,6 +7,7 @@ import { AuthService } from '../../services/auth.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
@@ -19,6 +20,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
     ReactiveFormsModule,
     MatButtonModule,
     MatToolbarModule,
+    CommonModule
   ],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
@@ -38,11 +40,13 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  // Toggle password visibility
   toggleHide() {
     this.hide = !this.hide;
   }
 
   login() {
+    // Check if form is valid
     if (this.form.valid) {
       this.authService.login(this.form.value).subscribe({
         next: (response) => {

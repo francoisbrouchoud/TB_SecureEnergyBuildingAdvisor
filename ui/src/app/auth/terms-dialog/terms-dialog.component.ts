@@ -14,5 +14,4 @@ export class TermsDialogComponent {
   close(): void {
     this.dialogRef.closeAll();
   }
-
 }

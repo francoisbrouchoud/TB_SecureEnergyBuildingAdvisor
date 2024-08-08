@@ -19,6 +19,12 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
+  /**
+   * Logs in a user with the provided login credentials.
+   * 
+   * @param data - login request object containing email and password
+   * @returns auth response object containing token and success status
+   */
   login(data: LoginRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}Users/login`, data)
@@ -33,6 +39,12 @@ export class AuthService {
       );
   }
 
+  /**
+   * Registers a user with the provided registration data.
+   * 
+   * @param data - registration request object containing user data
+   * @returns auth response object containing token and success status
+   */
   register(data: RegisterRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}Users/register`, data)
@@ -57,6 +69,7 @@ export class AuthService {
     return decodedToken.nameid || null;
   }
 
+  // Get user details
   getDetail=():Observable<UserDetail> =>
     this.http.get<UserDetail>(`${this.apiUrl}Users/detail`);
 
@@ -75,6 +88,7 @@ export class AuthService {
     return userDetail;
   };
 
+  // Check if the user is logged in
   isLoggedIn = (): boolean => {
     const token = this.getToken();
     if (!token) return false;
@@ -86,6 +100,7 @@ export class AuthService {
     this.router.navigate(['/login'], { replaceUrl: true });
   };
 
+  // Get user roles
   getRoles = (): string[] | null => {
     const token = this.getToken();
     if(!token) 
@@ -95,6 +110,7 @@ export class AuthService {
     return decodedToken.role || null;
   }
 
+  // Check if the token is expired
   private isTokenExpired() {
     const token = this.getToken();
     if (!token){
@@ -106,19 +122,13 @@ export class AuthService {
     return isTokenExpired;
   }
 
+  // Get all users
   getAll=():Observable<UserDetail[]> =>
     this.http.get<UserDetail[]>(`${this.apiUrl}Users`);
 
+  // Delete a user
   deleteUser(userId: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}Users/${userId}`);
-  }
-
-  saveBuildingData(data: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}Users/saveBuildingData`, data);
-  }
-
-  getBuildingData(): Observable<any> {
-    return this.http.get(`${this.apiUrl}Users/getBuildingData`);
   }
 }
 

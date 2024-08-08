@@ -19,7 +19,7 @@ import { TermsDialogComponent } from '../terms-dialog/terms-dialog.component';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, MatButtonModule, MatInputModule, MatToolbarModule, MatIconModule, MatCheckboxModule, MatDialogModule], // Add MatDialogModule to imports
+  imports: [ReactiveFormsModule, MatButtonModule, MatInputModule, MatToolbarModule, MatIconModule, MatCheckboxModule, MatDialogModule],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
@@ -52,6 +52,7 @@ export class RegisterComponent implements OnInit {
     this.roles$ = this.roleService.getRoles();
   }
 
+  // check if the two passwords match
   passwordMatchValidator(group: FormGroup): { [key: string]: any } | null {
     return group.get('password')!.value === group.get('confirmPassword')!.value ? null : { mismatch: true };
   }
@@ -109,6 +110,7 @@ export class RegisterComponent implements OnInit {
     }
   }
 
+  // List of common errors with their corresponding messages
   private handleError(err: HttpErrorResponse) {
     if (err.status === 400 && err.error[0]) {
       switch (err.error[0].code) {

@@ -10,6 +10,7 @@ import { AuthService } from '../../services/auth.service';
 import { AdviceDisplayComponent } from '../advice-display/advice-display.component';
 import { BuildingInfoComponent } from "../building-info/building-info.component";
 import { SolarPotentialComponent } from "../solar-potential/solar-potential.component";
+import { BuildingService } from '../../services/building.service';
 
 @Component({
   selector: 'app-building-data',
@@ -47,7 +48,8 @@ export class BuildingDataComponent implements OnInit {
 
   constructor(
     private addressService: AddressService,
-    private authService: AuthService
+    private authService: AuthService,
+    private buildingService: BuildingService
   ) {}
 
   ngOnInit() {
@@ -82,7 +84,7 @@ export class BuildingDataComponent implements OnInit {
         year: this.yearControl.value,
       };
 
-      this.authService.saveBuildingData(this.userData).subscribe(response => {
+      this.buildingService.saveBuildingData(this.userData).subscribe(response => {
         console.log('Données sauvegardées', response);
       });
     }
@@ -90,7 +92,7 @@ export class BuildingDataComponent implements OnInit {
 
   // load user data from the backend
   loadUserData() {
-    this.authService.getBuildingData().subscribe(data => {
+    this.buildingService.getBuildingData().subscribe(data => {
       if (data) {
         this.userData = data;
         this.addressControl.setValue(this.userData.address);

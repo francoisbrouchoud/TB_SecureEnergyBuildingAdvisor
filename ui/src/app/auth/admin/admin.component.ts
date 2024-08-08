@@ -41,6 +41,7 @@ export class AdminComponent implements OnInit {
     this.trainings$ = this.trainingService.getTrainingContents();
   }
 
+  // Delete user with confirmation
   deleteUser(userId: string) {
     if (confirm('Etes-vous sûr de vouloir supprimer cet utilisateur ?')) {
       this.authService.deleteUser(userId).subscribe(() => {

@@ -8,7 +8,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { TrainingService } from '../services/training.services';
 import { AuthService } from '../services/auth.service';
 import { TrainingContent, TrainingPage } from '../models/training-content.model';
-import { TrainingProgress } from '../models/training-progess.model';
 
 @Component({
   selector: 'app-training-content',
@@ -73,7 +72,7 @@ export class TrainingContentComponent implements OnInit {
         error => console.error('Erreur de mise à jour de la progression', error)
       );
     }
-    this.router.navigate(['/training-theme/' + this.trainingContent?.path]);
+    this.router.navigate(['/training-theme', this.trainingContent?.path], { queryParams: { reload: true } });
     
   }
 

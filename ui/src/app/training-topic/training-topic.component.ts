@@ -43,6 +43,14 @@ export class TrainingTopicComponent implements OnInit {
     if (this.topic) {
       this.loadTopics(this.topic);
     }
+
+    this.route.queryParams.subscribe(params => {
+      if (params['reload']) {
+        this.loadCompletedTrainings();
+        console.error('Reloaded completed trainings');
+      }
+
+    });
   }
 
   loadTopics(topic: string) {

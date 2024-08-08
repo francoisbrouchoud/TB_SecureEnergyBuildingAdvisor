@@ -8,6 +8,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { TrainingService } from '../../services/training.service';
 import { AuthService } from '../../services/auth.service';
 import { TrainingContent, TrainingPage } from '../../models/training-content.model';
+import { DomSanitizer } from '@angular/platform-browser';
+import DOMPurify from 'dompurify';
+
 
 @Component({
   selector: 'app-training-content',
@@ -27,7 +30,8 @@ export class TrainingContentComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private trainingService: TrainingService,
-    private authService: AuthService
+    private authService: AuthService,
+    private sanitizer: DomSanitizer
   ) {}
 
   ngOnInit(): void {
@@ -41,7 +45,9 @@ export class TrainingContentComponent implements OnInit {
     this.trainingService.getTrainingContentById(this.contentId).subscribe(data => {
       this.trainingContent = data;
       try {
-        this.pages = JSON.parse(data.pagesContent).pages;
+        this.pages = JSON.parse(data.pagesContent).pages.map((page: any) => ({
+          content: this.sanitizer.bypassSecurityTrustHtml(DOMPurify.sanitize(page.content))
+        }));
       } catch (error) {
         console.error('Erreur de chargement du contenu de formation', error);
       }

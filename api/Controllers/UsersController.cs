@@ -192,7 +192,16 @@ namespace EnergyAdvisor.Controllers
         public async Task<ActionResult<UserDetailDto>> GetUserDetail()
         {
             var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var user = await _userManager.FindByIdAsync(currentUserId!);
+
+            if (string.IsNullOrEmpty(currentUserId))
+            {
+                return Unauthorized(new AuthResponseDto
+                {
+                    IsSuccess = false,
+                    Message = "L'ID est null ou vide."
+                });
+            }
+            var user = await _userManager.FindByIdAsync(currentUserId);
 
             if(user is null){
                 return NotFound(
@@ -215,13 +224,17 @@ namespace EnergyAdvisor.Controllers
         }
 
 
+        /// <summary>
+        /// Get all users
+        /// </summary>
+        /// <returns>list of all users</returns>
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UserDetailDto>>> GetUsers()
         {
             var users = await _userManager.Users
                 .Select(user => new UserDetailDto
                 {
-                    Id = user.Id,
+                    Id = user.Id ?? string.Empty,
                     Email = user.Email,
                     FirstName = user.FirstName,
                     LastName = user.LastName,
@@ -231,12 +244,28 @@ namespace EnergyAdvisor.Controllers
 
             foreach (var user in users)
             {
-                var roles = await _userManager.GetRolesAsync(await _userManager.FindByIdAsync(user.Id));
-                user.Roles = roles.ToArray();
+                if (!string.IsNullOrEmpty(user.Id))
+                {
+                    var foundUser = await _userManager.FindByIdAsync(user.Id);
+                    if (foundUser != null)
+                    {
+                        var roles = await _userManager.GetRolesAsync(foundUser);
+                        user.Roles = roles.ToArray();
+                    }
+                    else
+                    {
+                        user.Roles = Array.Empty<string>();
+                    }
+                }
+                else
+                {
+                    user.Roles = Array.Empty<string>();
+                }
             }
 
             return Ok(users);
         }
+
 
         /// <summary>
         /// Deletes a user

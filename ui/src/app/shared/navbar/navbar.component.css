@@ -1,3 +1,29 @@
-mat-toolbar .spacer {
-    flex: 1 1 auto;
+.spacer {
+  flex: 1 1 auto;
+}
+
+.desktop-menu {
+  display: flex;
+  gap: 10px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+span {
+  margin: 5px;
+}
+
+@media (max-width: 600px) {
+  .desktop-menu {
+    display: none;
   }
+  .mobile-menu {
+    display: block;
+  }
+
+  span {
+    font-size: 0.7em;
+  }
+}

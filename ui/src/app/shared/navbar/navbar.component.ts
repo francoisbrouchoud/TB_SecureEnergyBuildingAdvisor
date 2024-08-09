@@ -1,5 +1,4 @@
-import { Location } from '@angular/common';
-import { Component, Inject, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,7 +6,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu'; 
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -38,7 +37,7 @@ export class NavbarComponent {
 
   isAdmin(): boolean {
     const userDetails = this.authService.getUserDetail();
-    return userDetails && userDetails.roles.includes('Admin');
+    return userDetails?.roles?.includes('Admin') ?? false;
   }
 
   logout() {
@@ -54,6 +53,7 @@ export class NavbarComponent {
     this.location.back();
   }
 
+  // check if it is possible to go back
   possibleToGoBack(): boolean {
     return window.history.length > 1;
   }

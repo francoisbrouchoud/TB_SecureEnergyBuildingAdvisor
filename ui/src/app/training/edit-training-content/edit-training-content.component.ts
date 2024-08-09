@@ -50,6 +50,7 @@ export class EditTrainingContentComponent implements OnInit {
     });
   }
 
+  // Update training content
   onSubmit() {
     if (this.trainingContentForm.valid) {
       this.trainingService.updateTrainingContent(this.trainingContentForm.value).subscribe(() => {

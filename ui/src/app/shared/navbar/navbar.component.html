@@ -3,44 +3,67 @@
     <mat-icon>arrow_back</mat-icon>
   </button>
   <span routerLink="/">Conseil énergétique des bâtiments</span>
-  
+
   <span class="spacer"></span>
 
+  <!-- Desktop normal menu -->
+  <div class="desktop-menu" *ngIf="isLoggedIn(); else loggedOut">
+    <span>Bienvenue {{ authService.getUserDetail()?.firstName }}</span>
+    <button *ngIf="isAdmin()" mat-icon-button routerLink="/admin">
+      <mat-icon>admin_panel_settings</mat-icon>
+    </button>
+    <button [routerLink]="['account', 1]" mat-icon-button>
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <button (click)="logout()" mat-icon-button>
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
 
-  @if(isLoggedIn()){
-    <div>
-      <span>
-        Bienvenue {{ authService.getUserDetail()?.firstName }}
-      </span>
-    </div>
-    <div *ngIf="isAdmin()">
-      <button mat-icon-button routerLink="/admin">
-        <mat-icon>admin_panel_settings</mat-icon>
+  <!-- When logged out -->
+  <ng-template #loggedOut>
+    <div class="desktop-menu">
+      <button mat-icon-button routerLink="/login">
+        <mat-icon>login</mat-icon>
+      </button>
+      <button mat-icon-button routerLink="/register">
+        <mat-icon>person_add</mat-icon>
       </button>
     </div>
+  </ng-template>
 
-    <div>
-          <button [routerLink]="['account',1]" mat-icon-button>
-            <mat-icon>account_circle</mat-icon>
-          </button>
-          <button (click)="logout()" mat-icon-button>
-            <mat-icon>
-              logout
-            </mat-icon>
-          </button>
-      </div>
-    }@else{
-<div>
-  <div class="flex gap5 items-center">
-    <button mat-icon-button routerLink="/login">
-      <mat-icon>login</mat-icon>
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>menu</mat-icon>
     </button>
-    <button mat-icon-button routerLink="/register">
-      <mat-icon>person_add</mat-icon>
-    </button>
-
   </div>
-  </div>
-    }
 
+  <!-- Responsive dropdown menu -->
+  <mat-menu #menu="matMenu">
+    <ng-container *ngIf="isLoggedIn(); else mobileLoggedOut">
+      <button mat-menu-item [routerLink]="['account', 1]">
+        <mat-icon>account_circle</mat-icon>
+        <span>Account</span>
+      </button>
+      <button mat-menu-item *ngIf="isAdmin()" routerLink="/admin">
+        <mat-icon>admin_panel_settings</mat-icon>
+        <span>Admin</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </ng-container>
+    <ng-template #mobileLoggedOut>
+      <button mat-menu-item routerLink="/login">
+        <mat-icon>login</mat-icon>
+        <span>Login</span>
+      </button>
+      <button mat-menu-item routerLink="/register">
+        <mat-icon>person_add</mat-icon>
+        <span>Register</span>
+      </button>
+    </ng-template>
+  </mat-menu>
 </mat-toolbar>

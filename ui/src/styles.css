@@ -43,5 +43,6 @@ h1 {
 }
 
 .htmltext img {
-  max-width: 50%;
+  max-width: 60%;
+  display: block;
 }

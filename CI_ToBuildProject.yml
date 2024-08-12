@@ -30,29 +30,9 @@ steps:
      verbose: false
      customCommand: 'run build'
  
- - task: UseDotNet@2
-   displayName: 'Install .NET Core SDK'
-   inputs:
-     packageType: 'sdk'
-     version: '8.x.x'
-
- - script: dotnet restore '$(System.DefaultWorkingDirectory)/api/api.csproj'
-   displayName: 'Restore .NET dependencies'
-
- - script: dotnet build '$(System.DefaultWorkingDirectory)/api/api.csproj' --configuration Release --no-restore
-   displayName: 'Build .NET project'
-
- - script: dotnet publish '$(System.DefaultWorkingDirectory)/api/api.csproj' --configuration Release --output $(System.DefaultWorkingDirectory)/api/publish --no-restore
-   displayName: 'Publish .NET project'
-
- - task: PublishBuildArtifacts@1
-   inputs:
-     PathtoPublish: '$(System.DefaultWorkingDirectory)/api/publish'
-     ArtifactName: 'api'
-     publishLocation: 'Container'
- 
  - task: PublishBuildArtifacts@1
    inputs:
      PathtoPublish: '$(System.DefaultWorkingDirectory)/ui/dist'
      ArtifactName: 'app'
      publishLocation: 'Container'
+

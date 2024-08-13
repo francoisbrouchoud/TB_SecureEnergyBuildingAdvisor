@@ -45,6 +45,10 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
+- task: SonarCloudAnalyze@2
+  inputs:
+    jdkversion: 'JAVA_HOME_17_X64'
+
 # Prepare analysis on SonarCloud for Angular project using CLI
 - task: SonarCloudPrepare@2
   inputs:

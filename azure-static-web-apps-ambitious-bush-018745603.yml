@@ -1,32 +1,80 @@
-name: Azure Static Web Apps CI/CD
-
-pr:
-  branches:
-    include:
-      - dev
+# CI/CD Angular front fo dev
 trigger:
+  batch: false
   branches:
     include:
       - dev
+  paths:
+    exclude:
+      - readme.md
 
-jobs:
-- job: build_and_deploy_job
-  displayName: Build and Deploy Job
-  condition: or(eq(variables['Build.Reason'], 'Manual'),or(eq(variables['Build.Reason'], 'PullRequest'),eq(variables['Build.Reason'], 'IndividualCI')))
-  pool:
-    vmImage: ubuntu-latest
-  variables:
-  - group: Azure-Static-Web-Apps-ambitious-bush-018745603-variable-group
-  steps:
-  - checkout: self
-    submodules: true
-  - task: AzureStaticWebApp@0
-    inputs:
-      azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN_AMBITIOUS_BUSH_018745603)
-###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
-# For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
-      app_location: "/" # App source code path
-      api_location: "" # Api source code path - optional
-      output_location: "" # Built app content directory - optional
-###### End of Repository/Build Configurations ######
+pool:
+  vmImage: ubuntu-latest
 
+stages:
+  # Stage 1: Build Angular artefact
+  - stage: Build
+    jobs:
+      - job: BuildAppDev
+        steps:
+          - task: NodeTool@0
+            displayName: 'Use Node 18.x'
+            inputs:
+              versionSpec: 18.x
+
+          - script: |
+              npm install -g @angular/cli
+            displayName: 'Install Angular CLI'
+
+          - task: Npm@1
+            displayName: 'npm install'
+            inputs:
+              workingDir: '$(System.DefaultWorkingDirectory)/ui'
+              verbose: false
+
+          - task: Npm@1
+            displayName: 'npm build'
+            inputs:
+              command: custom
+              workingDir: '$(System.DefaultWorkingDirectory)/ui'
+              verbose: false
+              customCommand: 'run build'
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              PathtoPublish: '$(System.DefaultWorkingDirectory)/ui/dist'
+              ArtifactName: 'appdev'
+              publishLocation: 'Container'
+
+  # Stage 2: Deploy artefactore to Azure Statics App
+  - stage: Deploy
+    dependsOn: Build
+    jobs:
+      - job: DeployWebAppProd
+        steps:
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              buildType: 'specific'
+              project: 'a830b9b7-7b2c-4fe1-84d0-ed5bdf45b353'
+              definition: '$(System.DefinitionId)'
+              buildVersionToDownload: 'latest'
+              allowPartiallySucceededBuilds: true
+              allowFailedBuilds: true
+              artifactName: 'appdev'
+              targetPath: '$(Pipeline.Workspace)'
+
+          - bash: cd $(Pipeline.Workspace); echo $(ls)
+            displayName: 'List workspace files'
+
+          - bash: cd $(Pipeline.Workspace)/appdev; echo $(ls)
+            displayName: 'List app files'
+
+          - task: AzureStaticWebApp@0
+            inputs:
+              cwd: '$(Pipeline.Workspace)'
+              app_location: '/secure-energy-building-advisor/browser/'
+              skip_app_build: true
+              skip_api_build: true
+              verbose: true
+            env:
+              azure_static_web_apps_api_token: '$(deployment_token)'

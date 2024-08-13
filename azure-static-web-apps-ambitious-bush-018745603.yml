@@ -43,7 +43,7 @@ stages:
           - task: PublishBuildArtifacts@1
             inputs:
               PathtoPublish: '$(System.DefaultWorkingDirectory)/ui/dist'
-              ArtifactName: 'appdev'
+              ArtifactName: 'app'
               publishLocation: 'Container'
 
   # Stage 2: Deploy artefactore to Azure Statics App
@@ -60,13 +60,13 @@ stages:
               buildVersionToDownload: 'latest'
               allowPartiallySucceededBuilds: true
               allowFailedBuilds: true
-              artifactName: 'appdev'
+              artifactName: 'app'
               targetPath: '$(Pipeline.Workspace)'
 
           - bash: cd $(Pipeline.Workspace); echo $(ls)
             displayName: 'List workspace files'
 
-          - bash: cd $(Pipeline.Workspace)/appdev; echo $(ls)
+          - bash: cd $(Pipeline.Workspace)/app; echo $(ls)
             displayName: 'List app files'
 
           - task: AzureStaticWebApp@0

@@ -25,6 +25,14 @@ steps:
   inputs:
     restoreSolution: '$(solution)'
 
+- task: SonarCloudPrepare@2
+  inputs:
+    SonarCloud: 'SonarCloudConnect'
+    organization: 'tb-secrureenergybuildingadvisor'
+    scannerMode: 'MSBuild'
+    projectKey: 'TBSecureEnergyBuildingAdvisor_EnergyAdvisorApp'
+    projectName: 'EnergyAdvisorApp'
+
 - task: VSBuild@1
   inputs:
     solution: '$(solution)'
@@ -37,14 +45,6 @@ steps:
   inputs:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
-
-- task: SonarCloudPrepare@2
-  inputs:
-    SonarCloud: 'SonarCloudConnect'
-    organization: 'tb-secrureenergybuildingadvisor'
-    scannerMode: 'MSBuild'
-    projectKey: 'TBSecureEnergyBuildingAdvisor_EnergyAdvisorApp'
-    projectName: 'EnergyAdvisorApp'
 
 - task: SonarCloudAnalyze@2
   inputs:

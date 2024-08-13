@@ -1,8 +1,3 @@
-# ASP.NET
-# Build and test ASP.NET projects.
-# Add steps that publish symbols, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/apps/aspnet/build-aspnet-4
-
 trigger:
 - master
 
@@ -14,17 +9,20 @@ variables:
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
-
 steps:
+# Install NuGet
 - task: NuGetToolInstaller@1
+
+# Checkout code
 - checkout: self
   fetchDepth: 0
 
-
+# Restore NuGet packages
 - task: NuGetCommand@2
   inputs:
     restoreSolution: '$(solution)'
 
+# Prepare analysis on SonarCloud
 - task: SonarCloudPrepare@2
   inputs:
     SonarCloud: 'SonarCloudConnect'
@@ -33,6 +31,7 @@ steps:
     projectKey: 'TBSecureEnergyBuildingAdvisor_EnergyAdvisorApp'
     projectName: 'EnergyAdvisorApp'
 
+# Build ASP.NET solution
 - task: VSBuild@1
   inputs:
     solution: '$(solution)'
@@ -40,16 +39,49 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
-
+# Run tests for ASP.NET
 - task: VSTest@2
   inputs:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
+# Build Angular frontend
+- task: NodeTool@0
+  displayName: 'Use Node 18.x'
+  inputs:
+    versionSpec: 18.x
+
+- script: |
+    npm install -g @angular/cli
+  displayName: 'install angular cli'
+
+- task: Npm@1
+  displayName: 'npm install'
+  inputs:
+    workingDir: '$(System.DefaultWorkingDirectory)/ui'
+    verbose: false
+
+- task: Npm@1
+  displayName: 'npm build'
+  inputs:
+    command: custom
+    workingDir: '$(System.DefaultWorkingDirectory)/ui'
+    verbose: false
+    customCommand: 'run build'
+
+# Publish Angular build artifacts
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(System.DefaultWorkingDirectory)/ui/dist'
+    ArtifactName: 'app'
+    publishLocation: 'Container'
+
+# Run SonarCloud analysis
 - task: SonarCloudAnalyze@2
   inputs:
     jdkversion: 'JAVA_HOME_17_X64'
 
+# Publish SonarCloud results
 - task: SonarCloudPublish@2
   inputs:
     pollingTimeoutSec: '300'

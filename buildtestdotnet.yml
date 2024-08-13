@@ -45,6 +45,11 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
+- task: SonarCloudAnalyze@2
+  inputs:
+    jdkversion: 'JAVA_HOME_17_X64'
+
+
 # Prepare analysis on SonarCloud for Angular project using CLI
 - task: SonarCloudPrepare@2
   inputs:
@@ -52,10 +57,6 @@ steps:
     organization: 'tb-secrureenergybuildingadvisor'
     scannerMode: 'CLI'
     configMode: 'file'
-
-- task: SonarCloudAnalyze@2
-  inputs:
-    jdkversion: 'JAVA_HOME_17_X64'
 
 # Build Angular frontend
 - task: NodeTool@0
@@ -88,7 +89,7 @@ steps:
     ArtifactName: 'app'
     publishLocation: 'Container'
 
-# Run SonarCloud analysis for ASP.NET project
+# Run SonarCloud analysis for Angular project
 - task: SonarCloudAnalyze@2
   inputs:
     jdkversion: 'JAVA_HOME_17_X64'

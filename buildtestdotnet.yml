@@ -45,6 +45,14 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
+# Prepare analysis on SonarCloud for Angular project using CLI
+- task: SonarCloudPrepare@2
+  inputs:
+    SonarCloud: 'SonarCloudConnect'
+    organization: 'tb-secrureenergybuildingadvisor'
+    scannerMode: 'CLI'
+    configMode: 'file'
+
 # Build Angular frontend
 - task: NodeTool@0
   displayName: 'Use Node 18.x'
@@ -68,19 +76,6 @@ steps:
     workingDir: '$(System.DefaultWorkingDirectory)/ui'
     verbose: false
     customCommand: 'run build'
-
-# Prepare analysis on SonarCloud for Angular project using CLI
-- task: SonarCloudPrepare@2
-  inputs:
-    SonarCloud: 'SonarCloudConnect'
-    organization: 'tb-secrureenergybuildingadvisor'
-    scannerMode: 'CLI'
-    configMode: 'file'
-
-# Run SonarScanner CLI for Angular project
-- script: |
-    sonar-scanner -Dsonar.projectKey=TBSecureEnergyBuildingAdvisor_AngularApp -Dsonar.sources=$(System.DefaultWorkingDirectory)/ui
-  displayName: 'Run SonarScanner CLI for Angular'
 
 # Publish Angular build artifacts
 - task: PublishBuildArtifacts@1

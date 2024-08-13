@@ -22,15 +22,14 @@ steps:
   inputs:
     restoreSolution: '$(solution)'
 
-# Prepare analysis on SonarCloud
-
-
+# Prepare analysis on SonarCloud for ASP.NET project
 - task: SonarCloudPrepare@2
   inputs:
     SonarCloud: 'SonarCloudConnect'
     organization: 'tb-secrureenergybuildingadvisor'
-    scannerMode: 'CLI'
-    configMode: 'file'
+    scannerMode: 'MSBuild'
+    projectKey: 'TBSecureEnergyBuildingAdvisor_EnergyAdvisorApp'
+    projectName: 'EnergyAdvisorApp'
 
 # Build ASP.NET solution
 - task: VSBuild@1
@@ -70,6 +69,19 @@ steps:
     verbose: false
     customCommand: 'run build'
 
+# Prepare analysis on SonarCloud for Angular project using CLI
+- task: SonarCloudPrepare@2
+  inputs:
+    SonarCloud: 'SonarCloudConnect'
+    organization: 'tb-secrureenergybuildingadvisor'
+    scannerMode: 'CLI'
+    configMode: 'file'
+
+# Run SonarScanner CLI for Angular project
+- script: |
+    sonar-scanner -Dsonar.projectKey=TBSecureEnergyBuildingAdvisor_AngularApp -Dsonar.sources=$(System.DefaultWorkingDirectory)/ui
+  displayName: 'Run SonarScanner CLI for Angular'
+
 # Publish Angular build artifacts
 - task: PublishBuildArtifacts@1
   inputs:
@@ -77,12 +89,12 @@ steps:
     ArtifactName: 'app'
     publishLocation: 'Container'
 
-# Run SonarCloud analysis
+# Run SonarCloud analysis for ASP.NET project
 - task: SonarCloudAnalyze@2
   inputs:
     jdkversion: 'JAVA_HOME_17_X64'
 
-# Publish SonarCloud results
+# Publish SonarCloud results for both projects
 - task: SonarCloudPublish@2
   inputs:
     pollingTimeoutSec: '300'

@@ -11,31 +11,58 @@ pool:
 variables:
   buildConfiguration: 'Release'
 steps:
- - task: UseDotNet@2
-   displayName: 'Install .NET Core SDK'
-   inputs:
-     packageType: 'sdk'
-     version: '8.0.x' 
- - task: DotNetCoreCLI@2
-   displayName: 'Restore NuGet packages'
-   inputs:
-     command: 'restore'
-     projects: '$(System.DefaultWorkingDirectory)/api/*.csproj'
- - task: DotNetCoreCLI@2
-   displayName: 'Build project'
-   inputs:
-     command: 'build'
-     projects: '$(System.DefaultWorkingDirectory)/api/*.csproj'
-     arguments: '--configuration $(buildConfiguration)'
- - task: DotNetCoreCLI@2
-   displayName: 'Publish project'
-   inputs:
-     command: 'publish'
-     projects: '$(System.DefaultWorkingDirectory)/api/*.csproj'
-     arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
- - task: PublishBuildArtifacts@1
-   inputs:
-     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
-     ArtifactName: 'api'
-     publishLocation: 'Container'
-     
+- task: UseDotNet@2
+  displayName: 'Install .NET Core SDK'
+  inputs:
+    packageType: 'sdk'
+    version: '8.0.x' 
+- task: DotNetCoreCLI@2
+  displayName: 'Restore NuGet packages'
+  inputs:
+    command: 'restore'
+    projects: '$(System.DefaultWorkingDirectory)/api/*.csproj'
+- task: DotNetCoreCLI@2
+  displayName: 'Build project'
+  inputs:
+    command: 'build'
+    projects: '$(System.DefaultWorkingDirectory)/api/*.csproj'
+    arguments: '--configuration $(buildConfiguration)'
+- task: DotNetCoreCLI@2
+  displayName: 'Publish project'
+  inputs:
+    command: 'publish'
+    projects: '$(System.DefaultWorkingDirectory)/api/*.csproj'
+    arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'api'
+    publishLocation: 'Container'
+
+- task: AzureRmWebAppDeployment@4
+  displayName: 'Deploy to Azure Web App'
+  inputs:
+    ConnectionType: 'AzureRM'
+    azureSubscription: 'Azure pour les étudiants(c008e980-fc3c-4faf-a08e-89cbfd5a4b0a)'
+    appType: 'webApp'
+    WebAppName: 'energyadvisordev'
+    packageForLinux: '$(Build.ArtifactStagingDirectory)/**/*.zip'
+    AppSettings: |
+      {
+        "Logging": {
+          "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+          }
+        },
+        "AllowedHosts": "*",
+        "ConnectionStrings": {
+          "$(DefaultConnection)"
+        },
+        "Jwt": {
+          "Key": "$(Key)",
+          "Issuer": "http://localhost:5000",
+          "Audience": "http://localhost:4200",
+          "expireInMinutes": 60
+        }
+      }

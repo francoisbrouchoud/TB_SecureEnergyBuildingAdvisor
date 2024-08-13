@@ -50,13 +50,7 @@ steps:
     jdkversion: 'JAVA_HOME_17_X64'
 
 
-# Prepare analysis on SonarCloud for Angular project using CLI
-- task: SonarCloudPrepare@2
-  inputs:
-    SonarCloud: 'SonarCloudConnect'
-    organization: 'tb-secrureenergybuildingadvisor'
-    scannerMode: 'CLI'
-    configMode: 'file'
+
 
 # Build Angular frontend
 - task: NodeTool@0
@@ -89,10 +83,7 @@ steps:
     ArtifactName: 'app'
     publishLocation: 'Container'
 
-# Run SonarCloud analysis for Angular project
-- task: SonarCloudAnalyze@2
-  inputs:
-    jdkversion: 'JAVA_HOME_17_X64'
+
 
 # Publish SonarCloud results for both projects
 - task: SonarCloudPublish@2

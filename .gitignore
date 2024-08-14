@@ -290,4 +290,4 @@ sonar-project.properties
 .sonarqube/conf/0/SonarProjectConfig.xml
 .sonarqube/conf/cs/SonarLint.xml
 .sonarqube/conf/vbnet/SonarLint.xml
-sonar-project.properties
+

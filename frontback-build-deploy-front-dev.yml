@@ -9,7 +9,6 @@ trigger:
       - readme.md
 
 pool:
-  vmImage: ubuntu-latest
   vmImage: 'windows-latest'
 
 variables:

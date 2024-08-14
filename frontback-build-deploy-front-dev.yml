@@ -10,12 +10,18 @@ trigger:
 
 pool:
   vmImage: ubuntu-latest
+  vmImage: 'windows-latest'
+
+variables:
+  solution: '**/*.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
 
 stages:
-  # Stage 1: Build Angular artefact
+  # Stage 1: Build frontend Angular
   - stage: Build
     jobs:
-      - job: BuildApp
+      - job: BuildFrontendAngular
         steps:
           - task: NodeTool@0
             displayName: 'Use Node 18.x'
@@ -45,8 +51,30 @@ stages:
               PathtoPublish: '$(System.DefaultWorkingDirectory)/ui/dist'
               ArtifactName: 'app'
               publishLocation: 'Container'
+  # Stage 2 : Build and test dotnet with VSTest
+      - job: BuildBackendDotnet
+        steps:
+        - task: NuGetToolInstaller@1
+        - checkout: self
+          fetchDepth: 0
 
-  # Stage 2: Deploy artefactore to Azure Statics App
+
+        - task: NuGetCommand@2
+          inputs:
+            restoreSolution: '$(solution)'
+
+        - task: VSBuild@1
+          inputs:
+            solution: '$(solution)'
+            msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
+            platform: '$(buildPlatform)'
+            configuration: '$(buildConfiguration)'
+        - task: VSTest@2
+          inputs:
+            platform: '$(buildPlatform)'
+            configuration: '$(buildConfiguration)'
+
+  # Stage 2: Deploy Frontend Dev To Azure Statics App
   - stage: Deploy
     dependsOn: Build
     jobs:

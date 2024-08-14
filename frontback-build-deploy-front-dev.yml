@@ -17,7 +17,7 @@ variables:
   buildConfiguration: 'Release'
 
 stages:
-  # Stage 1: Build frontend Angular
+  # Stage 1: Build Front and Back
   - stage: Build
     jobs:
       - job: BuildFrontendAngular
@@ -50,7 +50,7 @@ stages:
               PathtoPublish: '$(System.DefaultWorkingDirectory)/ui/dist'
               ArtifactName: 'app'
               publishLocation: 'Container'
-  # Stage 2 : Build and test dotnet with VSTest
+
       - job: BuildBackendDotnet
         steps:
         - task: NuGetToolInstaller@1
@@ -68,10 +68,13 @@ stages:
             msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
             platform: '$(buildPlatform)'
             configuration: '$(buildConfiguration)'
+
+          
         - task: VSTest@2
           inputs:
             platform: '$(buildPlatform)'
             configuration: '$(buildConfiguration)'
+
 
   # Stage 2: Deploy Frontend Dev To Azure Statics App
   - stage: Deploy

@@ -103,11 +103,13 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 // Apply CORS policy
-app.UseCors(options =>  
+app.UseCors(options =>
 {
-    options.AllowAnyOrigin();
-    options.AllowAnyMethod();
-    options.AllowAnyHeader();
+    options.WithOrigins("https://energyadvisor.iemweb.hevs.ch",
+                        "https://ambitious-bush-018745603.5.azurestaticapps.net",
+                        "https://ambitious-hill-07f782103.5.azurestaticapps.net")
+           .AllowAnyMethod()
+           .AllowAnyHeader();
 });
 
 // Add authentication and authorization middleware

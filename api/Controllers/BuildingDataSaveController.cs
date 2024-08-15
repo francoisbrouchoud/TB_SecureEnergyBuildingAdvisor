@@ -36,19 +36,19 @@ namespace EnergyAdvisor.Controllers
                 buildingData = new BuildingData
                 {
                     UserId = userId,
-                    Address = buildingDataDto.Address,
-                    Egid = buildingDataDto.Egid,
-                    HeatingType = buildingDataDto.HeatingType,
-                    Year = buildingDataDto.Year
+                    Address = buildingDataDto.Address ?? "",
+                    Egid = buildingDataDto.Egid ?? "",
+                    HeatingType = buildingDataDto.HeatingType ?? "",
+                    Year = buildingDataDto.Year != null ? buildingDataDto.Year : 0
                 };
                 _context.BuildingDatas.Add(buildingData);
             }
             else
             {
-                buildingData.Address = buildingDataDto.Address;
-                buildingData.Egid = buildingDataDto.Egid;
-                buildingData.HeatingType = buildingDataDto.HeatingType;
-                buildingData.Year = buildingDataDto.Year;
+                buildingData.Address = buildingDataDto.Address ?? "";
+                buildingData.Egid = buildingDataDto.Egid ?? "";
+                buildingData.HeatingType = buildingDataDto.HeatingType ?? "";
+                buildingData.Year = buildingDataDto.Year != null ? buildingDataDto.Year : 0;
             }
 
             await _context.SaveChangesAsync();

@@ -83,12 +83,17 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// Set up CORS to allow any origin, method, and header
+// Set up CORS 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll",
-        builder => builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+    options.AddPolicy("AllowSpecificOrigins",
+        builder => builder.WithOrigins("https://energyadvisor.iemweb.hevs.ch",
+                                       "https://ambitious-bush-018745603.5.azurestaticapps.net",
+                                       "https://ambitious-hill-07f782103.5.azurestaticapps.net")
+                          .AllowAnyMethod()
+                          .AllowAnyHeader());
 });
+
 
 var app = builder.Build();
 

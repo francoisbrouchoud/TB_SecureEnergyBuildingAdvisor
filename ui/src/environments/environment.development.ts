@@ -1,4 +1,4 @@
 export const environment = {
     production: false,
-    apiUrl: 'https://energyadvisordev.azurewebsites.net/api/',
+    apiUrl: 'https://energyadvisor.azurewebsites.net/api/',
 };

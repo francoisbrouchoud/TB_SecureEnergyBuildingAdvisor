@@ -1,30 +1,68 @@
-# Git init 
-But : Tester l'environnement git avant le choix final des technologies
+# README
 
-# SecureEnergyBuildingAdvisor
+## Description
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.2.
+Ce travail de bachelor porte sur le développement d’une application web destinée à conseiller
+les particuliers sur les aspects énergétiques de leurs bâtiments. Il est développé
+en Angular et en ASP.NET Core.
 
-## Development server
+## Structure du projet
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **API** : Le backend de l'application, développé en .NET, est situé dans le dossier `api`.
+- **Frontend** : L'interface utilisateur, développée avec Angular, est située dans le dossier `ui`.
+- **Script Python** : Un script d'importation de données pour la base de données SolarData est également fourni dans le dossier `scripts`.
 
-## Code scaffolding
+## Prérequis
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- .NET SDK 8.0 ou supérieur
+- Node.js 14.x ou supérieur
 
-## Build
+## Bibliothèques et versions utilisées
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### API (.NET)
 
-## Running unit tests
+- **Microsoft.AspNetCore.Authentication.JwtBearer** : 8.0.7
+- **Microsoft.AspNetCore.Identity.EntityFrameworkCore** : 8.0.7
+- **Microsoft.AspNetCore.OpenApi** : 8.0.4
+- **Microsoft.EntityFrameworkCore** : 8.0.7
+- **Microsoft.EntityFrameworkCore.Design** : 8.0.7
+- **Microsoft.EntityFrameworkCore.SqlServer** : 8.0.7
+- **Microsoft.EntityFrameworkCore.Tools** : 8.0.7
+- **Swashbuckle.AspNetCore** : 6.4.0
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Frontend (Angular)
 
-## Running end-to-end tests
+- **@angular/animations** : ^18.0.0
+- **@angular/cdk** : ^18.1.2
+- **@angular/common** : ^18.0.0
+- **@angular/compiler** : ^18.0.0
+- **@angular/core** : ^18.0.0
+- **@angular/forms** : ^18.0.0
+- **@angular/material** : ^18.1.2
+- **@angular/platform-browser** : ^18.0.0
+- **@angular/platform-browser-dynamic** : ^18.0.0
+- **@angular/router** : ^18.0.0
+- **dompurify** : ^3.1.6
+- **jwt-decode** : ^4.0.0
+- **rxjs** : ~7.8.0
+- **tslib** : ^2.3.0
+- **zone.js** : ~0.14.3
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Instructions d'installation
 
-## Further help
+### 1. API (.NET)
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Aller dans le dossier `api`.
+2. Installer les dépendances avec `dotnet restore`.
+2. Compiler avec `dotnet run`.
+
+### 2. Frontend (Angular)
+
+1. Aller dans le dossier `ui`.
+2. Installez les dépendances avec `npm install`.
+3. Comiler avec `ng serve`.
+
+### 3. Connexion à la base de données et authentification
+
+La base de données utilisée est SQL Server. Pour obtenir la connexionString et le token d'authentification, veuillez contacter François Brouchoud (francois@brouchoud.ch).
+

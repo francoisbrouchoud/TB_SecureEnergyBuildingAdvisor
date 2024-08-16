@@ -83,12 +83,17 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// Set up CORS to allow any origin, method, and header
+// Set up CORS 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll",
-        builder => builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+    options.AddPolicy("AllowSpecificOrigins",
+        builder => builder.WithOrigins("https://energyadvisor.iemweb.hevs.ch",
+                                       "https://ambitious-bush-018745603.5.azurestaticapps.net",
+                                       "https://ambitious-hill-07f782103.5.azurestaticapps.net")
+                          .AllowAnyMethod()
+                          .AllowAnyHeader());
 });
+
 
 var app = builder.Build();
 
@@ -103,11 +108,13 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 // Apply CORS policy
-app.UseCors(options =>  
+app.UseCors(options =>
 {
-    options.AllowAnyOrigin();
-    options.AllowAnyMethod();
-    options.AllowAnyHeader();
+    options.WithOrigins("https://energyadvisor.iemweb.hevs.ch",
+                        "https://ambitious-bush-018745603.5.azurestaticapps.net",
+                        "https://ambitious-hill-07f782103.5.azurestaticapps.net")
+           .AllowAnyMethod()
+           .AllowAnyHeader();
 });
 
 // Add authentication and authorization middleware
@@ -117,19 +124,5 @@ app.UseAuthorization();
 // Map controllers
 app.MapControllers();
 
-// Initialize the database
-using (var scope = app.Services.CreateScope())
-{
-    var services = scope.ServiceProvider;
-    try
-    {
-        var context = services.GetRequiredService<SecureEnergyDbContext>();
-        DbInitializer.Initialize(context);
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Database initialization error: {ex.Message}");
-    }
-}
 
 app.Run();

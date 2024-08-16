@@ -13,12 +13,9 @@ namespace EnergyAdvisor.Controllers
     public class RolesController : ControllerBase
     {
         private readonly RoleManager<IdentityRole> _roleManager;
-        private readonly UserManager<User> _userManager;
-
         public RolesController(RoleManager<IdentityRole> roleManager, UserManager<User> userManager)
         {
             _roleManager = roleManager;
-            _userManager = userManager;
         }
 
         /// <summary>

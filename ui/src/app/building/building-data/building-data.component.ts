@@ -78,10 +78,10 @@ export class BuildingDataComponent implements OnInit {
   saveData() {
     if (this.isLoggedIn()) {
       this.userData = {
-        address: this.addressControl.value,
-        egid: this.selectedAddress?.attrs.featureId,
-        heatingType: this.heatingControl.value,
-        year: this.yearControl.value,
+        address: this.addressControl.value ?? "",
+        egid: this.selectedAddress?.attrs.featureId ?? "",
+        heatingType: this.heatingControl.value ?? "",
+        year: this.yearControl.value ?? new Date().getFullYear(),
       };
 
       this.buildingService.saveBuildingData(this.userData).subscribe(response => {

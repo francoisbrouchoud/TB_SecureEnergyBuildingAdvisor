@@ -1,5 +1,5 @@
 <div class="container">
-  <h1>Formations sur le thème {{ topic }} :</h1>
+  <h1>Formations sur le thème {{ topics[0]?.theme }} :</h1>
   <div class="tiles">
     <mat-card class="card" *ngFor="let topicItem of topics">
       <mat-card-header>
@@ -20,3 +20,4 @@
     </mat-card>
   </div>
 </div>
+

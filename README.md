@@ -64,5 +64,5 @@ en Angular et en ASP.NET Core.
 
 ### 3. Connexion à la base de données et authentification
 
-La base de données utilisée est SQL Server. Pour obtenir la connexionString et le token d'authentification, veuillez contacter François Brouchoud (francois@brouchoud.ch).
+La base de données utilisée est SQL Server sur Azure. Pour obtenir la connexionString et le token d'authentification, veuillez contacter François Brouchoud (francois@brouchoud.ch).
 

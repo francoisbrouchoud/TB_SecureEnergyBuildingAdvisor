@@ -228,6 +228,7 @@ namespace EnergyAdvisor.Controllers
         /// Get all users
         /// </summary>
         /// <returns>list of all users</returns>
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UserDetailDto>>> GetUsers()
         {
@@ -272,6 +273,7 @@ namespace EnergyAdvisor.Controllers
         /// </summary>
         /// <param name="id">The id of the user to delete</param>
         /// <returns>Success or failed</returns>
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<UserDetailDto>> DeleteUser(string id)
         {
@@ -298,6 +300,7 @@ namespace EnergyAdvisor.Controllers
         /// </summary>
         /// <param name="id">The id of the user to get</param>
         /// <returns>the user to get</returns>
+        [Authorize(Roles = "Admin")]
         [HttpGet("{id}")]
         public async Task<ActionResult<UserDetailDto>> GetUserById(string id)
         {

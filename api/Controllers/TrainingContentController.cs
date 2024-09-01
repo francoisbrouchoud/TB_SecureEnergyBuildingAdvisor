@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EnergyAdvisor.Data;
 using EnergyAdvisor.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EnergyAdvisor.Controllers
 {
@@ -97,6 +98,7 @@ namespace EnergyAdvisor.Controllers
         /// <param name="id">Id of training</param>
         /// <param name="trainingContent">Object that contains new content</param>
         /// <returns>result indicating success or failure of operation</returns>
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutTrainingContent(int id, TrainingContent trainingContent)
         {
@@ -131,6 +133,7 @@ namespace EnergyAdvisor.Controllers
         /// </summary>
         /// <param name="id">Id of training</param>
         /// <returns>result indicating success or failure of operation</returns>
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteTrainingContent(int id)
         {

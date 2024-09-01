@@ -58,13 +58,7 @@ namespace EnergyAdvisor.Controllers
                 return BadRequest(result.Errors);
             }
 
-            if(registerDto.Roles is null){
-                await _userManager.AddToRoleAsync(user, "User");
-            }else{
-                foreach(var role in registerDto.Roles){
-                   await _userManager.AddToRoleAsync(user, role);
-                }
-            }
+            await _userManager.AddToRoleAsync(user, "User");
 
             return Ok(new AuthResponseDto{
                 IsSuccess = true,

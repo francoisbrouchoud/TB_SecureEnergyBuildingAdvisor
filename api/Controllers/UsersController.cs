@@ -58,13 +58,7 @@ namespace EnergyAdvisor.Controllers
                 return BadRequest(result.Errors);
             }
 
-            if(registerDto.Roles is null){
-                await _userManager.AddToRoleAsync(user, "User");
-            }else{
-                foreach(var role in registerDto.Roles){
-                   await _userManager.AddToRoleAsync(user, role);
-                }
-            }
+            await _userManager.AddToRoleAsync(user, "User");
 
             return Ok(new AuthResponseDto{
                 IsSuccess = true,
@@ -228,6 +222,7 @@ namespace EnergyAdvisor.Controllers
         /// Get all users
         /// </summary>
         /// <returns>list of all users</returns>
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UserDetailDto>>> GetUsers()
         {
@@ -272,6 +267,7 @@ namespace EnergyAdvisor.Controllers
         /// </summary>
         /// <param name="id">The id of the user to delete</param>
         /// <returns>Success or failed</returns>
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<UserDetailDto>> DeleteUser(string id)
         {
@@ -298,6 +294,7 @@ namespace EnergyAdvisor.Controllers
         /// </summary>
         /// <param name="id">The id of the user to get</param>
         /// <returns>the user to get</returns>
+        [Authorize(Roles = "Admin")]
         [HttpGet("{id}")]
         public async Task<ActionResult<UserDetailDto>> GetUserById(string id)
         {
